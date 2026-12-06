@@ -7,11 +7,13 @@ import {
   klineAt,
   parseBlockscout,
   parseEsplora,
+  parseSolana,
   validAddress,
   type CryptoAddress,
   type CryptoChain,
   type CryptoSale,
   type CryptoTx,
+  type SolanaTx,
 } from '../shared/crypto.ts';
 import { uid } from '../shared/billing.ts';
 import { t } from '../shared/i18n.ts';
@@ -22,6 +24,14 @@ import { HttpError, readJson } from './http.ts';
 const BUDGET = 40;
 const ESPLORA: Record<'BTC' | 'LTC', string> = { BTC: 'https://mempool.space/api', LTC: 'https://litecoinspace.org/api' };
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2';
+// Solana 公共 RPC：getTransaction 按 IP 限流，批量请求里每笔单独计数，同时到达的大约只放行 5 笔，
+// 所以每页 10 笔，被限流的那几笔稍等后单独补查
+const SOLANA_RPC = 'https://api.mainnet-beta.solana.com';
+const SOLANA_PAGE = 10;
+const SOLANA_RETRIES = 4;
+/** 批量请求里被限流的那一笔 */
+const LIMITED = Symbol('limited');
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // 行情接口：data-api.binance.vision 是币安的公开行情域名，不受 api.binance.com 的地区限制
 const KLINES = 'https://data-api.binance.vision/api/v3/klines';
 const TICKER = 'https://data-api.binance.vision/api/v3/ticker/price';
@@ -67,10 +77,62 @@ class Budget {
     if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host: new URL(url).host }));
     return res.json();
   }
+  /** JSON-RPC 2.0 批量请求：整次被限流时抛出，单笔被限流时该位置返回 LIMITED，其他错误照常抛出 */
+  async rpc<T>(url: string, calls: Array<{ method: string; params: unknown[] }>): Promise<Array<T | typeof LIMITED>> {
+    if (this.used >= BUDGET) throw new OutOfBudget();
+    this.used++;
+    const host = new URL(url).host;
+    const body = calls.map((c, id) => ({ jsonrpc: '2.0', id, ...c }));
+    const res = await fetch(url, { method: 'POST', headers: { ...HEADERS, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 429) throw new RateLimited(host);
+    if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host }));
+    const items = (await res.json()) as Array<{ id: number; result?: T; error?: { code?: number } }>;
+    if (!Array.isArray(items)) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host }));
+    const bad = items.find((r) => r.error && r.error.code !== 429);
+    if (bad) throw new HttpError(502, t('server.crypto.upstream', { status: bad.error?.code ?? 'error', host }));
+    return calls.map((_, id) => {
+      const r = items.find((x) => x.id === id);
+      return r?.error ? LIMITED : (r?.result as T);
+    });
+  }
 }
 
 /** 一条地址的数据流：比特币系一条，ETH 普通交易和内部交易各一条 */
 function streams(chain: CryptoChain, address: string, b: Budget): Record<string, (cursor: unknown) => Promise<Page>> {
+  if (chain === 'SOL') {
+    return {
+      tx: async (cursor) => {
+        const opts = { limit: SOLANA_PAGE, commitment: 'finalized', ...(cursor ? { before: String(cursor) } : {}) };
+        const host = new URL(SOLANA_RPC).host;
+        const [sigs] = await b.rpc<Array<{ signature: string }>>(SOLANA_RPC, [{ method: 'getSignaturesForAddress', params: [address, opts] }]);
+        if (sigs === LIMITED) throw new RateLimited(host);
+        if (!sigs?.length) return { recs: [], next: null };
+        const txs: Array<SolanaTx | null | typeof LIMITED> = sigs.map(() => LIMITED);
+        for (let attempt = 0; ; attempt++) {
+          const todo = txs.flatMap((x, i) => (x === LIMITED ? [i] : []));
+          if (!todo.length) break;
+          // 补查几次仍被限流：整页不入库、游标不前进，下次从这一页重来
+          if (attempt > SOLANA_RETRIES) throw new RateLimited(host);
+          if (attempt > 0) await sleep(2000 * attempt);
+          const got = await b.rpc<SolanaTx | null>(
+            SOLANA_RPC,
+            todo.map((i) => ({
+              method: 'getTransaction',
+              params: [sigs[i].signature, { encoding: 'json', commitment: 'finalized', maxSupportedTransactionVersion: 0 }],
+            })),
+          );
+          todo.forEach((i, k) => (txs[i] = got[k]));
+        }
+        // 已确认的交易查不到说明节点缺数据：整页报错，不能跳过后把游标往前推
+        if (txs.some((x) => !x)) throw new HttpError(502, t('server.crypto.upstream', { status: 'null', host }));
+        const recs = parseSolana(
+          address,
+          sigs.map((x, i) => ({ signature: x.signature, tx: txs[i] as SolanaTx })),
+        );
+        return { recs, next: sigs.length >= SOLANA_PAGE ? sigs[sigs.length - 1].signature : null };
+      },
+    };
+  }
   if (chain === 'ETH') {
     const page = (path: string, kind: 'tx' | 'internal') => async (cursor: unknown) => {
       const qs = cursor && typeof cursor === 'object' ? `?${new URLSearchParams(Object.entries(cursor).map(([k, v]) => [k, String(v)]))}` : '';
