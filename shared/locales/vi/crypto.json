@@ -15,7 +15,7 @@
   "addressHint": "Dán địa chỉ nhận. Lịch sử được lấy từ các trình khám phá khối công khai.",
   "badAddress": "Có vẻ không phải địa chỉ {chain}",
   "addresses": "{count} địa chỉ",
-  "addressesFoot": "Chuyển giữa các địa chỉ của chính bạn không tính là thu nhập. Giao dịch mới được tự động lấy mỗi giờ, chỉ phần tăng thêm.",
+  "addressesFoot": "Chuyển giữa các địa chỉ của chính bạn không tính là thu nhập.",
   "noAddresses": "Chưa có địa chỉ",
   "cancel": "Hủy",
   "save": "Lưu",
@@ -122,5 +122,21 @@
     "hint": "Số lượng bạn định giữ lâu dài. Phần vượt quá được hiển thị là có thể dùng để giao dịch ngắn hạn. Chỉ lưu trên thiết bị này.",
     "amount": "Số lượng ({chain})",
     "clear": "Xóa"
+  },
+  "auto": {
+    "label": "Tự động đồng bộ",
+    "last": "Lần cuối {time}",
+    "never": "Chưa chạy lần nào",
+    "title": "Tần suất tự động đồng bộ",
+    "hint": "Lấy giao dịch mới của tất cả địa chỉ, chỉ phần tăng thêm. Mỗi lượt tối đa 20 yêu cầu bên ngoài; nhiều địa chỉ thì cần vài lượt. Bộ lập lịch kiểm tra mỗi 15 phút.",
+    "saved": "Đã lưu",
+    "i0": "Tắt",
+    "i15": "Mỗi 15 phút",
+    "i30": "Mỗi 30 phút",
+    "i60": "Mỗi giờ",
+    "i180": "Mỗi 3 giờ",
+    "i360": "Mỗi 6 giờ",
+    "i720": "Mỗi 12 giờ",
+    "i1440": "Mỗi ngày"
   }
 }

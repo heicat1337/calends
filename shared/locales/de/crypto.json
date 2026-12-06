@@ -18,7 +18,7 @@
     "one": "{count} Adresse",
     "other": "{count} Adressen"
   },
-  "addressesFoot": "Überweisungen zwischen eigenen Adressen zählen nicht als Einnahmen. Neue Transaktionen werden stündlich automatisch und inkrementell abgerufen.",
+  "addressesFoot": "Überweisungen zwischen eigenen Adressen zählen nicht als Einnahme.",
   "noAddresses": "Noch keine Adressen",
   "cancel": "Abbrechen",
   "save": "Speichern",
@@ -137,5 +137,21 @@
     "hint": "Die Menge, die du langfristig halten willst. Was darüber liegt, wird als für kurzfristiges Trading verfügbar angezeigt. Nur auf diesem Gerät gespeichert.",
     "amount": "Menge ({chain})",
     "clear": "Löschen"
+  },
+  "auto": {
+    "label": "Automatische Synchronisierung",
+    "last": "Zuletzt {time}",
+    "never": "Noch nicht gelaufen",
+    "title": "Häufigkeit der automatischen Synchronisierung",
+    "hint": "Ruft neue Transaktionen aller Adressen inkrementell ab. Pro Lauf höchstens 20 externe Anfragen; bei vielen Adressen dauert es mehrere Läufe. Der Zeitplan prüft alle 15 Minuten.",
+    "saved": "Gespeichert",
+    "i0": "Aus",
+    "i15": "Alle 15 Minuten",
+    "i30": "Alle 30 Minuten",
+    "i60": "Stündlich",
+    "i180": "Alle 3 Stunden",
+    "i360": "Alle 6 Stunden",
+    "i720": "Alle 12 Stunden",
+    "i1440": "Täglich"
   }
 }

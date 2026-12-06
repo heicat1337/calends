@@ -18,7 +18,7 @@
     "one": "{count} adresse",
     "other": "{count} adresses"
   },
-  "addressesFoot": "Les transferts entre vos propres adresses ne comptent pas comme des revenus. Les nouvelles transactions sont récupérées automatiquement toutes les heures, de façon incrémentale.",
+  "addressesFoot": "Les transferts entre vos propres adresses ne comptent pas comme revenu.",
   "noAddresses": "Aucune adresse",
   "cancel": "Annuler",
   "save": "Enregistrer",
@@ -137,5 +137,21 @@
     "hint": "La quantité que vous comptez garder à long terme. Ce qui dépasse est affiché comme disponible pour le trading à court terme. Enregistré sur cet appareil uniquement.",
     "amount": "Quantité ({chain})",
     "clear": "Effacer"
+  },
+  "auto": {
+    "label": "Synchronisation automatique",
+    "last": "Dernière exécution {time}",
+    "never": "Pas encore exécutée",
+    "title": "Fréquence de synchronisation automatique",
+    "hint": "Récupère les nouvelles transactions de toutes les adresses, de façon incrémentale. Chaque exécution fait au plus 20 requêtes externes ; avec beaucoup d'adresses, il faut plusieurs exécutions. Le planificateur vérifie toutes les 15 minutes.",
+    "saved": "Enregistré",
+    "i0": "Désactivée",
+    "i15": "Toutes les 15 minutes",
+    "i30": "Toutes les 30 minutes",
+    "i60": "Toutes les heures",
+    "i180": "Toutes les 3 heures",
+    "i360": "Toutes les 6 heures",
+    "i720": "Toutes les 12 heures",
+    "i1440": "Tous les jours"
   }
 }

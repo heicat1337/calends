@@ -1,4 +1,4 @@
-import { cryptoApi, scheduledCryptoSync } from './crypto.ts';
+import { cryptoApi, scheduledCrypto } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
 import { validateAvatar, validatePeopleAvatars } from '../shared/avatar.ts';
 import { normalizeBasePath, stripBase, siteUrl, withBase } from '../shared/base.ts';
@@ -712,18 +712,19 @@ async function handleFetch(req: Request, env: Env): Promise<Response> {
   }
 }
 
+/** 链上收款按设置的频率增量同步；放在提醒和备份之后，单独出错不影响它们 */
+async function runCryptoSync(env: Env, now: number): Promise<void> {
+  const log = await scheduledCrypto(env, now).catch((e) => [`failed: ${e instanceof Error ? e.message : String(e)}`]);
+  if (log.length) console.log('[crypto]', log.join('; '));
+}
+
 async function handleScheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
   await ensureMigrated(env);
   // 通知每刻钟检查；原有的每日维护仍只在 UTC 整点执行。
   if (new Date(controller.scheduledTime).getUTCMinutes() >= 15) {
     await scheduledNotifications(env, controller.scheduledTime);
     await scheduledAutoBackup(env, controller.scheduledTime);
-    // 链上收款每小时增量同步一次，放在 :30 这轮，避开整点的维护任务
-    const minute = new Date(controller.scheduledTime).getUTCMinutes();
-    if (minute >= 30 && minute < 45) {
-      const log = await scheduledCryptoSync(env).catch((e) => [`failed: ${e instanceof Error ? e.message : String(e)}`]);
-      if (log.length) console.log('[crypto]', log.join('; '));
-    }
+    await runCryptoSync(env, controller.scheduledTime);
     return;
   }
   const fx = await getFx(env);
@@ -733,5 +734,6 @@ async function handleScheduled(controller: ScheduledController, env: Env, ctx: E
   await scheduledNotifications(env, controller.scheduledTime);
   await scheduledAutoBackup(env, controller.scheduledTime);
   await sweepFiles(env).catch((e) => console.error('[files]', e));
+  await runCryptoSync(env, controller.scheduledTime);
   await reportTelemetry(env).catch((e) => console.error('[telemetry]', e));
 }

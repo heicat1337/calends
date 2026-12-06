@@ -83,6 +83,7 @@
     "txNotFound": "Transaksi tidak ditemukan; ID mungkin salah atau belum dikonfirmasi",
     "txUnrelated": "Transaksi ini tidak mengubah saldo alamat ini",
     "limited": "{host} membatasi permintaan, coba lagi nanti",
-    "rpcBlocked": "{host} menolak permintaan ({status}). Endpoint publik resmi tidak menerima permintaan dari Cloudflare Workers; atur URL RPC Solana Anda sendiri di SOLANA_RPC_URL"
+    "rpcBlocked": "{host} menolak permintaan ({status}). Endpoint publik resmi tidak menerima permintaan dari Cloudflare Workers; atur URL RPC Solana Anda sendiri di SOLANA_RPC_URL",
+    "badInterval": "Frekuensi sinkron tidak didukung"
   }
 }

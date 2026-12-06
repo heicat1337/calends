@@ -10,6 +10,25 @@ export const CHAIN_DECIMALS: Record<CryptoChain, number> = { BTC: 8, LTC: 8, ETH
 /** 价格交易对（USDT 计价，按 1:1 视作美元） */
 export const CHAIN_SYMBOL: Record<CryptoChain, string> = { BTC: 'BTCUSDT', LTC: 'LTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT' };
 
+/** 自动同步频率可选值（分钟）；0 表示关闭。定时任务每 15 分钟检查一次，所以最短 15 分钟 */
+export const SYNC_INTERVALS = [0, 15, 30, 60, 180, 360, 720, 1440] as const;
+export type SyncInterval = (typeof SYNC_INTERVALS)[number];
+export const DEFAULT_SYNC_INTERVAL: SyncInterval = 60;
+export interface AutoSync {
+  interval: SyncInterval;
+  /** 上次自动同步开始的时间（毫秒）；从没运行过时没有 */
+  lastRun?: number;
+}
+/**
+ * 这一轮定时任务是否该自动同步：关闭时不跑；从没跑过就跑；否则距上次满一个间隔才跑。
+ * 留 1 分钟余量，免得定时器早触发几秒就错过这一轮、拖到下一刻钟。
+ */
+export function autoSyncDue(cfg: AutoSync, now: number): boolean {
+  if (!cfg.interval) return false;
+  if (cfg.lastRun == null || cfg.lastRun > now) return true;
+  return now - cfg.lastRun >= cfg.interval * 60_000 - 60_000;
+}
+
 export const isChain = (v: unknown): v is CryptoChain => typeof v === 'string' && (CRYPTO_CHAINS as readonly string[]).includes(v);
 
 /** 地址格式粗检：只挡住明显贴错链的情况，真正是否存在以链上接口为准 */

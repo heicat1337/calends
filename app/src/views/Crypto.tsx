@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  SYNC_INTERVALS,
+  type AutoSync,
+  type SyncInterval,
   CHAIN_DECIMALS,
   CRYPTO_CHAINS,
   isChain,
@@ -28,6 +31,7 @@ interface CryptoData {
   txs: CryptoTx[];
   sales: CryptoSale[];
   prices: Partial<Record<CryptoChain, number>>;
+  autoSync: AutoSync;
 }
 interface SyncResult {
   added: number;
@@ -118,6 +122,7 @@ export function Crypto() {
   const [method, setMethod] = useLocalMethod();
   const [core, setCore] = useLocalCore();
   const [coreOpen, setCoreOpen] = useState<CryptoChain>();
+  const [autoOpen, setAutoOpen] = useState(false);
   const [syncing, setSyncing] = useState<string>();
   const [addOpen, setAddOpen] = useState(false);
   const [lookup, setLookup] = useState<CryptoAddress>();
@@ -304,6 +309,15 @@ export function Crypto() {
                   />
                 );
               })}
+              {data.addresses.length > 0 && (
+                <Cell
+                  label={t('crypto.auto.label')}
+                  sub={data.autoSync.lastRun ? t('crypto.auto.last', { time: when(Math.floor(data.autoSync.lastRun / 1000)) }) : t('crypto.auto.never')}
+                  onClick={() => setAutoOpen(true)}
+                >
+                  {t(`crypto.auto.i${data.autoSync.interval}`)}
+                </Cell>
+              )}
             </Group>
 
             <Group
@@ -322,7 +336,7 @@ export function Crypto() {
                   <Cell
                     key={x.id}
                     label={`${coin(x.amount, x.chain)} @ ${usd(Number(x.price))}`}
-                    sub={[when(x.ts), x.note].filter(Boolean).join(' / ')}
+                    sub={[when(x.ts), r ? t('crypto.s.soldSub', { amount: usd(r.proceeds) }) : '', x.note].filter(Boolean).join(' / ')}
                     onClick={() => setSale(x)}
                   >
                     <b style={tone(r?.pnl ?? null)}>{signed(r?.pnl ?? null)}</b>
@@ -372,6 +386,16 @@ export function Crypto() {
         )}
       </div>
       {addOpen && <AddAddressSheet onClose={() => setAddOpen(false)} onSaved={load} />}
+      {autoOpen && data && (
+        <AutoSyncSheet
+          value={data.autoSync.interval}
+          onClose={() => setAutoOpen(false)}
+          onSaved={async () => {
+            await load();
+            setAutoOpen(false);
+          }}
+        />
+      )}
       {coreOpen && (
         <CoreSheet
           chain={coreOpen}
@@ -433,6 +457,27 @@ function AddressRow({
         </ConfirmButton>
       </span>
     </div>
+  );
+}
+
+/** 自动同步频率：存在服务端，定时任务按它决定这一轮要不要拉新交易 */
+function AutoSyncSheet({ value, onClose, onSaved }: { value: SyncInterval; onClose: () => void; onSaved: () => Promise<void> }) {
+  const choose = (interval: SyncInterval) =>
+    run(async () => {
+      await api('/api/crypto/auto-sync', { method: 'PUT', body: JSON.stringify({ interval }) });
+      await onSaved();
+    }, t('crypto.auto.saved'));
+  return (
+    <Sheet narrow title={t('crypto.auto.title')} onClose={onClose}>
+      <Group foot={t('crypto.auto.hint')}>
+        {SYNC_INTERVALS.map((i) => (
+          <button key={i} className="cell tap" onClick={() => void choose(i)}>
+            <span className="cell-l">{t(`crypto.auto.i${i}`)}</span>
+            <span className="cell-r">{i === value && <Icon name="check" />}</span>
+          </button>
+        ))}
+      </Group>
+    </Sheet>
   );
 }
 

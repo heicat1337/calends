@@ -18,7 +18,7 @@
     "one": "{count} adres",
     "other": "{count} adres"
   },
-  "addressesFoot": "Kendi adresleriniz arasındaki transferler gelir sayılmaz. Yeni işlemler her saat otomatik ve artımlı olarak çekilir.",
+  "addressesFoot": "Kendi adresleriniz arasındaki transferler gelir sayılmaz.",
   "noAddresses": "Henüz adres yok",
   "cancel": "İptal",
   "save": "Kaydet",
@@ -137,5 +137,21 @@
     "hint": "Uzun vadede tutmayı planladığınız miktar. Bunun üstündeki kısım kısa vadeli işlem için kullanılabilir olarak gösterilir. Yalnızca bu cihazda saklanır.",
     "amount": "Miktar ({chain})",
     "clear": "Temizle"
+  },
+  "auto": {
+    "label": "Otomatik eşitleme",
+    "last": "Son çalışma {time}",
+    "never": "Henüz çalışmadı",
+    "title": "Otomatik eşitleme sıklığı",
+    "hint": "Tüm adreslerin yeni işlemlerini artımlı olarak çeker. Her çalışmada en fazla 20 dış istek yapılır; çok adres varsa birkaç çalışma sürer. Zamanlayıcı her 15 dakikada bir kontrol eder.",
+    "saved": "Kaydedildi",
+    "i0": "Kapalı",
+    "i15": "15 dakikada bir",
+    "i30": "30 dakikada bir",
+    "i60": "Saatte bir",
+    "i180": "3 saatte bir",
+    "i360": "6 saatte bir",
+    "i720": "12 saatte bir",
+    "i1440": "Günde bir"
   }
 }
