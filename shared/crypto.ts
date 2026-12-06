@@ -229,6 +229,15 @@ export interface ChainSummary {
   realized: number;
   holding: number;
   holdingCost: number;
+  /** 剩余持仓的单位成本（按所选的先进先出或平均成本）；没有持仓时为 null，有收款缺价格时为 NaN */
+  holdingAvg: number | null;
+  /** 卖出所得合计（已扣卖出手续费） */
+  proceeds: number;
+  /**
+   * 摊薄成本，也就是回本价：(累计收款成本 − 卖出所得) ÷ 剩余持仓。剩余持仓都按这个价卖掉时总盈亏为 0。
+   * 没有持仓时为 null；卖出所得已超过累计成本时为 0 或负数（已经回本）；有收款缺价格时为 NaN
+   */
+  diluted: number | null;
   /** 链上转给外部的数量（不含网络费），用来和卖出记录对账 */
   sentOut: number;
   fees: number;
@@ -296,18 +305,24 @@ export function summarize(
   const holding = lots.reduce((s, l) => s + l.left, 0);
   const holdingCost = lots.reduce((s, l) => s + (l.left > 1e-12 ? lotCost(l, l.left) : 0), 0);
   const outs = mine.filter((t) => t.dir === 'out');
+  const cost = lots.reduce((s, l) => s + (l.cost ?? NaN), 0);
+  const proceeds = results.reduce((s, r) => s + r.proceeds, 0);
+  const hasHolding = holding > 1e-12;
   return {
     chain,
     method,
     lots,
     sales: results,
     received,
-    cost: lots.reduce((s, l) => s + (l.cost ?? NaN), 0),
+    cost,
     missingPrice,
     sold: results.reduce((s, r) => s + Number(r.sale.amount), 0),
     realized: results.reduce((s, r) => s + r.pnl, 0),
     holding,
     holdingCost,
+    holdingAvg: hasHolding ? holdingCost / holding : null,
+    proceeds,
+    diluted: hasHolding ? (cost - proceeds) / holding : null,
     sentOut: outs.filter((t) => !isInternal(t, own)).reduce((s, t) => s + Number(t.amount), 0),
     fees: outs.reduce((s, t) => s + Number(t.fee), 0),
     current,
