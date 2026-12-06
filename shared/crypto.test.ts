@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fromUnits, klineAt, parseBlockscout, parseEsplora, summarize, validAddress, type CryptoSale, type CryptoTx } from './crypto.ts';
+import {
+  addressKey,
+  fromUnits,
+  klineAt,
+  parseBlockscout,
+  parseEsplora,
+  parseSolana,
+  summarize,
+  validAddress,
+  type CryptoSale,
+  type CryptoTx,
+} from './crypto.ts';
 
 const tx = (p: Partial<CryptoTx>): CryptoTx => ({
   chain: 'LTC',
@@ -134,4 +145,67 @@ test('K 线取该分钟开盘价，缺 K 线时最多向前借 10 分钟', () =>
   assert.equal(klineAt(k, 61), '1');
   assert.equal(klineAt(k, 30), null);
   assert.equal(klineAt(k, 120 + 11 * 60), null);
+});
+
+test('SOL 地址：base58 公钥，区分大小写，不按 bech32 前缀转小写', () => {
+  assert.ok(validAddress('SOL', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM'));
+  assert.ok(!validAddress('SOL', '0xF801341c4C9eb2286Be84f1FEDc8915FC933F7aa'));
+  assert.ok(!validAddress('SOL', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWW0'));
+  assert.ok(!validAddress('ETH', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM'));
+  const a = 'bc1AbCdEfGhJkMnPqRsTuVwXyZ23456789abcdefghij';
+  assert.ok(validAddress('SOL', a));
+  assert.equal(addressKey('SOL', a), a);
+  assert.equal(addressKey('BTC', 'BC1QABC'), 'bc1qabc');
+});
+
+test('SOL 交易按余额差记收入与转出，付费方的网络费单列', () => {
+  const tx = (keys: string[], pre: number[], post: number[], fee = 5000, extra: Partial<{ writable: string[]; readonly: string[] }> = {}) => ({
+    blockTime: 1_700_000_000,
+    meta: { err: null, fee, preBalances: pre, postBalances: post, loadedAddresses: { writable: extra.writable ?? [], readonly: extra.readonly ?? [] } },
+    transaction: { message: { accountKeys: keys } },
+  });
+  const recs = parseSolana('me', [
+    // 别人付费转给我 1.5 SOL
+    { signature: 'in1', tx: tx(['payer', 'me', 'sys'], [3e9, 1e9, 1], [3e9 - 1.5e9 - 5000, 2.5e9, 1]) },
+    // 我付费转出 0.2 SOL
+    { signature: 'out1', tx: tx(['me', 'bob', 'sys'], [2.5e9, 0, 1], [2.5e9 - 2e8 - 5000, 2e8, 1]) },
+    // 只付了网络费（如失败交易）
+    {
+      signature: 'fee',
+      tx: {
+        ...tx(['me', 'prog'], [1e9, 1], [1e9 - 5000, 1]),
+        meta: { ...tx(['me', 'prog'], [1e9, 1], [1e9 - 5000, 1]).meta, err: { InstructionError: [0, 'Custom'] } },
+      },
+    },
+    // 我在地址查找表加载的账户里收到 SOL
+    { signature: 'lut', tx: tx(['payer', 'sys'], [9e9, 1, 0], [9e9 - 1e8 - 5000, 1, 1e8], 5000, { writable: ['me'] }) },
+    // 余额不变（只动了 SPL 代币）不记
+    { signature: 'spl', tx: tx(['payer', 'me'], [1e9, 5e8], [1e9 - 5000, 5e8]) },
+    // 没有时间的不记
+    { signature: 'nt', tx: { ...tx(['payer', 'me'], [1e9, 0], [0, 1e9]), blockTime: null } },
+  ]);
+  assert.deepEqual(
+    recs.map((r) => [r.txid, r.dir, r.amount, r.fee, r.counterparties.join(',')]),
+    [
+      ['in1', 'in', '1.5', '0', 'payer'],
+      ['out1', 'out', '0.2', '0.000005', 'bob'],
+      ['fee', 'out', '0', '0.000005', ''],
+      ['lut', 'in', '0.1', '0', 'payer'],
+    ],
+  );
+  assert.ok(recs.every((r) => r.chain === 'SOL' && r.ts === 1_700_000_000));
+});
+
+test('SOL 付费方同笔收到少量 SOL 时网络费按净支出封顶', () => {
+  const [r] = parseSolana('me', [
+    {
+      signature: 'x',
+      tx: {
+        blockTime: 1,
+        meta: { fee: 5000, preBalances: [1e9, 1e6], postBalances: [1e9 - 2000, 1e6 - 3000] },
+        transaction: { message: { accountKeys: ['me', 'pool'] } },
+      },
+    },
+  ]);
+  assert.deepEqual([r.dir, r.amount, r.fee], ['out', '0', '0.000002']);
 });

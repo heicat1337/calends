@@ -1,14 +1,14 @@
-// 链上收款：把 BTC/LTC/ETH 地址收到的原生币按上链时的美元价记成本，再用卖出记录算已实现/未实现盈亏。
+// 链上收款：把 BTC/LTC/ETH/SOL 地址收到的原生币按上链时的美元价记成本，再用卖出记录算已实现/未实现盈亏。
 // 这里只放纯计算（解析链上接口返回、成本匹配），浏览器和 Worker 共用；抓取与存储在 worker/crypto.ts。
 
-export const CRYPTO_CHAINS = ['BTC', 'LTC', 'ETH'] as const;
+export const CRYPTO_CHAINS = ['BTC', 'LTC', 'ETH', 'SOL'] as const;
 export type CryptoChain = (typeof CRYPTO_CHAINS)[number];
 export type CostMethod = 'fifo' | 'avg';
 
-/** 各链最小单位的小数位：聪、利特、wei */
-export const CHAIN_DECIMALS: Record<CryptoChain, number> = { BTC: 8, LTC: 8, ETH: 18 };
+/** 各链最小单位的小数位：聪、利特、wei、lamport */
+export const CHAIN_DECIMALS: Record<CryptoChain, number> = { BTC: 8, LTC: 8, ETH: 18, SOL: 9 };
 /** 价格交易对（USDT 计价，按 1:1 视作美元） */
-export const CHAIN_SYMBOL: Record<CryptoChain, string> = { BTC: 'BTCUSDT', LTC: 'LTCUSDT', ETH: 'ETHUSDT' };
+export const CHAIN_SYMBOL: Record<CryptoChain, string> = { BTC: 'BTCUSDT', LTC: 'LTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT' };
 
 export const isChain = (v: unknown): v is CryptoChain => typeof v === 'string' && (CRYPTO_CHAINS as readonly string[]).includes(v);
 
@@ -16,12 +16,15 @@ export const isChain = (v: unknown): v is CryptoChain => typeof v === 'string' &
 export function validAddress(chain: CryptoChain, address: string): boolean {
   const a = address.trim();
   if (chain === 'ETH') return /^0x[0-9a-fA-F]{40}$/.test(a);
+  // Solana 地址是 32 字节公钥的 base58，32–44 个字符
+  if (chain === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
   if (chain === 'BTC') return /^(bc1[02-9ac-hj-np-z]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
   return /^(ltc1[02-9ac-hj-np-z]{11,87}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
 }
 
-/** 同一地址比较：ETH 不分大小写，比特币系的 base58 区分大小写、bech32 统一小写 */
-export const addressKey = (chain: CryptoChain, a: string) => (chain === 'ETH' || /^(bc1|ltc1)/i.test(a) ? a.toLowerCase() : a);
+/** 同一地址比较：ETH 不分大小写，比特币系的 base58 区分大小写、bech32 统一小写；SOL 是 base58，区分大小写 */
+export const addressKey = (chain: CryptoChain, a: string) =>
+  chain === 'ETH' || ((chain === 'BTC' || chain === 'LTC') && /^(bc1|ltc1)/i.test(a)) ? a.toLowerCase() : a;
 
 /** 最小单位整数（字符串，可能超出安全整数）→ 十进制字符串，不经过浮点 */
 export function fromUnits(raw: string | number | bigint, decimals: number): string {
@@ -140,6 +143,51 @@ export function parseBlockscout(address: string, kind: 'tx' | 'internal', items:
       out.push({ ...base, dir: 'out', amount: fromUnits(value, 18), fee: fromUnits(t.fee?.value ?? '0', 18), counterparties: to ? [to] : [] });
     else if (kind === 'internal' && from === me && value > 0n)
       out.push({ ...base, dir: 'out', amount: fromUnits(value, 18), fee: '0', counterparties: to ? [to] : [] });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- 解析：Solana JSON-RPC getTransaction（encoding: json）
+export interface SolanaTx {
+  blockTime?: number | null;
+  meta?: {
+    err?: unknown;
+    fee?: number;
+    preBalances?: Array<number | string>;
+    postBalances?: Array<number | string>;
+    loadedAddresses?: { writable?: string[]; readonly?: string[] } | null;
+  } | null;
+  transaction?: { message?: { accountKeys?: string[] } };
+}
+
+/**
+ * 按账户余额前后差算本地址在这笔交易里的 SOL 净额，只看原生 SOL，不看 SPL 代币。
+ * 余额顺序是静态账户在前、再是地址查找表加载的可写与只读账户；第一个账户付网络费。
+ * 失败的交易也会扣付费方的网络费，所以照样记下。质押奖励不在交易里，不会出现。
+ */
+export function parseSolana(address: string, items: Array<{ signature: string; tx: SolanaTx }>): Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] {
+  const out: Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] = [];
+  for (const { signature, tx } of items) {
+    const m = tx.meta;
+    if (!m || !tx.blockTime) continue;
+    const keys = [...(tx.transaction?.message?.accountKeys ?? []), ...(m.loadedAddresses?.writable ?? []), ...(m.loadedAddresses?.readonly ?? [])];
+    const pre = m.preBalances ?? [];
+    const post = m.postBalances ?? [];
+    const delta = keys.map((_, i) => BigInt(post[i] ?? 0) - BigInt(pre[i] ?? 0));
+    const idx = keys.indexOf(address);
+    if (idx < 0 || delta[idx] === 0n) continue;
+    const net = delta[idx];
+    const others = (sign: 1 | -1) => [...new Set(keys.filter((k, i) => k !== address && (sign > 0 ? delta[i] > 0n : delta[i] < 0n)))];
+    const base = { chain: 'SOL' as const, address, txid: signature, ts: tx.blockTime };
+    if (net > 0n) out.push({ ...base, dir: 'in', amount: fromUnits(net, 9), fee: '0', counterparties: others(-1) });
+    else {
+      // 本地址付网络费时，转出数量不含网络费；只付了网络费（含失败交易）记为转出 0
+      const payer = idx === 0;
+      const paid = payer ? BigInt(m.fee ?? 0) : 0n;
+      // 同一笔里还收到了 SOL 时，净支出可能少于网络费，网络费按净支出封顶
+      const fee = paid < -net ? paid : -net;
+      out.push({ ...base, dir: 'out', amount: fromUnits(-net - fee, 9), fee: fromUnits(fee, 9), counterparties: others(1) });
+    }
   }
   return out;
 }

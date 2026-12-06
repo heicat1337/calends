@@ -43,7 +43,7 @@ const usd = (n: number) => (Number.isFinite(n) ? money(n, USD) : '—');
 const signed = (n: number | null) => (n == null || !Number.isFinite(n) ? '—' : `${n > 0 ? '+' : ''}${money(n, USD)}`);
 const tone = (n: number | null) => (n == null || !Number.isFinite(n) || n === 0 ? undefined : { color: n > 0 ? 'var(--green)' : 'var(--red)' });
 const coin = (n: number | string, chain: CryptoChain) =>
-  `${Number(n).toLocaleString(intlLocale(), { maximumFractionDigits: chain === 'ETH' ? 6 : 8 })} ${chain}`;
+  `${Number(n).toLocaleString(intlLocale(), { maximumFractionDigits: chain === 'ETH' ? 6 : chain === 'SOL' ? 9 : 8 })} ${chain}`;
 const when = (ts: number) => new Date(ts * 1000).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' });
 const short = (s: string) => (s.length > 18 ? `${s.slice(0, 8)}…${s.slice(-6)}` : s);
 /** Unix 秒 ↔ 本地日期「YYYY-MM-DD」与时刻「HH:MM」（按浏览器时区） */
@@ -81,7 +81,7 @@ function useLocalMethod(): [CostMethod, (v: CostMethod) => void] {
   ];
 }
 
-/** 链上收款：BTC/LTC/ETH 地址收款按上链时价记成本，记录卖出后算盈亏（美元计价） */
+/** 链上收款：BTC/LTC/ETH/SOL 地址收款按上链时价记成本，记录卖出后算盈亏（美元计价） */
 export function Crypto() {
   const [data, setData] = useState<CryptoData>();
   const [failed, setFailed] = useState(false);
@@ -494,7 +494,9 @@ function TxSheet({ tx, onClose, onSaved }: { tx: CryptoTx; onClose: () => void; 
   const explorer =
     tx.chain === 'ETH'
       ? `https://eth.blockscout.com/tx/${tx.txid.split('#')[0]}`
-      : `https://${tx.chain === 'BTC' ? 'mempool.space' : 'litecoinspace.org'}/tx/${tx.txid}`;
+      : tx.chain === 'SOL'
+        ? `https://explorer.solana.com/tx/${tx.txid}`
+        : `https://${tx.chain === 'BTC' ? 'mempool.space' : 'litecoinspace.org'}/tx/${tx.txid}`;
   return (
     <Sheet
       narrow
