@@ -3,6 +3,7 @@ import {
   CRYPTO_CHAINS,
   summarize,
   validAddress,
+  validTxid,
   type ChainSummary,
   type CostMethod,
   type CryptoAddress,
@@ -88,6 +89,7 @@ export function Crypto() {
   const [method, setMethod] = useLocalMethod();
   const [syncing, setSyncing] = useState<string>();
   const [addOpen, setAddOpen] = useState(false);
+  const [lookup, setLookup] = useState<CryptoAddress>();
   const [sale, setSale] = useState<CryptoSale | 'new'>();
   const [tx, setTx] = useState<CryptoTx>();
   const [showAll, setShowAll] = useState(false);
@@ -251,6 +253,7 @@ export function Crypto() {
                     busy={syncing === key}
                     disabled={!!syncing}
                     onSync={() => void syncOne(a)}
+                    onLookup={a.chain === 'SOL' ? () => setLookup(a) : undefined}
                     onDelete={() =>
                       void run(async () => {
                         await api('/api/crypto/addresses', { method: 'DELETE', body: JSON.stringify({ chain: a.chain, address: a.address }) });
@@ -328,20 +331,36 @@ export function Crypto() {
         )}
       </div>
       {addOpen && <AddAddressSheet onClose={() => setAddOpen(false)} onSaved={load} />}
+      {lookup && <TxidSheet a={lookup} onClose={() => setLookup(undefined)} onSaved={load} />}
       {sale && <SaleSheet sale={sale === 'new' ? undefined : sale} chains={summaries.map((s) => s.chain)} onClose={() => setSale(undefined)} onSaved={load} />}
       {tx && <TxSheet tx={tx} onClose={() => setTx(undefined)} onSaved={load} />}
     </>
   );
 }
 
-function AddressRow({ a, busy, disabled, onSync, onDelete }: { a: CryptoAddress; busy: boolean; disabled: boolean; onSync: () => void; onDelete: () => void }) {
+function AddressRow({
+  a,
+  busy,
+  disabled,
+  onSync,
+  onLookup,
+  onDelete,
+}: {
+  a: CryptoAddress;
+  busy: boolean;
+  disabled: boolean;
+  onSync: () => void;
+  /** 按交易签名添加；目前只有 SOL 支持 */
+  onLookup?: () => void;
+  onDelete: () => void;
+}) {
   const status = busy
     ? t('crypto.syncing')
     : a.syncedAt
       ? `${a.complete ? t('crypto.complete') : t('crypto.partial')} / ${when(a.syncedAt)}`
       : t('crypto.neverSynced');
   return (
-    <div className="cell">
+    <div className="cell crypto-address">
       <span className="cell-l">
         {a.chain} / {a.label || short(a.address)}
         <small style={{ wordBreak: 'break-all' }}>
@@ -349,6 +368,11 @@ function AddressRow({ a, busy, disabled, onSync, onDelete }: { a: CryptoAddress;
         </small>
       </span>
       <span className="cell-r" style={{ gap: 8, display: 'flex' }}>
+        {onLookup && (
+          <button className="btn sm" disabled={disabled} onClick={onLookup}>
+            <Icon name="plus" /> {t('crypto.addTx')}
+          </button>
+        )}
         <button className="btn sm" disabled={disabled} onClick={onSync}>
           <Icon name="download" /> {t('crypto.sync')}
         </button>
@@ -357,6 +381,54 @@ function AddressRow({ a, busy, disabled, onSync, onDelete }: { a: CryptoAddress;
         </ConfirmButton>
       </span>
     </div>
+  );
+}
+
+/** 按交易签名添加一笔：服务端只查这一笔，金额、时间和价格自动填写 */
+function TxidSheet({ a, onClose, onSaved }: { a: CryptoAddress; onClose: () => void; onSaved: () => Promise<void> }) {
+  const [txid, setTxid] = useState('');
+  const [busy, setBusy] = useState(false);
+  const ok = validTxid(a.chain, txid);
+  const save = async () => {
+    setBusy(true);
+    try {
+      const r = await api<{ added: number; existed: number; priced: number }>('/api/crypto/txs', {
+        method: 'POST',
+        body: JSON.stringify({ chain: a.chain, address: a.address, txid: txid.trim() }),
+      });
+      toast(r.added ? t('crypto.txAdded', { priced: r.priced }) : t('crypto.txExists'));
+      await onSaved();
+      onClose();
+    } catch (e) {
+      toast(e instanceof Error ? e.message : String(e), 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Sheet
+      narrow
+      title={t('crypto.addTxTitle')}
+      onClose={onClose}
+      foot={
+        <>
+          <span className="grow" />
+          <button className="btn" onClick={onClose}>
+            {t('crypto.cancel')}
+          </button>
+          <button className="btn primary" disabled={!ok || busy} onClick={() => void save()}>
+            {busy ? t('crypto.lookingUp') : t('crypto.lookup')}
+          </button>
+        </>
+      }
+    >
+      <Group foot={txid && !ok ? t('crypto.badTxid') : t('crypto.txidHint')}>
+        <Cell label={t('crypto.address')}>{a.label || short(a.address)}</Cell>
+        <Cell label={t('crypto.txid')}>
+          <input autoFocus value={txid} spellCheck={false} onChange={(e) => setTxid(e.target.value)} />
+        </Cell>
+      </Group>
+    </Sheet>
   );
 }
 

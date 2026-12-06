@@ -78,6 +78,12 @@
     "noAddress": "アドレスが見つかりません",
     "noSale": "売却が見つかりません",
     "noTx": "取引が見つかりません",
-    "upstream": "{host} が {status} を返しました。しばらくしてから再試行してください"
+    "upstream": "{host} が {status} を返しました。しばらくしてから再試行してください",
+    "badTxid": "トランザクション署名の形式が正しくありません",
+    "lookupUnsupported": "このチェーンは署名での追加にまだ対応していません",
+    "txNotFound": "トランザクションが見つかりません。署名が誤っているか、まだ確定していない可能性があります",
+    "txUnrelated": "このトランザクションはこのアドレスの残高を変えていません",
+    "limited": "{host} がレート制限中です。しばらくしてから再試行してください",
+    "rpcBlocked": "{host} がリクエストを拒否しました（{status}）。公式の公開エンドポイントは Cloudflare Workers からのリクエストを受け付けません。SOLANA_RPC_URL に独自の Solana RPC URL を設定してください"
   }
 }

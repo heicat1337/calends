@@ -112,5 +112,14 @@
   "priceHint": "Fiyatı silerseniz bir sonraki eşitlemede yeniden sorgulanır.",
   "saleDate": "Tarih",
   "waiting": "{host} istekleri sınırlıyor; {seconds} sn sonra devam edilecek",
-  "rateLimited": "{host} sınırlamaya devam ediyor. İlerleme kaydedildi; daha sonra yeniden eşitleyin."
+  "rateLimited": "{host} sınırlamaya devam ediyor. İlerleme kaydedildi; daha sonra yeniden eşitleyin.",
+  "addTx": "İmzayla ekle",
+  "addTxTitle": "İşlem imzasıyla ekle",
+  "txid": "İmza",
+  "txidHint": "Bu adresin aldığı veya gönderdiği bir işlemin imzasını yapıştırın. Yalnızca bu işlem sorgulanır; tutar, zaman ve fiyat otomatik doldurulur.",
+  "lookup": "Sorgula ve ekle",
+  "lookingUp": "Sorgulanıyor…",
+  "txAdded": "Eklendi; {priced} fiyat bulundu",
+  "txExists": "Bu işlem zaten kayıtlı",
+  "badTxid": "Bu bir işlem imzasına benzemiyor"
 }

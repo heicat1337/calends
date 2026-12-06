@@ -74,6 +74,12 @@
     "noAddress": "找不到这个地址",
     "noSale": "找不到这笔卖出",
     "noTx": "找不到这笔交易",
-    "upstream": "{host} 返回 {status}，请稍后再试"
+    "upstream": "{host} 返回 {status}，请稍后再试",
+    "badTxid": "交易签名格式不对",
+    "lookupUnsupported": "这条链暂不支持按签名添加",
+    "txNotFound": "没查到这笔交易，可能签名有误或尚未最终确认",
+    "txUnrelated": "这笔交易没有改变该地址的余额",
+    "limited": "{host} 限流，请稍后再试",
+    "rpcBlocked": "{host} 拒绝了请求（{status}）。官方公共节点不接受来自 Cloudflare Worker 的请求，请在 SOLANA_RPC_URL 配置自己的 Solana RPC 地址"
   }
 }

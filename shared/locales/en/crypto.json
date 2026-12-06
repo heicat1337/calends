@@ -112,5 +112,14 @@
   "priceHint": "Clear the price to look it up again on the next sync.",
   "saleDate": "Date",
   "waiting": "{host} is rate-limiting requests; waiting {seconds}s before continuing",
-  "rateLimited": "{host} keeps rate-limiting. Progress is saved; sync again later to continue."
+  "rateLimited": "{host} keeps rate-limiting. Progress is saved; sync again later to continue.",
+  "addTx": "Add by signature",
+  "addTxTitle": "Add by transaction signature",
+  "txid": "Signature",
+  "txidHint": "Paste the signature of a transaction this address received or sent. Only that transaction is looked up; amount, time and price are filled in automatically.",
+  "lookup": "Look up and add",
+  "lookingUp": "Looking up…",
+  "txAdded": "Added; {priced} prices found",
+  "txExists": "This transaction is already recorded",
+  "badTxid": "This doesn't look like a transaction signature"
 }

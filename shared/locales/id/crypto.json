@@ -97,5 +97,14 @@
   "priceHint": "Kosongkan harga agar dicari ulang saat sinkronisasi berikutnya.",
   "saleDate": "Tanggal",
   "waiting": "{host} membatasi permintaan; lanjut dalam {seconds} detik",
-  "rateLimited": "{host} masih membatasi. Progres sudah tersimpan; sinkronkan lagi nanti."
+  "rateLimited": "{host} masih membatasi. Progres sudah tersimpan; sinkronkan lagi nanti.",
+  "addTx": "Tambah lewat tanda tangan",
+  "addTxTitle": "Tambah lewat tanda tangan transaksi",
+  "txid": "Tanda tangan",
+  "txidHint": "Tempel tanda tangan transaksi yang diterima atau dikirim alamat ini. Hanya transaksi itu yang dicari; jumlah, waktu, dan harga diisi otomatis.",
+  "lookup": "Cari dan tambahkan",
+  "lookingUp": "Mencari…",
+  "txAdded": "Ditambahkan; {priced} harga ditemukan",
+  "txExists": "Transaksi ini sudah tercatat",
+  "badTxid": "Ini tidak tampak seperti tanda tangan transaksi"
 }

@@ -22,6 +22,11 @@ export function validAddress(chain: CryptoChain, address: string): boolean {
   return /^(ltc1[02-9ac-hj-np-z]{11,87}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
 }
 
+/** 交易签名格式粗检（目前只用于 SOL 按签名添加）：64 字节签名的 base58，约 87–88 个字符 */
+export function validTxid(chain: CryptoChain, txid: string): boolean {
+  return chain === 'SOL' && /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(txid.trim());
+}
+
 /** 同一地址比较：ETH 不分大小写，比特币系的 base58 区分大小写、bech32 统一小写；SOL 是 base58，区分大小写 */
 export const addressKey = (chain: CryptoChain, a: string) =>
   chain === 'ETH' || ((chain === 'BTC' || chain === 'LTC') && /^(bc1|ltc1)/i.test(a)) ? a.toLowerCase() : a;

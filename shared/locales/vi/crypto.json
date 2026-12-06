@@ -97,5 +97,14 @@
   "priceHint": "Xóa giá để tra lại ở lần đồng bộ sau.",
   "saleDate": "Ngày",
   "waiting": "{host} đang giới hạn yêu cầu; tiếp tục sau {seconds} giây",
-  "rateLimited": "{host} vẫn giới hạn. Tiến độ đã được lưu; hãy đồng bộ lại sau."
+  "rateLimited": "{host} vẫn giới hạn. Tiến độ đã được lưu; hãy đồng bộ lại sau.",
+  "addTx": "Thêm theo chữ ký",
+  "addTxTitle": "Thêm theo chữ ký giao dịch",
+  "txid": "Chữ ký",
+  "txidHint": "Dán chữ ký của giao dịch mà địa chỉ này đã nhận hoặc gửi. Chỉ tra cứu giao dịch đó; số lượng, thời gian và giá được điền tự động.",
+  "lookup": "Tra cứu và thêm",
+  "lookingUp": "Đang tra cứu…",
+  "txAdded": "Đã thêm; tìm được {priced} giá",
+  "txExists": "Giao dịch này đã có trong sổ",
+  "badTxid": "Đây không giống chữ ký giao dịch"
 }

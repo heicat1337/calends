@@ -97,5 +97,14 @@
   "priceHint": "清空单价后，下次同步会重新查询。",
   "saleDate": "日期",
   "waiting": "{host} 限流，{seconds} 秒后继续",
-  "rateLimited": "{host} 持续限流。进度已保存，稍后再同步会接着拉取。"
+  "rateLimited": "{host} 持续限流。进度已保存，稍后再同步会接着拉取。",
+  "addTx": "按签名添加",
+  "addTxTitle": "按交易签名添加",
+  "txid": "交易签名",
+  "txidHint": "粘贴这个地址收到或转出的交易签名。只查询这一笔，金额、时间和价格会自动填写。",
+  "lookup": "查询并添加",
+  "lookingUp": "查询中…",
+  "txAdded": "已添加，查到 {priced} 个价格",
+  "txExists": "这笔交易已经在账上了",
+  "badTxid": "这不像是交易签名"
 }

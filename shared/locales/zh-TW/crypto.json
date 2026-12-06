@@ -97,5 +97,14 @@
   "priceHint": "清空單價後，下次同步會重新查詢。",
   "saleDate": "日期",
   "waiting": "{host} 限流，{seconds} 秒後繼續",
-  "rateLimited": "{host} 持續限流。進度已儲存，稍後再同步會接著取得。"
+  "rateLimited": "{host} 持續限流。進度已儲存，稍後再同步會接著取得。",
+  "addTx": "依簽章新增",
+  "addTxTitle": "依交易簽章新增",
+  "txid": "交易簽章",
+  "txidHint": "貼上這個地址收到或轉出的交易簽章。只查詢這一筆，金額、時間和價格會自動填寫。",
+  "lookup": "查詢並新增",
+  "lookingUp": "查詢中…",
+  "txAdded": "已新增，查到 {priced} 個價格",
+  "txExists": "這筆交易已經在帳上了",
+  "badTxid": "這不像是交易簽章"
 }
