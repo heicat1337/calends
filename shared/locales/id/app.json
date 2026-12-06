@@ -15,7 +15,8 @@
     "ai": "Akses AI",
     "more": "Lainnya",
     "label": "Navigasi utama",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "crypto": "Kripto"
   },
   "navShort": {
     "overview": "Beranda",
@@ -31,7 +32,8 @@
     "settings": "Setelan",
     "new": "Baru",
     "theme": "Tema",
-    "currency": "Valuta"
+    "currency": "Valuta",
+    "crypto": "Kripto"
   },
   "login": {
     "username": "Akun",

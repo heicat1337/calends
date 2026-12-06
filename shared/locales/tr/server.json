@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "Geri yükleme öncesi yedek başarısız oldu; defter değişmedi: {error}"
   },
   "conflict": "Defter az önce başka bir yerde değiştirildi. Yenileyip tekrar deneyin.",
-  "duplicateId": "İçe aktarmada yinelenen abonelik kimliği: {id}"
+  "duplicateId": "İçe aktarmada yinelenen abonelik kimliği: {id}",
+  "crypto": {
+    "badAddress": "Bu zincir için geçersiz adres",
+    "badChain": "Desteklenmeyen zincir",
+    "badNumber": "Geçersiz sayı: {field}",
+    "badTime": "Geçersiz zaman",
+    "duplicate": "Bu adres zaten eklendi",
+    "noAddress": "Adres bulunamadı",
+    "noSale": "Satış bulunamadı",
+    "noTx": "İşlem bulunamadı",
+    "upstream": "{host} {status} döndürdü, daha sonra tekrar deneyin"
+  }
 }

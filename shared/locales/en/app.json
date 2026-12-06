@@ -15,7 +15,8 @@
     "ai": "AI access",
     "more": "More",
     "label": "Main navigation",
-    "settings": "Settings"
+    "settings": "Settings",
+    "crypto": "Crypto"
   },
   "navShort": {
     "overview": "Overview",
@@ -31,7 +32,8 @@
     "settings": "Settings",
     "new": "New",
     "theme": "Theme",
-    "currency": "Currency"
+    "currency": "Currency",
+    "crypto": "Crypto"
   },
   "login": {
     "username": "Account",

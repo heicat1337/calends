@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "O backup antes da restauração falhou; o registro não foi alterado: {error}"
   },
   "conflict": "O registro acabou de ser alterado em outro lugar. Atualize e tente novamente.",
-  "duplicateId": "ID de assinatura duplicado na importação: {id}"
+  "duplicateId": "ID de assinatura duplicado na importação: {id}",
+  "crypto": {
+    "badAddress": "Endereço inválido para esta rede",
+    "badChain": "Rede não suportada",
+    "badNumber": "Número inválido: {field}",
+    "badTime": "Data inválida",
+    "duplicate": "Este endereço já foi adicionado",
+    "noAddress": "Endereço não encontrado",
+    "noSale": "Venda não encontrada",
+    "noTx": "Transação não encontrada",
+    "upstream": "{host} retornou {status}, tente mais tarde"
+  }
 }

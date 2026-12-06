@@ -68,5 +68,16 @@
     "beforeRestoreFailed": "Pencadangan sebelum pemulihan gagal; buku tidak berubah: {error}"
   },
   "conflict": "Catatan baru saja diubah di tempat lain. Muat ulang lalu coba lagi.",
-  "duplicateId": "ID langganan duplikat dalam impor: {id}"
+  "duplicateId": "ID langganan duplikat dalam impor: {id}",
+  "crypto": {
+    "badAddress": "Alamat tidak valid untuk jaringan ini",
+    "badChain": "Jaringan tidak didukung",
+    "badNumber": "Angka tidak valid: {field}",
+    "badTime": "Waktu tidak valid",
+    "duplicate": "Alamat ini sudah ditambahkan",
+    "noAddress": "Alamat tidak ditemukan",
+    "noSale": "Penjualan tidak ditemukan",
+    "noTx": "Transaksi tidak ditemukan",
+    "upstream": "{host} mengembalikan {status}, coba lagi nanti"
+  }
 }

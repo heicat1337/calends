@@ -15,7 +15,8 @@
     "ai": "Доступ для ИИ",
     "more": "Ещё",
     "label": "Основная навигация",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "crypto": "Крипто"
   },
   "navShort": {
     "overview": "Обзор",
@@ -31,7 +32,8 @@
     "settings": "Опции",
     "new": "Создать",
     "theme": "Тема",
-    "currency": "Валюта"
+    "currency": "Валюта",
+    "crypto": "Крипто"
   },
   "login": {
     "username": "Аккаунт",

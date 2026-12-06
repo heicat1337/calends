@@ -15,7 +15,8 @@
     "ai": "AI 연동",
     "more": "더보기",
     "label": "주 탐색",
-    "settings": "설정"
+    "settings": "설정",
+    "crypto": "암호화폐"
   },
   "navShort": {
     "overview": "개요",
@@ -31,7 +32,8 @@
     "settings": "설정",
     "new": "추가",
     "theme": "테마",
-    "currency": "통화"
+    "currency": "통화",
+    "crypto": "암호화폐"
   },
   "login": {
     "username": "계정",

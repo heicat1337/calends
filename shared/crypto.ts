@@ -1,0 +1,272 @@
+// 链上收款：把 BTC/LTC/ETH 地址收到的原生币按上链时的美元价记成本，再用卖出记录算已实现/未实现盈亏。
+// 这里只放纯计算（解析链上接口返回、成本匹配），浏览器和 Worker 共用；抓取与存储在 worker/crypto.ts。
+
+export const CRYPTO_CHAINS = ['BTC', 'LTC', 'ETH'] as const;
+export type CryptoChain = (typeof CRYPTO_CHAINS)[number];
+export type CostMethod = 'fifo' | 'avg';
+
+/** 各链最小单位的小数位：聪、利特、wei */
+export const CHAIN_DECIMALS: Record<CryptoChain, number> = { BTC: 8, LTC: 8, ETH: 18 };
+/** 价格交易对（USDT 计价，按 1:1 视作美元） */
+export const CHAIN_SYMBOL: Record<CryptoChain, string> = { BTC: 'BTCUSDT', LTC: 'LTCUSDT', ETH: 'ETHUSDT' };
+
+export const isChain = (v: unknown): v is CryptoChain => typeof v === 'string' && (CRYPTO_CHAINS as readonly string[]).includes(v);
+
+/** 地址格式粗检：只挡住明显贴错链的情况，真正是否存在以链上接口为准 */
+export function validAddress(chain: CryptoChain, address: string): boolean {
+  const a = address.trim();
+  if (chain === 'ETH') return /^0x[0-9a-fA-F]{40}$/.test(a);
+  if (chain === 'BTC') return /^(bc1[02-9ac-hj-np-z]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
+  return /^(ltc1[02-9ac-hj-np-z]{11,87}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
+}
+
+/** 同一地址比较：ETH 不分大小写，比特币系的 base58 区分大小写、bech32 统一小写 */
+export const addressKey = (chain: CryptoChain, a: string) => (chain === 'ETH' || /^(bc1|ltc1)/i.test(a) ? a.toLowerCase() : a);
+
+/** 最小单位整数（字符串，可能超出安全整数）→ 十进制字符串，不经过浮点 */
+export function fromUnits(raw: string | number | bigint, decimals: number): string {
+  let v = BigInt(raw);
+  const neg = v < 0n;
+  if (neg) v = -v;
+  const s = v.toString().padStart(decimals + 1, '0');
+  const int = s.slice(0, s.length - decimals);
+  const frac = s.slice(s.length - decimals).replace(/0+$/, '');
+  return `${neg ? '-' : ''}${int}${frac ? `.${frac}` : ''}`;
+}
+
+/** 一条链上流水：某地址在某笔交易里的净收入（in）或净转出（out） */
+export interface CryptoTx {
+  chain: CryptoChain;
+  address: string;
+  txid: string;
+  /** 上链时间，Unix 秒 */
+  ts: number;
+  dir: 'in' | 'out';
+  /** 十进制字符串；转出不含网络费 */
+  amount: string;
+  fee: string;
+  /** 收入时为付款方地址，转出时为收款方地址；用于判断是不是自己地址之间互转 */
+  counterparties: string[];
+  /** 上链那一分钟的美元单价；查不到时为 null，不能当作 0 */
+  price: string | null;
+  priceSrc: string | null;
+  note: string;
+}
+
+export interface CryptoSale {
+  id: string;
+  chain: CryptoChain;
+  ts: number;
+  amount: string;
+  /** 卖出单价（美元） */
+  price: string;
+  /** 手续费（美元） */
+  fee: string;
+  note: string;
+}
+
+export interface CryptoAddress {
+  chain: CryptoChain;
+  address: string;
+  label: string;
+  /** 历史是否已全部拉完 */
+  complete: boolean;
+  syncedAt: number | null;
+}
+
+// ---------------------------------------------------------------- 解析：mempool.space / litecoinspace（Esplora 格式）
+interface EsploraTx {
+  txid: string;
+  fee?: number;
+  status?: { confirmed?: boolean; block_time?: number };
+  vin: Array<{ prevout?: { scriptpubkey_address?: string; value?: number } | null }>;
+  vout: Array<{ scriptpubkey_address?: string; value?: number }>;
+}
+
+export function parseEsplora(chain: CryptoChain, address: string, txs: EsploraTx[]): Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] {
+  const d = CHAIN_DECIMALS[chain];
+  const out: Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] = [];
+  for (const t of txs) {
+    if (!t.status?.confirmed || !t.status.block_time) continue;
+    const ins = t.vin.map((v) => v.prevout ?? {});
+    const sent = ins.filter((p) => p.scriptpubkey_address === address).reduce((s, p) => s + BigInt(p.value ?? 0), 0n);
+    const recv = t.vout.filter((o) => o.scriptpubkey_address === address).reduce((s, o) => s + BigInt(o.value ?? 0), 0n);
+    const senders = [...new Set(ins.map((p) => p.scriptpubkey_address).filter((x): x is string => !!x && x !== address))];
+    const receivers = [...new Set(t.vout.map((o) => o.scriptpubkey_address).filter((x): x is string => !!x && x !== address))];
+    const net = recv - sent;
+    const base = { chain, address, txid: t.txid, ts: t.status.block_time };
+    if (net > 0n) out.push({ ...base, dir: 'in', amount: fromUnits(net, d), fee: '0', counterparties: senders });
+    else if (net < 0n) {
+      // 只有本地址出钱时网络费才算在这里；多方合资的交易无法拆分，整笔转出视为转给对方
+      const fee = BigInt(t.fee ?? 0);
+      const solo = senders.length === 0;
+      const moved = solo ? -net - fee : -net;
+      out.push({ ...base, dir: 'out', amount: fromUnits(moved > 0n ? moved : 0n, d), fee: solo ? fromUnits(fee, d) : '0', counterparties: receivers });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- 解析：Blockscout v2
+interface BlockscoutTx {
+  hash?: string;
+  transaction_hash?: string;
+  index?: number;
+  status?: string;
+  result?: string;
+  success?: boolean;
+  timestamp: string;
+  value?: string;
+  fee?: { value?: string } | null;
+  from?: { hash?: string } | null;
+  to?: { hash?: string } | null;
+}
+
+export function parseBlockscout(address: string, kind: 'tx' | 'internal', items: BlockscoutTx[]): Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] {
+  const me = address.toLowerCase();
+  const out: Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>[] = [];
+  for (const t of items) {
+    if (kind === 'tx' ? t.status !== 'ok' : t.success === false) continue;
+    const from = (t.from?.hash ?? '').toLowerCase();
+    const to = (t.to?.hash ?? '').toLowerCase();
+    const value = BigInt(t.value ?? '0');
+    const ts = Math.floor(Date.parse(t.timestamp) / 1000);
+    if (!Number.isFinite(ts)) continue;
+    const txid = kind === 'tx' ? t.hash! : `${t.transaction_hash}#i${t.index ?? 0}`;
+    const base = { chain: 'ETH' as const, address, txid, ts };
+    if (to === me && from !== me && value > 0n) out.push({ ...base, dir: 'in', amount: fromUnits(value, 18), fee: '0', counterparties: from ? [from] : [] });
+    else if (kind === 'tx' && from === me)
+      // 合约调用等转出 0 ETH 的交易也记下网络费
+      out.push({ ...base, dir: 'out', amount: fromUnits(value, 18), fee: fromUnits(t.fee?.value ?? '0', 18), counterparties: to ? [to] : [] });
+    else if (kind === 'internal' && from === me && value > 0n)
+      out.push({ ...base, dir: 'out', amount: fromUnits(value, 18), fee: '0', counterparties: to ? [to] : [] });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- 成本与盈亏
+export interface Lot {
+  tx: CryptoTx;
+  amount: number;
+  price: number | null;
+  cost: number | null;
+  left: number;
+}
+
+export interface SaleResult {
+  sale: CryptoSale;
+  proceeds: number;
+  /** 匹配到的成本；所匹配的收款里有缺价格的时为 NaN */
+  cost: number;
+  pnl: number;
+  /** 卖出时可用持仓不足的数量（卖出早于收款或多于收款） */
+  short: number;
+}
+
+export interface ChainSummary {
+  chain: CryptoChain;
+  method: CostMethod;
+  lots: Lot[];
+  sales: SaleResult[];
+  received: number;
+  /** 所有外部收款的成本；有收款缺价格时为 NaN */
+  cost: number;
+  missingPrice: number;
+  sold: number;
+  realized: number;
+  holding: number;
+  holdingCost: number;
+  /** 链上转给外部的数量（不含网络费），用来和卖出记录对账 */
+  sentOut: number;
+  fees: number;
+  current: number | null;
+  unrealized: number | null;
+}
+
+/** 是否是自己地址之间的互转：对方地址全都是已登记的同链地址 */
+export function isInternal(tx: CryptoTx, own: Set<string>): boolean {
+  return tx.counterparties.length > 0 && tx.counterparties.every((c) => own.has(addressKey(tx.chain, c)));
+}
+
+const num = (s: string | null) => (s == null || s === '' ? null : Number(s));
+
+/**
+ * 计算一条链的成本与盈亏。成本 = 外部收款数量 × 收款时单价；自有地址互转不算收入。
+ * 卖出按 FIFO（先收先卖）或移动平均扣成本，只能匹配卖出时间之前的收款。
+ */
+export function summarize(
+  chain: CryptoChain,
+  txs: CryptoTx[],
+  sales: CryptoSale[],
+  ownAddresses: string[],
+  method: CostMethod,
+  current: number | null,
+): ChainSummary {
+  const own = new Set(ownAddresses.map((a) => addressKey(chain, a)));
+  const mine = txs.filter((t) => t.chain === chain);
+  const lots: Lot[] = mine
+    .filter((t) => t.dir === 'in' && !isInternal(t, own))
+    .sort((a, b) => a.ts - b.ts || a.txid.localeCompare(b.txid))
+    .map((tx) => {
+      const amount = Number(tx.amount);
+      const price = num(tx.price);
+      return { tx, amount, price, cost: price == null ? null : amount * price, left: amount };
+    });
+  const lotCost = (l: Lot, qty: number) => (l.price == null ? NaN : qty * l.price);
+  const results: SaleResult[] = [];
+  for (const sale of [...sales].filter((s) => s.chain === chain).sort((a, b) => a.ts - b.ts)) {
+    let need = Number(sale.amount);
+    const proceeds = need * Number(sale.price) - Number(sale.fee || 0);
+    const avail = lots.filter((l) => l.tx.ts <= sale.ts && l.left > 1e-12);
+    let cost = 0;
+    if (method === 'avg') {
+      const qty = avail.reduce((s, l) => s + l.left, 0);
+      const take = Math.min(need, qty);
+      const tot = avail.reduce((s, l) => s + lotCost(l, l.left), 0);
+      cost = qty > 0 ? (tot / qty) * take : 0;
+      const ratio = qty > 0 ? (qty - take) / qty : 0;
+      for (const l of avail) l.left *= ratio;
+      need -= take;
+    } else {
+      for (const l of avail) {
+        if (need <= 1e-12) break;
+        const take = Math.min(need, l.left);
+        l.left -= take;
+        need -= take;
+        cost += lotCost(l, take);
+      }
+    }
+    results.push({ sale, proceeds, cost, pnl: proceeds - cost, short: need > 1e-12 ? need : 0 });
+  }
+  const received = lots.reduce((s, l) => s + l.amount, 0);
+  const missingPrice = lots.filter((l) => l.price == null).length;
+  const holding = lots.reduce((s, l) => s + l.left, 0);
+  const holdingCost = lots.reduce((s, l) => s + (l.left > 1e-12 ? lotCost(l, l.left) : 0), 0);
+  const outs = mine.filter((t) => t.dir === 'out');
+  return {
+    chain,
+    method,
+    lots,
+    sales: results,
+    received,
+    cost: lots.reduce((s, l) => s + (l.cost ?? NaN), 0),
+    missingPrice,
+    sold: results.reduce((s, r) => s + Number(r.sale.amount), 0),
+    realized: results.reduce((s, r) => s + r.pnl, 0),
+    holding,
+    holdingCost,
+    sentOut: outs.filter((t) => !isInternal(t, own)).reduce((s, t) => s + Number(t.amount), 0),
+    fees: outs.reduce((s, t) => s + Number(t.fee), 0),
+    current,
+    unrealized: current == null ? null : holding * current - holdingCost,
+  };
+}
+
+/** 从一组 K 线（[开盘时间毫秒, 开盘价, ...]）里取某时刻所在那一分钟的开盘价 */
+export function klineAt(klines: Array<[number, string, ...unknown[]]>, ts: number): string | null {
+  const minute = Math.floor(ts / 60) * 60_000;
+  let best: [number, string, ...unknown[]] | undefined;
+  for (const k of klines) if (k[0] <= minute && (!best || k[0] > best[0])) best = k;
+  // 交易所停机或该分钟没有成交时会缺 K 线，最多向前借 10 分钟
+  return best && minute - best[0] <= 10 * 60_000 ? best[1] : null;
+}

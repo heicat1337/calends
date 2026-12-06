@@ -15,7 +15,8 @@
     "ai": "Accès IA",
     "more": "Plus",
     "label": "Navigation principale",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "crypto": "Crypto"
   },
   "navShort": {
     "overview": "Aperçu",
@@ -31,7 +32,8 @@
     "settings": "Réglages",
     "new": "Nouveau",
     "theme": "Thème",
-    "currency": "Devise"
+    "currency": "Devise",
+    "crypto": "Crypto"
   },
   "login": {
     "username": "Compte",

@@ -68,5 +68,16 @@
     "beforeRestoreFailed": "Sao lưu trước khi khôi phục thất bại; sổ không thay đổi: {error}"
   },
   "conflict": "Sổ vừa được thay đổi ở nơi khác. Hãy tải lại và thử lại.",
-  "duplicateId": "Mã gói đăng ký bị trùng khi nhập: {id}"
+  "duplicateId": "Mã gói đăng ký bị trùng khi nhập: {id}",
+  "crypto": {
+    "badAddress": "Địa chỉ không hợp lệ cho chuỗi này",
+    "badChain": "Chuỗi không được hỗ trợ",
+    "badNumber": "Số không hợp lệ: {field}",
+    "badTime": "Thời gian không hợp lệ",
+    "duplicate": "Địa chỉ này đã được thêm",
+    "noAddress": "Không tìm thấy địa chỉ",
+    "noSale": "Không tìm thấy lệnh bán",
+    "noTx": "Không tìm thấy giao dịch",
+    "upstream": "{host} trả về {status}, vui lòng thử lại sau"
+  }
 }

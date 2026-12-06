@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "Die Sicherung vor der Wiederherstellung ist fehlgeschlagen; das Konto ist unverändert: {error}"
   },
   "conflict": "Das Konto wurde gerade an anderer Stelle geändert. Bitte neu laden und erneut versuchen.",
-  "duplicateId": "Doppelte Abo-ID im Import: {id}"
+  "duplicateId": "Doppelte Abo-ID im Import: {id}",
+  "crypto": {
+    "badAddress": "Ungültige Adresse für diese Chain",
+    "badChain": "Nicht unterstützte Chain",
+    "badNumber": "Ungültige Zahl: {field}",
+    "badTime": "Ungültige Zeit",
+    "duplicate": "Diese Adresse ist bereits hinzugefügt",
+    "noAddress": "Adresse nicht gefunden",
+    "noSale": "Verkauf nicht gefunden",
+    "noTx": "Transaktion nicht gefunden",
+    "upstream": "{host} lieferte {status}, bitte später erneut versuchen"
+  }
 }

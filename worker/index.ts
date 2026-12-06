@@ -1,3 +1,4 @@
+import { cryptoApi } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
 import { validateAvatar, validatePeopleAvatars } from '../shared/avatar.ts';
 import { normalizeBasePath, stripBase, siteUrl, withBase } from '../shared/base.ts';
@@ -229,6 +230,11 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
     if (sub === 'pages' && method === 'POST') return json(await saveFilePages(req, env, fileId));
     if (!sub && method === 'PATCH') return json(await patchFile(req, env, fileId));
     if (!sub && method === 'DELETE') return (await deleteFile(env, fileId), json({ ok: true }));
+  }
+  // 链上收款：地址、流水、卖出记录只在登录后可读写，不进公开页和 MCP
+  if (path === '/api/crypto' || path.startsWith('/api/crypto/')) {
+    const res = await cryptoApi(req, env, path);
+    if (res) return res;
   }
   // 已登录：运行方式，设置页据此给出升级方法
   if (path === '/api/runtime' && method === 'GET') return json({ runtime: env.RUNTIME ?? 'cloudflare' });

@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "The backup before restoring failed; the ledger is unchanged: {error}"
   },
   "conflict": "The ledger was just changed elsewhere. Refresh and try again.",
-  "duplicateId": "Duplicate subscription id in import: {id}"
+  "duplicateId": "Duplicate subscription id in import: {id}",
+  "crypto": {
+    "badAddress": "Invalid address for this chain",
+    "badChain": "Unsupported chain",
+    "badNumber": "Invalid number: {field}",
+    "badTime": "Invalid time",
+    "duplicate": "This address is already added",
+    "noAddress": "Address not found",
+    "noSale": "Sale not found",
+    "noTx": "Transaction not found",
+    "upstream": "{host} returned {status}, try again later"
+  }
 }

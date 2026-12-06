@@ -64,5 +64,16 @@
     "beforeRestoreFailed": "還原前嘅自動備份失敗，帳本未有改動：{error}"
   },
   "conflict": "帳本剛被其他地方修改，請重新整理後再試",
-  "duplicateId": "匯入的訂閱 id 重複：{id}"
+  "duplicateId": "匯入的訂閱 id 重複：{id}",
+  "crypto": {
+    "badAddress": "地址格式與所選鏈不符",
+    "badChain": "不支援的鏈",
+    "badNumber": "數字無效：{field}",
+    "badTime": "時間無效",
+    "duplicate": "這個地址已經新增過了",
+    "noAddress": "找不到這個地址",
+    "noSale": "找不到這筆賣出",
+    "noTx": "找不到這筆交易",
+    "upstream": "{host} 回傳 {status}，請稍後再試"
+  }
 }

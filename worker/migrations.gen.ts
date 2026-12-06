@@ -95,5 +95,14 @@ export const MIGRATIONS: Array<{ name: string; statements: string[] }> = [
       "-- Link collection receipt attachments directly to a shared-plan member receipt or proxy receipt id.\nALTER TABLE files ADD COLUMN receipt_id TEXT",
       "CREATE INDEX files_receipt ON files (sub_id, receipt_id)"
     ]
+  },
+  {
+    "name": "0012_crypto.sql",
+    "statements": [
+      "-- 链上收款：登记的 BTC/LTC/ETH 地址、从链上拉到的流水（含上链时的美元单价）、手动记的卖出，以及 K 线价格缓存。\nCREATE TABLE crypto_addresses (\n  chain TEXT NOT NULL,\n  address TEXT NOT NULL,\n  label TEXT NOT NULL DEFAULT '',\n  cursor TEXT,\n  complete INTEGER NOT NULL DEFAULT 0,\n  synced_at INTEGER,\n  created_at TEXT NOT NULL DEFAULT (datetime('now')),\n  PRIMARY KEY (chain, address)\n)",
+      "CREATE TABLE crypto_txs (\n  chain TEXT NOT NULL,\n  address TEXT NOT NULL,\n  txid TEXT NOT NULL,\n  dir TEXT NOT NULL,\n  ts INTEGER NOT NULL,\n  amount TEXT NOT NULL,\n  fee TEXT NOT NULL DEFAULT '0',\n  counterparties TEXT NOT NULL DEFAULT '[]',\n  price TEXT,\n  price_src TEXT,\n  note TEXT NOT NULL DEFAULT '',\n  PRIMARY KEY (chain, address, txid, dir)\n)",
+      "CREATE INDEX crypto_txs_ts ON crypto_txs (chain, ts)",
+      "CREATE TABLE crypto_sales (\n  id TEXT PRIMARY KEY,\n  chain TEXT NOT NULL,\n  ts INTEGER NOT NULL,\n  amount TEXT NOT NULL,\n  price TEXT NOT NULL,\n  fee TEXT NOT NULL DEFAULT '0',\n  note TEXT NOT NULL DEFAULT ''\n)"
+    ]
   }
 ];

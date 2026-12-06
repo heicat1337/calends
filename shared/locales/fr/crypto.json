@@ -1,0 +1,116 @@
+{
+  "title": "Encaissements crypto",
+  "sub": "Coût au cours on-chain, plus-value après la vente",
+  "addAddress": "Ajouter une adresse",
+  "addSale": "Enregistrer une vente",
+  "editSale": "Modifier la vente",
+  "added": "Adresse ajoutée",
+  "deleted": "Supprimé",
+  "saleAdded": "Vente enregistrée",
+  "saleSaved": "Vente mise à jour",
+  "txSaved": "Enregistré",
+  "address": "Adresse",
+  "label": "Libellé",
+  "labelPh": "Facultatif, p. ex. Boutique LTC",
+  "addressHint": "Collez une adresse de réception. L’historique provient d’explorateurs de blocs publics.",
+  "badAddress": "Cela ne ressemble pas à une adresse {chain}",
+  "addresses": {
+    "one": "{count} adresse",
+    "other": "{count} adresses"
+  },
+  "addressesFoot": "Les transferts entre vos propres adresses ne comptent pas comme revenu.",
+  "noAddresses": "Aucune adresse",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "deleteHint": "Supprime l’adresse et ses transactions synchronisées",
+  "deleteSaleHint": "Supprime cette vente",
+  "complete": "Historique complet",
+  "partial": "Historique incomplet, resynchronisez",
+  "neverSynced": "Pas encore synchronisée",
+  "sync": "Synchroniser",
+  "syncAll": "Tout synchroniser",
+  "syncing": "Synchronisation…",
+  "synced": "{label} : {added} nouvelles transactions, {priced} cours trouvés",
+  "m": {
+    "cost": "Coût total",
+    "realized": "P/V réalisée",
+    "value": "Valeur détenue",
+    "unrealized": "P/V latente"
+  },
+  "method": {
+    "fifo": "FIFO",
+    "avg": "Coût moyen"
+  },
+  "missingPrice": {
+    "one": "{count} encaissement sans cours ; ouvrez-le pour le saisir",
+    "other": "{count} encaissements sans cours ; ouvrez-les pour le saisir"
+  },
+  "s": {
+    "received": "Reçu",
+    "receivedSub": {
+      "one": "{count} encaissement",
+      "other": "{count} encaissements"
+    },
+    "cost": "Coût",
+    "avg": "Moyenne {price}",
+    "sold": "Vendu",
+    "realized": "P/V réalisée",
+    "holding": "Détenu",
+    "holdingCost": "Coût {cost}",
+    "current": "Cours actuel",
+    "value": "Valeur {value}",
+    "noPrice": "Indisponible",
+    "unrealized": "P/V latente",
+    "sentOut": "Envoyé on-chain",
+    "sentOutSub": "Pour rapprochement, pas compté comme vente"
+  },
+  "short": "La vente dépasse le disponible de {amount}",
+  "sales": {
+    "one": "{count} vente",
+    "other": "{count} ventes"
+  },
+  "noSales": "Aucune vente",
+  "salesFoot": "Saisissez le prix d’exécution de la plateforme. Chaque vente n’utilise que les encaissements antérieurs.",
+  "saleTime": "Heure (HH:MM)",
+  "saleAmount": "Quantité ({chain})",
+  "salePrice": "Prix (USD)",
+  "saleFee": "Frais (USD)",
+  "saleHint": "Saisissez quantité et prix",
+  "saleTotal": "Produit {total}",
+  "note": "Note",
+  "notePh": "Facultatif",
+  "txs": {
+    "one": "{count} transaction",
+    "other": "{count} transactions"
+  },
+  "showAll": "Afficher les transferts",
+  "txsFoot": "Le cours est l’ouverture en USD de la minute où la transaction a été confirmée.",
+  "noTxs": "Aucune transaction",
+  "more": "Afficher {count} de plus",
+  "noPriceShort": "Sans cours",
+  "kind": {
+    "in": "Reçu",
+    "out": "Envoyé",
+    "internalIn": "Depuis une adresse à vous",
+    "internalOut": "Vers une adresse à vous"
+  },
+  "time": "Date",
+  "tx": "Transaction",
+  "networkFee": "Frais réseau",
+  "priceSource": "Source du cours",
+  "src": {
+    "binance-1m": "Binance 1 minute",
+    "coinbase-1m": "Coinbase 1 minute",
+    "coinbase-1h": "Coinbase horaire",
+    "manual": "Saisi à la main",
+    "unavailable": "Introuvable"
+  },
+  "unitPrice": "Prix unitaire (USD)",
+  "priceAuto": "Vide = rechercher à nouveau",
+  "value": "Montant",
+  "priceHint": "Effacez le prix pour le rechercher à la prochaine synchronisation.",
+  "saleDate": "Date",
+  "waiting": "{host} limite les requêtes ; reprise dans {seconds} s",
+  "rateLimited": "{host} limite toujours. La progression est enregistrée ; resynchronisez plus tard."
+}
