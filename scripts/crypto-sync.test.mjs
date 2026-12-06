@@ -12,7 +12,8 @@ import { ensureMigrated } from '../worker/migrate.ts';
 
 const ESPLORA = 'https://litecoinspace.org/api';
 // 三个虚构的 LTC 地址，各有 60 笔历史收款（Esplora 每页 25 笔：25、25、10）
-const ADDRS = ['LfictionalAAAAAAAAAAAAAAAAAAAAAAAA', 'LfictionalBBBBBBBBBBBBBBBBBBBBBBBB', 'LfictionalCCCCCCCCCCCCCCCCCCCCCCCC'];
+// 虚构地址也要符合 LTC 的 base58 格式（不含 0、O、I、l）
+const ADDRS = ['A', 'B', 'C'].map((x) => `MFakeLtc${x.repeat(26)}`);
 const T0 = 1_700_000_000;
 const chains = new Map();
 const mkTx = (addr, i) => ({
