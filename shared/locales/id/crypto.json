@@ -15,7 +15,7 @@
   "addressHint": "Tempel alamat penerimaan. Riwayat diambil dari penjelajah blok publik.",
   "badAddress": "Ini tidak tampak seperti alamat {chain}",
   "addresses": "{count} alamat",
-  "addressesFoot": "Transfer antar alamat sendiri tidak dihitung sebagai pemasukan. Transaksi baru diambil otomatis setiap jam, secara inkremental.",
+  "addressesFoot": "Transfer antar alamat milik sendiri tidak dihitung sebagai pemasukan.",
   "noAddresses": "Belum ada alamat",
   "cancel": "Batal",
   "save": "Simpan",
@@ -122,5 +122,21 @@
     "hint": "Jumlah yang ingin Anda pegang jangka panjang. Kelebihannya ditampilkan sebagai jumlah yang bisa dipakai trading jangka pendek. Hanya disimpan di perangkat ini.",
     "amount": "Jumlah ({chain})",
     "clear": "Hapus"
+  },
+  "auto": {
+    "label": "Sinkron otomatis",
+    "last": "Terakhir {time}",
+    "never": "Belum pernah jalan",
+    "title": "Frekuensi sinkron otomatis",
+    "hint": "Mengambil transaksi baru semua alamat secara inkremental. Tiap putaran paling banyak 20 permintaan eksternal; jika alamat banyak, perlu beberapa putaran. Penjadwal memeriksa setiap 15 menit.",
+    "saved": "Tersimpan",
+    "i0": "Mati",
+    "i15": "Setiap 15 menit",
+    "i30": "Setiap 30 menit",
+    "i60": "Setiap jam",
+    "i180": "Setiap 3 jam",
+    "i360": "Setiap 6 jam",
+    "i720": "Setiap 12 jam",
+    "i1440": "Setiap hari"
   }
 }

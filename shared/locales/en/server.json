@@ -88,6 +88,7 @@
     "txNotFound": "Transaction not found; the ID may be wrong or not confirmed yet",
     "txUnrelated": "This transaction doesn't change this address's balance",
     "limited": "{host} is rate limiting, try again later",
-    "rpcBlocked": "{host} refused the request ({status}). The official public endpoint does not accept requests from Cloudflare Workers; set your own Solana RPC URL in SOLANA_RPC_URL"
+    "rpcBlocked": "{host} refused the request ({status}). The official public endpoint does not accept requests from Cloudflare Workers; set your own Solana RPC URL in SOLANA_RPC_URL",
+    "badInterval": "Unsupported sync frequency"
   }
 }

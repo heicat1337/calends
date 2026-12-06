@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { openD1 } from '../docker/d1.mjs';
 import { flatten, setLocale } from '../shared/i18n.ts';
 import server from '../shared/locales/zh-CN/server.json' with { type: 'json' };
-import { cryptoApi, scheduledCryptoSync } from '../worker/crypto.ts';
+import { cryptoApi, scheduledCrypto, scheduledCryptoSync } from '../worker/crypto.ts';
 import { ensureMigrated } from '../worker/migrate.ts';
 
 const ESPLORA = 'https://litecoinspace.org/api';
@@ -99,4 +99,26 @@ test('定时同步：历史拉完后每个地址只查最新一页；有新交�
   assert.equal(c[ADDRS[1]], 60);
   // 三个地址各一次最新页，加上给新交易查一次价格
   assert.equal(calls.length, ADDRS.length + 1);
+});
+
+test('定时同步按设置的频率触发：间隔内不再请求，关闭后不跑', async () => {
+  const call = (path, init) => cryptoApi(new Request(`https://x${path}`, init), env, path).then((r) => r.json());
+  assert.equal((await call('/api/crypto')).autoSync.interval, 60, '默认每小时');
+  const t = Date.UTC(2026, 11, 7, 3, 0);
+  calls = [];
+  await scheduledCrypto(env, t);
+  assert.ok(calls.length > 0, '从没跑过：这一轮就跑');
+  calls = [];
+  await scheduledCrypto(env, t + 15 * 60_000);
+  assert.equal(calls.length, 0, '间隔内不跑');
+  await scheduledCrypto(env, t + 60 * 60_000);
+  assert.ok(calls.length > 0, '满一小时再跑');
+  assert.equal((await call('/api/crypto/auto-sync', { method: 'PUT', body: JSON.stringify({ interval: 0 }) })).interval, 0);
+  calls = [];
+  await scheduledCrypto(env, t + 5 * 60 * 60_000);
+  assert.equal(calls.length, 0, '关闭后不跑');
+  const bad = await cryptoApi(new Request('https://x/api/crypto/auto-sync', { method: 'PUT', body: '{"interval":7}' }), env, '/api/crypto/auto-sync').catch(
+    (e) => e,
+  );
+  assert.equal(bad.status, 400);
 });
