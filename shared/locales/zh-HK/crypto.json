@@ -15,7 +15,7 @@
   "addressHint": "貼上收款地址，交易紀錄從公開區塊瀏覽器取得。",
   "badAddress": "這不像是 {chain} 地址",
   "addresses": "{count} 個地址",
-  "addressesFoot": "自己的地址之間互轉不算收入。",
+  "addressesFoot": "自己的地址之間互轉不算收入。每小時自動抓取一次新交易，只抓增量。",
   "noAddresses": "還沒有地址",
   "cancel": "取消",
   "save": "儲存",

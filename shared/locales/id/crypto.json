@@ -15,7 +15,7 @@
   "addressHint": "Tempel alamat penerimaan. Riwayat diambil dari penjelajah blok publik.",
   "badAddress": "Ini tidak tampak seperti alamat {chain}",
   "addresses": "{count} alamat",
-  "addressesFoot": "Transfer antar alamat milik sendiri tidak dihitung sebagai pemasukan.",
+  "addressesFoot": "Transfer antar alamat sendiri tidak dihitung sebagai pemasukan. Transaksi baru diambil otomatis setiap jam, secara inkremental.",
   "noAddresses": "Belum ada alamat",
   "cancel": "Batal",
   "save": "Simpan",

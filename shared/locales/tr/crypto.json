@@ -18,7 +18,7 @@
     "one": "{count} adres",
     "other": "{count} adres"
   },
-  "addressesFoot": "Kendi adresleriniz arasındaki transferler gelir sayılmaz.",
+  "addressesFoot": "Kendi adresleriniz arasındaki transferler gelir sayılmaz. Yeni işlemler her saat otomatik ve artımlı olarak çekilir.",
   "noAddresses": "Henüz adres yok",
   "cancel": "İptal",
   "save": "Kaydet",

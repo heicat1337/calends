@@ -18,7 +18,7 @@
     "one": "{count} Adresse",
     "other": "{count} Adressen"
   },
-  "addressesFoot": "Überweisungen zwischen eigenen Adressen zählen nicht als Einnahme.",
+  "addressesFoot": "Überweisungen zwischen eigenen Adressen zählen nicht als Einnahmen. Neue Transaktionen werden stündlich automatisch und inkrementell abgerufen.",
   "noAddresses": "Noch keine Adressen",
   "cancel": "Abbrechen",
   "save": "Speichern",

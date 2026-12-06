@@ -18,7 +18,7 @@
     "one": "{count} address",
     "other": "{count} addresses"
   },
-  "addressesFoot": "Transfers between your own addresses are not counted as income.",
+  "addressesFoot": "Transfers between your own addresses don't count as income. New transactions are fetched automatically every hour, incrementally.",
   "noAddresses": "No addresses yet",
   "cancel": "Cancel",
   "save": "Save",
