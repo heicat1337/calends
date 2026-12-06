@@ -15,7 +15,8 @@
     "ai": "Acesso por IA",
     "more": "Mais",
     "label": "Navegação principal",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "crypto": "Cripto"
   },
   "navShort": {
     "overview": "Início",
@@ -31,7 +32,8 @@
     "settings": "Ajustes",
     "new": "Nova",
     "theme": "Tema",
-    "currency": "Moeda"
+    "currency": "Moeda",
+    "crypto": "Cripto"
   },
   "login": {
     "username": "Conta",

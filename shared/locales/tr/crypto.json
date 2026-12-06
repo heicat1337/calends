@@ -1,0 +1,116 @@
+{
+  "title": "Kripto tahsilatlar",
+  "sub": "Zincir üstü fiyattan maliyet, satıştan sonra kâr",
+  "addAddress": "Adres ekle",
+  "addSale": "Satış kaydet",
+  "editSale": "Satışı düzenle",
+  "added": "Adres eklendi",
+  "deleted": "Silindi",
+  "saleAdded": "Satış kaydedildi",
+  "saleSaved": "Satış güncellendi",
+  "txSaved": "Kaydedildi",
+  "address": "Adres",
+  "label": "Etiket",
+  "labelPh": "İsteğe bağlı, ör. Mağaza LTC",
+  "addressHint": "Bir alım adresi yapıştırın. Geçmiş, herkese açık blok gezginlerinden alınır.",
+  "badAddress": "Bu bir {chain} adresine benzemiyor",
+  "addresses": {
+    "one": "{count} adres",
+    "other": "{count} adres"
+  },
+  "addressesFoot": "Kendi adresleriniz arasındaki transferler gelir sayılmaz.",
+  "noAddresses": "Henüz adres yok",
+  "cancel": "İptal",
+  "save": "Kaydet",
+  "delete": "Sil",
+  "deleteHint": "Adresi ve eşitlenmiş işlemlerini siler",
+  "deleteSaleHint": "Bu satışı siler",
+  "complete": "Geçmiş tam",
+  "partial": "Geçmiş eksik, yeniden eşitleyin",
+  "neverSynced": "Henüz eşitlenmedi",
+  "sync": "Eşitle",
+  "syncAll": "Tümünü eşitle",
+  "syncing": "Eşitleniyor…",
+  "synced": "{label}: {added} yeni işlem, {priced} fiyat bulundu",
+  "m": {
+    "cost": "Toplam maliyet",
+    "realized": "Gerçekleşen K/Z",
+    "value": "Varlık değeri",
+    "unrealized": "Gerçekleşmemiş K/Z"
+  },
+  "method": {
+    "fifo": "FIFO",
+    "avg": "Ortalama maliyet"
+  },
+  "missingPrice": {
+    "one": "{count} tahsilatın fiyatı yok; açıp girin",
+    "other": "{count} tahsilatın fiyatı yok; açıp girin"
+  },
+  "s": {
+    "received": "Alınan",
+    "receivedSub": {
+      "one": "{count} tahsilat",
+      "other": "{count} tahsilat"
+    },
+    "cost": "Maliyet",
+    "avg": "Ortalama {price}",
+    "sold": "Satılan",
+    "realized": "Gerçekleşen K/Z",
+    "holding": "Eldeki",
+    "holdingCost": "Maliyet {cost}",
+    "current": "Güncel fiyat",
+    "value": "Değer {value}",
+    "noPrice": "Yok",
+    "unrealized": "Gerçekleşmemiş K/Z",
+    "sentOut": "Zincirde gönderilen",
+    "sentOutSub": "Mutabakat için, satış sayılmaz"
+  },
+  "short": "Satış eldeki miktarı {amount} aşıyor",
+  "sales": {
+    "one": "{count} satış",
+    "other": "{count} satış"
+  },
+  "noSales": "Henüz satış yok",
+  "salesFoot": "Borsadaki gerçekleşme fiyatını girin. Her satış yalnızca öncesinde alınan coinleri kullanır.",
+  "saleTime": "Saat (SS:DD)",
+  "saleAmount": "Miktar ({chain})",
+  "salePrice": "Fiyat (USD)",
+  "saleFee": "Ücret (USD)",
+  "saleHint": "Miktar ve fiyat girin",
+  "saleTotal": "Satış geliri {total}",
+  "note": "Not",
+  "notePh": "İsteğe bağlı",
+  "txs": {
+    "one": "{count} işlem",
+    "other": "{count} işlem"
+  },
+  "showAll": "Transferleri göster",
+  "txsFoot": "Fiyat, işlemin onaylandığı dakikanın USD açılış fiyatıdır.",
+  "noTxs": "İşlem yok",
+  "more": "{count} tane daha göster",
+  "noPriceShort": "Fiyat yok",
+  "kind": {
+    "in": "Alındı",
+    "out": "Gönderildi",
+    "internalIn": "Kendi adresinden",
+    "internalOut": "Kendi adresine"
+  },
+  "time": "Zaman",
+  "tx": "İşlem",
+  "networkFee": "Ağ ücreti",
+  "priceSource": "Fiyat kaynağı",
+  "src": {
+    "binance-1m": "Binance 1 dakika",
+    "coinbase-1m": "Coinbase 1 dakika",
+    "coinbase-1h": "Coinbase saatlik",
+    "manual": "Elle girildi",
+    "unavailable": "Bulunamadı"
+  },
+  "unitPrice": "Birim fiyat (USD)",
+  "priceAuto": "Boş = yeniden sorgula",
+  "value": "Tutar",
+  "priceHint": "Fiyatı silerseniz bir sonraki eşitlemede yeniden sorgulanır.",
+  "saleDate": "Tarih",
+  "waiting": "{host} istekleri sınırlıyor; {seconds} sn sonra devam edilecek",
+  "rateLimited": "{host} sınırlamaya devam ediyor. İlerleme kaydedildi; daha sonra yeniden eşitleyin."
+}

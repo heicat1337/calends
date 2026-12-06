@@ -1,0 +1,427 @@
+// 链上收款的抓取与存储。地址的交易历史从公开区块浏览器分页拉取，每笔按上链那一分钟的 K 线开盘价记美元单价。
+// Cloudflare 免费套餐每次请求最多 50 个子请求，所以一次同步只做固定额度的工作，返回 pending 让前端接着调用，直到拉完、查完价。
+import {
+  addressKey,
+  CHAIN_SYMBOL,
+  isChain,
+  klineAt,
+  parseBlockscout,
+  parseEsplora,
+  validAddress,
+  type CryptoAddress,
+  type CryptoChain,
+  type CryptoSale,
+  type CryptoTx,
+} from '../shared/crypto.ts';
+import { uid } from '../shared/billing.ts';
+import { t } from '../shared/i18n.ts';
+import type { Env } from './env.ts';
+import { HttpError, readJson } from './http.ts';
+
+/** 一次同步最多发出的外部请求数，留出余量给其他子请求 */
+const BUDGET = 40;
+const ESPLORA: Record<'BTC' | 'LTC', string> = { BTC: 'https://mempool.space/api', LTC: 'https://litecoinspace.org/api' };
+const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2';
+// 行情接口：data-api.binance.vision 是币安的公开行情域名，不受 api.binance.com 的地区限制
+const KLINES = 'https://data-api.binance.vision/api/v3/klines';
+const TICKER = 'https://data-api.binance.vision/api/v3/ticker/price';
+// 币安上线前的历史价格：Coinbase 公开 K 线，无需密钥（BTC 约 2015 年起，LTC、ETH 约 2016 年起）
+const COINBASE = 'https://api.exchange.coinbase.com';
+const HEADERS = { accept: 'application/json', 'user-agent': 'calends' };
+
+type Rec = Omit<CryptoTx, 'price' | 'priceSrc' | 'note'>;
+interface Page {
+  recs: Rec[];
+  /** 下一页游标；null 表示已到最早 */
+  next: unknown;
+}
+interface StreamState {
+  back: unknown;
+  done: boolean;
+}
+type Cursor = Record<string, StreamState>;
+
+/** 本次额度用完：已做的部分照常保存，前端接着调用 */
+class OutOfBudget extends Error {}
+/** 上游限流：保存进度后告诉前端等多久再来 */
+class RateLimited extends Error {
+  readonly host: string;
+  constructor(host: string) {
+    super(host);
+    this.host = host;
+  }
+}
+/** 额度用完与限流都只是「这次先到这」，其他错误照常抛出 */
+const pause = (e: unknown) => e instanceof OutOfBudget || e instanceof RateLimited;
+
+class Budget {
+  used = 0;
+  get left() {
+    return BUDGET - this.used;
+  }
+  async json(url: string): Promise<unknown> {
+    if (this.used >= BUDGET) throw new OutOfBudget();
+    this.used++;
+    const res = await fetch(url, { headers: HEADERS });
+    if (res.status === 429) throw new RateLimited(new URL(url).host);
+    if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host: new URL(url).host }));
+    return res.json();
+  }
+}
+
+/** 一条地址的数据流：比特币系一条，ETH 普通交易和内部交易各一条 */
+function streams(chain: CryptoChain, address: string, b: Budget): Record<string, (cursor: unknown) => Promise<Page>> {
+  if (chain === 'ETH') {
+    const page = (path: string, kind: 'tx' | 'internal') => async (cursor: unknown) => {
+      const qs = cursor && typeof cursor === 'object' ? `?${new URLSearchParams(Object.entries(cursor).map(([k, v]) => [k, String(v)]))}` : '';
+      const j = (await b.json(`${BLOCKSCOUT}/addresses/${address}/${path}${qs}`)) as { items?: unknown[]; next_page_params?: unknown };
+      return { recs: parseBlockscout(address, kind, (j.items ?? []) as never), next: j.next_page_params ?? null };
+    };
+    return { tx: page('transactions', 'tx'), internal: page('internal-transactions', 'internal') };
+  }
+  return {
+    tx: async (cursor) => {
+      const items = (await b.json(`${ESPLORA[chain]}/address/${address}/txs/chain${cursor ? `/${String(cursor)}` : ''}`)) as Array<{ txid: string }>;
+      return { recs: parseEsplora(chain, address, items as never), next: items.length >= 25 ? items[items.length - 1].txid : null };
+    },
+  };
+}
+
+const rowToTx = (r: Record<string, unknown>): CryptoTx => ({
+  chain: r.chain as CryptoChain,
+  address: r.address as string,
+  txid: r.txid as string,
+  ts: r.ts as number,
+  dir: r.dir as 'in' | 'out',
+  amount: r.amount as string,
+  fee: r.fee as string,
+  counterparties: JSON.parse((r.counterparties as string) || '[]') as string[],
+  price: (r.price as string | null) ?? null,
+  priceSrc: (r.price_src as string | null) ?? null,
+  note: (r.note as string) ?? '',
+});
+
+async function insertRecs(env: Env, recs: Rec[]): Promise<number> {
+  if (!recs.length) return 0;
+  const sql = `INSERT INTO crypto_txs (chain, address, txid, dir, ts, amount, fee, counterparties) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT (chain, address, txid, dir) DO NOTHING`;
+  const res = await env.DB.batch(
+    recs.map((r) => env.DB.prepare(sql).bind(r.chain, r.address, r.txid, r.dir, r.ts, r.amount, r.fee, JSON.stringify(r.counterparties.slice(0, 50)))),
+  );
+  return res.reduce((n, r) => n + (r.meta?.changes ?? 0), 0);
+}
+
+async function known(env: Env, chain: string, address: string, recs: Rec[]): Promise<number> {
+  if (!recs.length) return 0;
+  const ids = [...new Set(recs.map((r) => r.txid))];
+  const row = await env.DB.prepare(
+    `SELECT COUNT(DISTINCT txid) AS n FROM crypto_txs WHERE chain = ? AND address = ? AND txid IN (${ids.map(() => '?').join(',')})`,
+  )
+    .bind(chain, address, ...ids)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}
+
+/** Coinbase K 线 [秒, 低, 高, 开, 收, 量]（新的在前）→ klineAt 用的 [毫秒, 开盘价]（旧的在前） */
+const coinbaseCandles = (rows: unknown): Array<[number, string]> =>
+  Array.isArray(rows) ? (rows as number[][]).map((c): [number, string] => [c[0] * 1000, String(c[3])]).sort((a, c) => a[0] - c[0]) : [];
+
+/**
+ * 补价格：按时间排序，一次取 1000 根币安 1 分钟 K 线覆盖附近的多笔。
+ * 币安上线（2017 年）前的交易回退到 Coinbase：先取 300 根 1 分钟线（附近几笔共用），这一分钟没成交再看小时线。
+ */
+async function fillPrices(env: Env, chain: CryptoChain, b: Budget): Promise<number> {
+  const rows = (
+    await env.DB.prepare('SELECT address, txid, dir, ts FROM crypto_txs WHERE chain = ? AND price IS NULL AND price_src IS NULL ORDER BY ts LIMIT 500')
+      .bind(chain)
+      .all<{ address: string; txid: string; dir: string; ts: number }>()
+  ).results;
+  const product = `${COINBASE}/products/${chain}-USD/candles`;
+  const iso = (ms: number) => new Date(ms).toISOString();
+  let cb: { from: number; to: number; candles: Array<[number, string]> } | undefined;
+  let filled = 0;
+  let i = 0;
+  while (i < rows.length && b.left > 0) {
+    const start = Math.floor(rows[i].ts / 60) * 60_000 - 10 * 60_000;
+    const klines = (await b.json(`${KLINES}?symbol=${CHAIN_SYMBOL[chain]}&interval=1m&startTime=${start}&limit=1000`)) as Array<[number, string]>;
+    const end = klines.length ? klines[klines.length - 1][0] : start;
+    const updates: D1PreparedStatement[] = [];
+    let j = i;
+    for (; j < rows.length && (j === i || rows[j].ts * 1000 <= end); j++) {
+      const r = rows[j];
+      let price = klines.length ? klineAt(klines, r.ts) : null;
+      let src = price ? 'binance-1m' : null;
+      if (!price) {
+        const minute = Math.floor(r.ts / 60) * 60_000;
+        if (!cb || minute < cb.from || minute > cb.to) {
+          if (b.left < 2) break;
+          const from = minute - 10 * 60_000;
+          const to = from + 299 * 60_000;
+          cb = { from: from + 10 * 60_000, to, candles: coinbaseCandles(await b.json(`${product}?granularity=60&start=${iso(from)}&end=${iso(to)}`)) };
+        }
+        price = klineAt(cb.candles, r.ts);
+        if (price) src = 'coinbase-1m';
+        else {
+          if (b.left < 1) break;
+          const hours = coinbaseCandles(await b.json(`${product}?granularity=3600&start=${iso(minute - 3 * 3_600_000)}&end=${iso(minute)}`));
+          const last = hours.filter((h) => h[0] <= minute).pop();
+          if (last) [price, src] = [last[1], 'coinbase-1h'];
+        }
+      }
+      // 两个来源都查不到时记为 unavailable，不再反复重试，由用户手动填写
+      updates.push(
+        env.DB.prepare('UPDATE crypto_txs SET price = ?, price_src = ? WHERE chain = ? AND address = ? AND txid = ? AND dir = ?').bind(
+          price,
+          src ?? 'unavailable',
+          chain,
+          r.address,
+          r.txid,
+          r.dir,
+        ),
+      );
+      if (price) filled++;
+    }
+    if (updates.length) await env.DB.batch(updates);
+    i = j;
+  }
+  return filled;
+}
+
+async function getAddress(env: Env, chain: CryptoChain, address: string) {
+  const row = await env.DB.prepare('SELECT * FROM crypto_addresses WHERE chain = ? AND address = ?').bind(chain, address).first<Record<string, unknown>>();
+  if (!row) throw new HttpError(404, t('server.crypto.noAddress'));
+  return row;
+}
+
+/** 同步一条地址：先看最新几页有没有新交易，再接着往前补历史，最后补价格。返回 pending 时前端再调一次 */
+async function sync(env: Env, chain: CryptoChain, address: string) {
+  const row = await getAddress(env, chain, address);
+  const cursor: Cursor = row.cursor ? (JSON.parse(row.cursor as string) as Cursor) : {};
+  const b = new Budget();
+  let added = 0;
+  let skipped = false;
+  let failure: unknown;
+  let limited: string | undefined;
+  try {
+    for (const [name, fetchPage] of Object.entries(streams(chain, address, b))) {
+      const st = (cursor[name] ??= { back: null, done: false });
+      if (b.left <= 5) {
+        skipped = true;
+        continue;
+      }
+      // 头部：从最新一页往前翻，遇到已经存过的交易就停
+      let next: unknown = null;
+      for (;;) {
+        const page = await fetchPage(next);
+        const seen = await known(env, chain, address, page.recs);
+        added += await insertRecs(env, page.recs);
+        if (page.next == null) {
+          // 从最新一页连续翻到了最早一页：历史已全部拿到
+          st.done = true;
+          st.back = null;
+          break;
+        }
+        if (seen > 0) {
+          if (!st.done && st.back == null) st.back = page.next;
+          break;
+        }
+        next = page.next;
+        // 额度不够把新交易翻完：下次从这里接着往前补，已存的交易会被跳过
+        if (b.left <= 5) {
+          st.back = page.next;
+          st.done = false;
+          break;
+        }
+      }
+      // 历史：从上次停下的地方接着往前翻
+      while (!st.done && st.back != null && b.left > 5) {
+        const page = await fetchPage(st.back);
+        added += await insertRecs(env, page.recs);
+        st.back = page.next ?? null;
+        if (st.back == null) st.done = true;
+      }
+    }
+  } catch (e) {
+    // 先把已翻到的位置存下来再抛错，下次不用从头翻
+    if (!pause(e)) failure = e;
+    if (e instanceof RateLimited) limited = e.host;
+  }
+  const complete = Object.values(cursor).length > 0 && Object.values(cursor).every((s) => s.done);
+  await env.DB.prepare('UPDATE crypto_addresses SET cursor = ?, complete = ?, synced_at = ? WHERE chain = ? AND address = ?')
+    .bind(JSON.stringify(cursor), complete ? 1 : 0, Math.floor(Date.now() / 1000), chain, address)
+    .run();
+  if (failure) throw failure;
+  let priced = 0;
+  // 区块浏览器限流不影响查价（行情走另一个域名）
+  if (b.left > 0) {
+    try {
+      priced = await fillPrices(env, chain, b);
+    } catch (e) {
+      if (!pause(e)) throw e;
+      if (e instanceof RateLimited) limited = e.host;
+    }
+  }
+  const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM crypto_txs WHERE chain = ? AND price IS NULL AND price_src IS NULL')
+    .bind(chain)
+    .first<{ n: number }>();
+  return {
+    added,
+    priced,
+    unpriced: left?.n ?? 0,
+    complete,
+    pending: !!limited || skipped || !complete || (left?.n ?? 0) > 0,
+    // 被限流时建议前端等待的秒数
+    ...(limited ? { retryAfter: 20, limitedBy: limited } : {}),
+  };
+}
+
+async function currentPrices(): Promise<Partial<Record<CryptoChain, number>>> {
+  const out: Partial<Record<CryptoChain, number>> = {};
+  await Promise.all(
+    (Object.keys(CHAIN_SYMBOL) as CryptoChain[]).map(async (c) => {
+      try {
+        const res = await fetch(`${TICKER}?symbol=${CHAIN_SYMBOL[c]}`, { headers: HEADERS });
+        const j = (await res.json()) as { price?: string };
+        const p = Number(j.price);
+        if (res.ok && p > 0) out[c] = p;
+      } catch {
+        /* 现价拿不到时不显示未实现盈亏，而不是当作 0 */
+      }
+    }),
+  );
+  return out;
+}
+
+async function load(env: Env) {
+  const [a, tx, s] = await env.DB.batch([
+    env.DB.prepare('SELECT chain, address, label, complete, synced_at FROM crypto_addresses ORDER BY chain, created_at'),
+    env.DB.prepare('SELECT * FROM crypto_txs ORDER BY ts DESC'),
+    env.DB.prepare('SELECT * FROM crypto_sales ORDER BY ts DESC'),
+  ]);
+  const addresses: CryptoAddress[] = (a.results as Array<Record<string, unknown>>).map((r) => ({
+    chain: r.chain as CryptoChain,
+    address: r.address as string,
+    label: r.label as string,
+    complete: !!r.complete,
+    syncedAt: (r.synced_at as number | null) ?? null,
+  }));
+  const sales = (s.results as unknown as CryptoSale[]).map((r) => ({ ...r }));
+  return { addresses, txs: (tx.results as Array<Record<string, unknown>>).map(rowToTx), sales, prices: await currentPrices() };
+}
+
+const decimal = (v: unknown, field: string, allowZero = true): string => {
+  const s = typeof v === 'number' ? String(v) : typeof v === 'string' ? v.trim() : '';
+  const n = Number(s);
+  if (!/^\d+(\.\d+)?$/.test(s) || !Number.isFinite(n) || (!allowZero && n <= 0)) throw new HttpError(400, t('server.crypto.badNumber', { field }));
+  return s;
+};
+const chainOf = (v: unknown): CryptoChain => {
+  if (!isChain(v)) throw new HttpError(400, t('server.crypto.badChain'));
+  return v;
+};
+const tsOf = (v: unknown): number => {
+  const n = Number(v);
+  if (!Number.isSafeInteger(n) || n <= 0) throw new HttpError(400, t('server.crypto.badTime'));
+  return n;
+};
+const text = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+function saleFrom(b: Record<string, unknown>, id: string): CryptoSale {
+  return {
+    id,
+    chain: chainOf(b.chain),
+    ts: tsOf(b.ts),
+    amount: decimal(b.amount, 'amount', false),
+    price: decimal(b.price, 'price'),
+    fee: decimal(b.fee ?? '0', 'fee'),
+    note: text(b.note),
+  };
+}
+
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
+
+/** /api/crypto/*：只在登录后由 worker/index.ts 调用；不匹配时返回 undefined */
+export async function cryptoApi(req: Request, env: Env, path: string): Promise<Response | undefined> {
+  const method = req.method;
+  if (path === '/api/crypto' && method === 'GET') return json(await load(env));
+
+  if (path === '/api/crypto/addresses') {
+    const b = await readJson<Record<string, unknown>>(req);
+    const chain = chainOf(b.chain);
+    const address = text(b.address, 120);
+    if (method === 'POST') {
+      if (!validAddress(chain, address)) throw new HttpError(400, t('server.crypto.badAddress'));
+      const dup = (await env.DB.prepare('SELECT address FROM crypto_addresses WHERE chain = ?').bind(chain).all<{ address: string }>()).results.some(
+        (r) => addressKey(chain, r.address) === addressKey(chain, address),
+      );
+      if (dup) throw new HttpError(409, t('server.crypto.duplicate'));
+      await env.DB.prepare('INSERT INTO crypto_addresses (chain, address, label) VALUES (?, ?, ?)').bind(chain, address, text(b.label, 60)).run();
+      return json({ ok: true }, 201);
+    }
+    await getAddress(env, chain, address);
+    if (method === 'PATCH') {
+      await env.DB.prepare('UPDATE crypto_addresses SET label = ? WHERE chain = ? AND address = ?').bind(text(b.label, 60), chain, address).run();
+      return json({ ok: true });
+    }
+    if (method === 'DELETE') {
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM crypto_txs WHERE chain = ? AND address = ?').bind(chain, address),
+        env.DB.prepare('DELETE FROM crypto_addresses WHERE chain = ? AND address = ?').bind(chain, address),
+      ]);
+      return json({ ok: true });
+    }
+  }
+
+  if (path === '/api/crypto/sync' && method === 'POST') {
+    const b = await readJson<Record<string, unknown>>(req);
+    return json(await sync(env, chainOf(b.chain), text(b.address, 120)));
+  }
+
+  if (path === '/api/crypto/txs' && method === 'PATCH') {
+    const b = await readJson<Record<string, unknown>>(req);
+    const chain = chainOf(b.chain);
+    const key = [chain, text(b.address, 120), text(b.txid, 200), b.dir === 'out' ? 'out' : 'in'];
+    const sets: string[] = [];
+    const vals: unknown[] = [];
+    if ('price' in b) {
+      // 清空价格：重新交给同步去查
+      if (b.price === null || b.price === '') sets.push('price = NULL, price_src = NULL');
+      else {
+        sets.push("price = ?, price_src = 'manual'");
+        vals.push(decimal(b.price, 'price'));
+      }
+    }
+    if ('note' in b) {
+      sets.push('note = ?');
+      vals.push(text(b.note));
+    }
+    if (!sets.length) throw new HttpError(400, t('server.invalidJson'));
+    const r = await env.DB.prepare(`UPDATE crypto_txs SET ${sets.join(', ')} WHERE chain = ? AND address = ? AND txid = ? AND dir = ?`)
+      .bind(...vals, ...key)
+      .run();
+    if (!r.meta.changes) throw new HttpError(404, t('server.crypto.noTx'));
+    return json({ ok: true });
+  }
+
+  if (path === '/api/crypto/sales' && method === 'POST') {
+    const s = saleFrom(await readJson<Record<string, unknown>>(req), uid());
+    await env.DB.prepare('INSERT INTO crypto_sales (id, chain, ts, amount, price, fee, note) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(s.id, s.chain, s.ts, s.amount, s.price, s.fee, s.note)
+      .run();
+    return json(s, 201);
+  }
+  const sm = path.match(/^\/api\/crypto\/sales\/([\w-]+)$/);
+  if (sm && method === 'PATCH') {
+    const s = saleFrom(await readJson<Record<string, unknown>>(req), sm[1]);
+    const r = await env.DB.prepare('UPDATE crypto_sales SET chain = ?, ts = ?, amount = ?, price = ?, fee = ?, note = ? WHERE id = ?')
+      .bind(s.chain, s.ts, s.amount, s.price, s.fee, s.note, s.id)
+      .run();
+    if (!r.meta.changes) throw new HttpError(404, t('server.crypto.noSale'));
+    return json(s);
+  }
+  if (sm && method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM crypto_sales WHERE id = ?').bind(sm[1]).run();
+    return json({ ok: true });
+  }
+  return undefined;
+}

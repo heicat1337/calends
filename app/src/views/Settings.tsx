@@ -49,6 +49,7 @@ const NAV_ROWS: Array<[string, string, boolean]> = [
   ['family', 'family', true],
   ['behalf', 'behalf', true],
   ['files', 'files', true],
+  ['crypto', 'crypto', true],
   ['assistant', 'assistant', true],
   ['connect', 'ai', true],
 ];

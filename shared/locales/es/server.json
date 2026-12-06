@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "Falló la copia previa a la restauración; el registro no ha cambiado: {error}"
   },
   "conflict": "El registro acaba de cambiar en otro lugar. Actualiza e inténtalo de nuevo.",
-  "duplicateId": "ID de suscripción duplicado en la importación: {id}"
+  "duplicateId": "ID de suscripción duplicado en la importación: {id}",
+  "crypto": {
+    "badAddress": "Dirección no válida para esta cadena",
+    "badChain": "Cadena no compatible",
+    "badNumber": "Número no válido: {field}",
+    "badTime": "Fecha no válida",
+    "duplicate": "Esta dirección ya está añadida",
+    "noAddress": "Dirección no encontrada",
+    "noSale": "Venta no encontrada",
+    "noTx": "Transacción no encontrada",
+    "upstream": "{host} devolvió {status}, inténtalo más tarde"
+  }
 }

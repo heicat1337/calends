@@ -64,5 +64,16 @@
     "beforeRestoreFailed": "恢复前的自动备份失败，账本未改动：{error}"
   },
   "conflict": "账本刚被别处改过，请刷新后重试",
-  "duplicateId": "导入的订阅 id 重复：{id}"
+  "duplicateId": "导入的订阅 id 重复：{id}",
+  "crypto": {
+    "badAddress": "地址格式与所选链不符",
+    "badChain": "不支持的链",
+    "badNumber": "数字无效：{field}",
+    "badTime": "时间无效",
+    "duplicate": "这个地址已经添加过了",
+    "noAddress": "找不到这个地址",
+    "noSale": "找不到这笔卖出",
+    "noTx": "找不到这笔交易",
+    "upstream": "{host} 返回 {status}，请稍后再试"
+  }
 }

@@ -15,7 +15,8 @@
     "ai": "Yapay zekâ erişimi",
     "more": "Daha fazla",
     "label": "Ana gezinme",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "crypto": "Kripto"
   },
   "navShort": {
     "overview": "Özet",
@@ -31,7 +32,8 @@
     "settings": "Ayarlar",
     "new": "Yeni",
     "theme": "Tema",
-    "currency": "Döviz"
+    "currency": "Döviz",
+    "crypto": "Kripto"
   },
   "login": {
     "username": "Hesap",

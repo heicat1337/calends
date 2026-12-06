@@ -73,5 +73,16 @@
     "beforeRestoreFailed": "La sauvegarde avant restauration a échoué ; le registre n’a pas changé : {error}"
   },
   "conflict": "Le registre vient d’être modifié ailleurs. Actualisez et réessayez.",
-  "duplicateId": "Identifiant d’abonnement en double dans l’import : {id}"
+  "duplicateId": "Identifiant d’abonnement en double dans l’import : {id}",
+  "crypto": {
+    "badAddress": "Adresse invalide pour cette chaîne",
+    "badChain": "Chaîne non prise en charge",
+    "badNumber": "Nombre invalide : {field}",
+    "badTime": "Date invalide",
+    "duplicate": "Cette adresse est déjà ajoutée",
+    "noAddress": "Adresse introuvable",
+    "noSale": "Vente introuvable",
+    "noTx": "Transaction introuvable",
+    "upstream": "{host} a renvoyé {status}, réessayez plus tard"
+  }
 }

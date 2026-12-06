@@ -1,0 +1,116 @@
+{
+  "title": "Cobros cripto",
+  "sub": "Coste al precio en cadena, beneficio tras vender",
+  "addAddress": "Añadir dirección",
+  "addSale": "Registrar venta",
+  "editSale": "Editar venta",
+  "added": "Dirección añadida",
+  "deleted": "Eliminado",
+  "saleAdded": "Venta registrada",
+  "saleSaved": "Venta actualizada",
+  "txSaved": "Guardado",
+  "address": "Dirección",
+  "label": "Etiqueta",
+  "labelPh": "Opcional, p. ej. Tienda LTC",
+  "addressHint": "Pega una dirección de cobro. El historial se obtiene de exploradores de bloques públicos.",
+  "badAddress": "No parece una dirección de {chain}",
+  "addresses": {
+    "one": "{count} dirección",
+    "other": "{count} direcciones"
+  },
+  "addressesFoot": "Las transferencias entre tus propias direcciones no cuentan como ingreso.",
+  "noAddresses": "Aún no hay direcciones",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "deleteHint": "Elimina la dirección y sus transacciones sincronizadas",
+  "deleteSaleHint": "Elimina esta venta",
+  "complete": "Historial completo",
+  "partial": "Historial incompleto, sincroniza de nuevo",
+  "neverSynced": "Sin sincronizar",
+  "sync": "Sincronizar",
+  "syncAll": "Sincronizar todo",
+  "syncing": "Sincronizando…",
+  "synced": "{label}: {added} transacciones nuevas, {priced} precios encontrados",
+  "m": {
+    "cost": "Coste total",
+    "realized": "G/P realizada",
+    "value": "Valor en cartera",
+    "unrealized": "G/P no realizada"
+  },
+  "method": {
+    "fifo": "FIFO",
+    "avg": "Coste medio"
+  },
+  "missingPrice": {
+    "one": "{count} cobro sin precio; ábrelo e introdúcelo",
+    "other": "{count} cobros sin precio; ábrelos e introdúcelo"
+  },
+  "s": {
+    "received": "Recibido",
+    "receivedSub": {
+      "one": "{count} cobro",
+      "other": "{count} cobros"
+    },
+    "cost": "Coste",
+    "avg": "Media {price}",
+    "sold": "Vendido",
+    "realized": "G/P realizada",
+    "holding": "En cartera",
+    "holdingCost": "Coste {cost}",
+    "current": "Precio actual",
+    "value": "Valor {value}",
+    "noPrice": "No disponible",
+    "unrealized": "G/P no realizada",
+    "sentOut": "Enviado en cadena",
+    "sentOutSub": "Para conciliar, no cuenta como venta"
+  },
+  "short": "La venta supera lo disponible en {amount}",
+  "sales": {
+    "one": "{count} venta",
+    "other": "{count} ventas"
+  },
+  "noSales": "Aún no hay ventas",
+  "salesFoot": "Registra el precio de ejecución del exchange. Cada venta usa solo cobros anteriores.",
+  "saleTime": "Hora (HH:MM)",
+  "saleAmount": "Cantidad ({chain})",
+  "salePrice": "Precio (USD)",
+  "saleFee": "Comisión (USD)",
+  "saleHint": "Introduce cantidad y precio",
+  "saleTotal": "Ingreso {total}",
+  "note": "Nota",
+  "notePh": "Opcional",
+  "txs": {
+    "one": "{count} transacción",
+    "other": "{count} transacciones"
+  },
+  "showAll": "Mostrar transferencias",
+  "txsFoot": "El precio es la apertura en USD del minuto en que se confirmó la transacción.",
+  "noTxs": "Sin transacciones",
+  "more": "Mostrar {count} más",
+  "noPriceShort": "Sin precio",
+  "kind": {
+    "in": "Recibido",
+    "out": "Enviado",
+    "internalIn": "Desde dirección propia",
+    "internalOut": "A dirección propia"
+  },
+  "time": "Fecha",
+  "tx": "Transacción",
+  "networkFee": "Comisión de red",
+  "priceSource": "Fuente del precio",
+  "src": {
+    "binance-1m": "Binance 1 minuto",
+    "coinbase-1m": "Coinbase 1 minuto",
+    "coinbase-1h": "Coinbase por hora",
+    "manual": "Introducido a mano",
+    "unavailable": "No encontrado"
+  },
+  "unitPrice": "Precio (USD)",
+  "priceAuto": "Vacío = volver a consultar",
+  "value": "Importe",
+  "priceHint": "Borra el precio para consultarlo de nuevo en la próxima sincronización.",
+  "saleDate": "Fecha",
+  "waiting": "{host} está limitando peticiones; se continúa en {seconds} s",
+  "rateLimited": "{host} sigue limitando. El progreso está guardado; sincroniza más tarde para continuar."
+}

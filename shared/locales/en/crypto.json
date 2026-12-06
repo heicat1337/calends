@@ -1,0 +1,116 @@
+{
+  "title": "Crypto receipts",
+  "sub": "Cost basis at the on-chain price, profit after you sell",
+  "addAddress": "Add address",
+  "addSale": "Record sale",
+  "editSale": "Edit sale",
+  "added": "Address added",
+  "deleted": "Deleted",
+  "saleAdded": "Sale recorded",
+  "saleSaved": "Sale updated",
+  "txSaved": "Saved",
+  "address": "Address",
+  "label": "Label",
+  "labelPh": "Optional, e.g. Shop LTC",
+  "addressHint": "Paste a receiving address. History is pulled from public block explorers.",
+  "badAddress": "This doesn't look like a {chain} address",
+  "addresses": {
+    "one": "{count} address",
+    "other": "{count} addresses"
+  },
+  "addressesFoot": "Transfers between your own addresses are not counted as income.",
+  "noAddresses": "No addresses yet",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "deleteHint": "Removes the address and its synced transactions",
+  "deleteSaleHint": "Removes this sale",
+  "complete": "Full history",
+  "partial": "History incomplete, sync again",
+  "neverSynced": "Not synced yet",
+  "sync": "Sync",
+  "syncAll": "Sync all",
+  "syncing": "Syncing…",
+  "synced": "{label}: {added} new transactions, {priced} prices found",
+  "m": {
+    "cost": "Total cost",
+    "realized": "Realized P/L",
+    "value": "Holdings value",
+    "unrealized": "Unrealized P/L"
+  },
+  "method": {
+    "fifo": "FIFO",
+    "avg": "Average cost"
+  },
+  "missingPrice": {
+    "one": "{count} receipt has no price; open it and enter one",
+    "other": "{count} receipts have no price; open them and enter one"
+  },
+  "s": {
+    "received": "Received",
+    "receivedSub": {
+      "one": "{count} receipt",
+      "other": "{count} receipts"
+    },
+    "cost": "Cost",
+    "avg": "Average {price}",
+    "sold": "Sold",
+    "realized": "Realized P/L",
+    "holding": "Holding",
+    "holdingCost": "Cost {cost}",
+    "current": "Current price",
+    "value": "Value {value}",
+    "noPrice": "Unavailable",
+    "unrealized": "Unrealized P/L",
+    "sentOut": "Sent out on-chain",
+    "sentOutSub": "For reconciliation, not counted as sales"
+  },
+  "short": "Sale exceeds available coins by {amount}",
+  "sales": {
+    "one": "{count} sale",
+    "other": "{count} sales"
+  },
+  "noSales": "No sales yet",
+  "salesFoot": "Record the exchange fill price. Each sale uses receipts received before it.",
+  "saleTime": "Time (HH:MM)",
+  "saleAmount": "Amount ({chain})",
+  "salePrice": "Price (USD)",
+  "saleFee": "Fee (USD)",
+  "saleHint": "Enter amount and price",
+  "saleTotal": "Proceeds {total}",
+  "note": "Note",
+  "notePh": "Optional",
+  "txs": {
+    "one": "{count} transaction",
+    "other": "{count} transactions"
+  },
+  "showAll": "Show transfers",
+  "txsFoot": "Price is the USD open of the minute the transaction was confirmed.",
+  "noTxs": "No transactions",
+  "more": "Show {count} more",
+  "noPriceShort": "No price",
+  "kind": {
+    "in": "Received",
+    "out": "Sent",
+    "internalIn": "From own address",
+    "internalOut": "To own address"
+  },
+  "time": "Time",
+  "tx": "Transaction",
+  "networkFee": "Network fee",
+  "priceSource": "Price source",
+  "src": {
+    "binance-1m": "Binance 1-minute",
+    "coinbase-1m": "Coinbase 1-minute",
+    "coinbase-1h": "Coinbase hourly",
+    "manual": "Entered manually",
+    "unavailable": "Not found"
+  },
+  "unitPrice": "Unit price (USD)",
+  "priceAuto": "Empty = look up again",
+  "value": "Value",
+  "priceHint": "Clear the price to look it up again on the next sync.",
+  "saleDate": "Date",
+  "waiting": "{host} is rate-limiting requests; waiting {seconds}s before continuing",
+  "rateLimited": "{host} keeps rate-limiting. Progress is saved; sync again later to continue."
+}

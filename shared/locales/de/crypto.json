@@ -1,0 +1,116 @@
+{
+  "title": "Krypto-Eingänge",
+  "sub": "Anschaffungskosten zum On-Chain-Kurs, Gewinn nach dem Verkauf",
+  "addAddress": "Adresse hinzufügen",
+  "addSale": "Verkauf erfassen",
+  "editSale": "Verkauf bearbeiten",
+  "added": "Adresse hinzugefügt",
+  "deleted": "Gelöscht",
+  "saleAdded": "Verkauf erfasst",
+  "saleSaved": "Verkauf aktualisiert",
+  "txSaved": "Gespeichert",
+  "address": "Adresse",
+  "label": "Bezeichnung",
+  "labelPh": "Optional, z. B. Shop LTC",
+  "addressHint": "Empfangsadresse einfügen. Der Verlauf wird von öffentlichen Block-Explorern geladen.",
+  "badAddress": "Das sieht nicht nach einer {chain}-Adresse aus",
+  "addresses": {
+    "one": "{count} Adresse",
+    "other": "{count} Adressen"
+  },
+  "addressesFoot": "Überweisungen zwischen eigenen Adressen zählen nicht als Einnahme.",
+  "noAddresses": "Noch keine Adressen",
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "delete": "Löschen",
+  "deleteHint": "Entfernt die Adresse und ihre synchronisierten Transaktionen",
+  "deleteSaleHint": "Entfernt diesen Verkauf",
+  "complete": "Vollständiger Verlauf",
+  "partial": "Verlauf unvollständig, erneut synchronisieren",
+  "neverSynced": "Noch nicht synchronisiert",
+  "sync": "Synchronisieren",
+  "syncAll": "Alle synchronisieren",
+  "syncing": "Synchronisiere…",
+  "synced": "{label}: {added} neue Transaktionen, {priced} Kurse gefunden",
+  "m": {
+    "cost": "Gesamtkosten",
+    "realized": "Realisierter G/V",
+    "value": "Bestandswert",
+    "unrealized": "Unrealisierter G/V"
+  },
+  "method": {
+    "fifo": "FIFO",
+    "avg": "Durchschnittskosten"
+  },
+  "missingPrice": {
+    "one": "{count} Eingang ohne Kurs; öffnen und eintragen",
+    "other": "{count} Eingänge ohne Kurs; öffnen und eintragen"
+  },
+  "s": {
+    "received": "Erhalten",
+    "receivedSub": {
+      "one": "{count} Eingang",
+      "other": "{count} Eingänge"
+    },
+    "cost": "Kosten",
+    "avg": "Durchschnitt {price}",
+    "sold": "Verkauft",
+    "realized": "Realisierter G/V",
+    "holding": "Bestand",
+    "holdingCost": "Kosten {cost}",
+    "current": "Aktueller Kurs",
+    "value": "Wert {value}",
+    "noPrice": "Nicht verfügbar",
+    "unrealized": "Unrealisierter G/V",
+    "sentOut": "On-Chain gesendet",
+    "sentOutSub": "Zum Abgleich, zählt nicht als Verkauf"
+  },
+  "short": "Verkauf übersteigt den verfügbaren Bestand um {amount}",
+  "sales": {
+    "one": "{count} Verkauf",
+    "other": "{count} Verkäufe"
+  },
+  "noSales": "Noch keine Verkäufe",
+  "salesFoot": "Mit dem Ausführungskurs der Börse erfassen. Jeder Verkauf nutzt nur vorher erhaltene Coins.",
+  "saleTime": "Uhrzeit (HH:MM)",
+  "saleAmount": "Menge ({chain})",
+  "salePrice": "Kurs (USD)",
+  "saleFee": "Gebühr (USD)",
+  "saleHint": "Menge und Kurs eingeben",
+  "saleTotal": "Erlös {total}",
+  "note": "Notiz",
+  "notePh": "Optional",
+  "txs": {
+    "one": "{count} Transaktion",
+    "other": "{count} Transaktionen"
+  },
+  "showAll": "Überweisungen anzeigen",
+  "txsFoot": "Der Kurs ist der USD-Eröffnungskurs der Minute, in der die Transaktion bestätigt wurde.",
+  "noTxs": "Keine Transaktionen",
+  "more": "{count} weitere anzeigen",
+  "noPriceShort": "Kein Kurs",
+  "kind": {
+    "in": "Erhalten",
+    "out": "Gesendet",
+    "internalIn": "Von eigener Adresse",
+    "internalOut": "An eigene Adresse"
+  },
+  "time": "Zeit",
+  "tx": "Transaktion",
+  "networkFee": "Netzwerkgebühr",
+  "priceSource": "Kursquelle",
+  "src": {
+    "binance-1m": "Binance 1 Minute",
+    "coinbase-1m": "Coinbase 1 Minute",
+    "coinbase-1h": "Coinbase stündlich",
+    "manual": "Manuell eingetragen",
+    "unavailable": "Nicht gefunden"
+  },
+  "unitPrice": "Kurs (USD)",
+  "priceAuto": "Leer = neu abfragen",
+  "value": "Wert",
+  "priceHint": "Kurs leeren, um ihn bei der nächsten Synchronisierung neu abzufragen.",
+  "saleDate": "Datum",
+  "waiting": "{host} drosselt Anfragen; weiter in {seconds} s",
+  "rateLimited": "{host} drosselt weiterhin. Der Fortschritt ist gespeichert; später erneut synchronisieren."
+}
