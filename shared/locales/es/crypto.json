@@ -18,7 +18,7 @@
     "one": "{count} dirección",
     "other": "{count} direcciones"
   },
-  "addressesFoot": "Las transferencias entre tus propias direcciones no cuentan como ingreso.",
+  "addressesFoot": "Las transferencias entre tus propias direcciones no cuentan como ingresos. Las transacciones nuevas se obtienen automáticamente cada hora, de forma incremental.",
   "noAddresses": "Aún no hay direcciones",
   "cancel": "Cancelar",
   "save": "Guardar",

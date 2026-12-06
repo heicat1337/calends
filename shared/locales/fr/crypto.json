@@ -18,7 +18,7 @@
     "one": "{count} adresse",
     "other": "{count} adresses"
   },
-  "addressesFoot": "Les transferts entre vos propres adresses ne comptent pas comme revenu.",
+  "addressesFoot": "Les transferts entre vos propres adresses ne comptent pas comme des revenus. Les nouvelles transactions sont récupérées automatiquement toutes les heures, de façon incrémentale.",
   "noAddresses": "Aucune adresse",
   "cancel": "Annuler",
   "save": "Enregistrer",

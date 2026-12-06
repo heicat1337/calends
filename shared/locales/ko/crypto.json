@@ -15,7 +15,7 @@
   "addressHint": "수령 주소를 붙여 넣으세요. 내역은 공개 블록 탐색기에서 가져옵니다.",
   "badAddress": "{chain} 주소가 아닌 것 같습니다",
   "addresses": "주소 {count}개",
-  "addressesFoot": "내 주소끼리의 이체는 수입으로 계산하지 않습니다.",
+  "addressesFoot": "내 주소 간 이체는 수입으로 치지 않습니다. 새 거래는 매시간 자동으로 증분만 가져옵니다.",
   "noAddresses": "아직 주소가 없습니다",
   "cancel": "취소",
   "save": "저장",

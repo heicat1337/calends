@@ -1,4 +1,4 @@
-import { cryptoApi } from './crypto.ts';
+import { cryptoApi, scheduledCryptoSync } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
 import { validateAvatar, validatePeopleAvatars } from '../shared/avatar.ts';
 import { normalizeBasePath, stripBase, siteUrl, withBase } from '../shared/base.ts';
@@ -718,6 +718,12 @@ async function handleScheduled(controller: ScheduledController, env: Env, ctx: E
   if (new Date(controller.scheduledTime).getUTCMinutes() >= 15) {
     await scheduledNotifications(env, controller.scheduledTime);
     await scheduledAutoBackup(env, controller.scheduledTime);
+    // 链上收款每小时增量同步一次，放在 :30 这轮，避开整点的维护任务
+    const minute = new Date(controller.scheduledTime).getUTCMinutes();
+    if (minute >= 30 && minute < 45) {
+      const log = await scheduledCryptoSync(env).catch((e) => [`failed: ${e instanceof Error ? e.message : String(e)}`]);
+      if (log.length) console.log('[crypto]', log.join('; '));
+    }
     return;
   }
   const fx = await getFx(env);

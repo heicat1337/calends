@@ -15,7 +15,7 @@
   "addressHint": "粘贴收款地址，交易历史从公开区块浏览器拉取。",
   "badAddress": "这不像是 {chain} 地址",
   "addresses": "{count} 个地址",
-  "addressesFoot": "自己的地址之间互转不算收入。",
+  "addressesFoot": "自己的地址之间互转不算收入。每小时自动拉取一次新交易，只拉增量。",
   "noAddresses": "还没有地址",
   "cancel": "取消",
   "save": "保存",

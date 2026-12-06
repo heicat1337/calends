@@ -15,7 +15,7 @@
   "addressHint": "Dán địa chỉ nhận. Lịch sử được lấy từ các trình khám phá khối công khai.",
   "badAddress": "Có vẻ không phải địa chỉ {chain}",
   "addresses": "{count} địa chỉ",
-  "addressesFoot": "Chuyển giữa các địa chỉ của chính bạn không tính là thu nhập.",
+  "addressesFoot": "Chuyển giữa các địa chỉ của chính bạn không tính là thu nhập. Giao dịch mới được tự động lấy mỗi giờ, chỉ phần tăng thêm.",
   "noAddresses": "Chưa có địa chỉ",
   "cancel": "Hủy",
   "save": "Lưu",

@@ -48,6 +48,8 @@ interface Page {
   recs: Rec[];
   /** 下一页游标；null 表示已到最早 */
   next: unknown;
+  /** 这一页里已经存过的交易数；不给时按 recs 去库里查 */
+  seen?: number;
 }
 interface StreamState {
   back: unknown;
@@ -70,12 +72,16 @@ const pause = (e: unknown) => e instanceof OutOfBudget || e instanceof RateLimit
 
 class Budget {
   used = 0;
+  readonly limit: number;
+  constructor(limit = BUDGET) {
+    this.limit = limit;
+  }
   get left() {
-    return BUDGET - this.used;
+    return this.limit - this.used;
   }
   /** GET JSON；missingOk 时 404 返回 null（按交易 ID 查询时表示「没有这笔」） */
   async json(url: string, missingOk = false): Promise<unknown> {
-    if (this.used >= BUDGET) throw new OutOfBudget();
+    if (this.used >= this.limit) throw new OutOfBudget();
     this.used++;
     const res = await fetch(url, { headers: HEADERS });
     if (missingOk && res.status === 404) return null;
@@ -111,7 +117,7 @@ class Budget {
   }
   /** 发一次 JSON-RPC 请求，返回解析后的响应体；带 JSON 错误体的 4xx（如不支持批量）也交给调用方判断 */
   private async post(url: string, body: unknown): Promise<unknown> {
-    if (this.used >= BUDGET) throw new OutOfBudget();
+    if (this.used >= this.limit) throw new OutOfBudget();
     this.used++;
     const host = new URL(url).host;
     const res = await fetch(url, { method: 'POST', headers: { ...HEADERS, 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -162,18 +168,28 @@ function streams(env: Env, chain: CryptoChain, address: string, b: Budget): Reco
         const [sigs] = await b.rpc<Array<{ signature: string }>>(rpc, [{ method: 'getSignaturesForAddress', params: [address, opts] }]);
         if (sigs === LIMITED) throw new RateLimited(new URL(rpc).host);
         if (!sigs?.length) return { recs: [], next: null };
-        const txs = await solanaTxs(
-          b,
-          rpc,
+        // 已经存过的交易不再查详情：定时同步时最新一页通常全是旧交易，只花一次签名列表的请求
+        const stored = await storedIds(
+          env,
+          'SOL',
+          address,
           sigs.map((x) => x.signature),
         );
+        const todo = sigs.filter((x) => !stored.has(x.signature));
+        const txs = todo.length
+          ? await solanaTxs(
+              b,
+              rpc,
+              todo.map((x) => x.signature),
+            )
+          : [];
         // 已确认的交易查不到说明节点缺数据：整页报错，不能跳过后把游标往前推
         if (txs.some((x) => !x)) throw new HttpError(502, t('server.crypto.upstream', { status: 'null', host: new URL(rpc).host }));
         const recs = parseSolana(
           address,
-          sigs.map((x, i) => ({ signature: x.signature, tx: txs[i] as SolanaTx })),
+          todo.map((x, i) => ({ signature: x.signature, tx: txs[i] as SolanaTx })),
         );
-        return { recs, next: sigs.length >= SOLANA_PAGE ? sigs[sigs.length - 1].signature : null };
+        return { recs, next: sigs.length >= SOLANA_PAGE ? sigs[sigs.length - 1].signature : null, seen: stored.size };
       },
     };
   }
@@ -217,15 +233,25 @@ async function insertRecs(env: Env, recs: Rec[]): Promise<number> {
   return res.reduce((n, r) => n + (r.meta?.changes ?? 0), 0);
 }
 
+/** 这些交易 ID 里哪些已经存过（任一方向） */
+async function storedIds(env: Env, chain: string, address: string, ids: string[]): Promise<Set<string>> {
+  const uniq = [...new Set(ids)];
+  if (!uniq.length) return new Set();
+  const rows = await env.DB.prepare(`SELECT DISTINCT txid FROM crypto_txs WHERE chain = ? AND address = ? AND txid IN (${uniq.map(() => '?').join(',')})`)
+    .bind(chain, address, ...uniq)
+    .all<{ txid: string }>();
+  return new Set(rows.results.map((r) => r.txid));
+}
+
 async function known(env: Env, chain: string, address: string, recs: Rec[]): Promise<number> {
-  if (!recs.length) return 0;
-  const ids = [...new Set(recs.map((r) => r.txid))];
-  const row = await env.DB.prepare(
-    `SELECT COUNT(DISTINCT txid) AS n FROM crypto_txs WHERE chain = ? AND address = ? AND txid IN (${ids.map(() => '?').join(',')})`,
-  )
-    .bind(chain, address, ...ids)
-    .first<{ n: number }>();
-  return row?.n ?? 0;
+  return (
+    await storedIds(
+      env,
+      chain,
+      address,
+      recs.map((r) => r.txid),
+    )
+  ).size;
 }
 
 /** Coinbase K 线 [秒, 低, 高, 开, 收, 量]（新的在前）→ klineAt 用的 [毫秒, 开盘价]（旧的在前） */
@@ -299,11 +325,16 @@ async function getAddress(env: Env, chain: CryptoChain, address: string) {
   return row;
 }
 
-/** 同步一条地址：先看最新几页有没有新交易，再接着往前补历史，最后补价格。返回 pending 时前端再调一次 */
-async function sync(env: Env, chain: CryptoChain, address: string) {
+/**
+ * 同步一条地址：先看最新几页有没有新交易（遇到已存过的就停），再接着往前补没拉完的历史，最后补价格。
+ * 历史拉完后不会再从头翻，所以重复调用只拉增量。返回 pending 时前端再调一次；limit 是本次最多的外部请求数。
+ */
+async function sync(env: Env, chain: CryptoChain, address: string, limit = BUDGET) {
   const row = await getAddress(env, chain, address);
   const cursor: Cursor = row.cursor ? (JSON.parse(row.cursor as string) as Cursor) : {};
-  const b = new Budget();
+  const b = new Budget(limit);
+  // 留几个请求给最后的补价格
+  const reserve = Math.min(5, Math.floor(limit / 4));
   let added = 0;
   let skipped = false;
   let failure: unknown;
@@ -311,7 +342,7 @@ async function sync(env: Env, chain: CryptoChain, address: string) {
   try {
     for (const [name, fetchPage] of Object.entries(streams(env, chain, address, b))) {
       const st = (cursor[name] ??= { back: null, done: false });
-      if (b.left <= 5) {
+      if (b.left <= reserve) {
         skipped = true;
         continue;
       }
@@ -319,7 +350,7 @@ async function sync(env: Env, chain: CryptoChain, address: string) {
       let next: unknown = null;
       for (;;) {
         const page = await fetchPage(next);
-        const seen = await known(env, chain, address, page.recs);
+        const seen = page.seen ?? (await known(env, chain, address, page.recs));
         added += await insertRecs(env, page.recs);
         if (page.next == null) {
           // 从最新一页连续翻到了最早一页：历史已全部拿到
@@ -333,14 +364,14 @@ async function sync(env: Env, chain: CryptoChain, address: string) {
         }
         next = page.next;
         // 额度不够把新交易翻完：下次从这里接着往前补，已存的交易会被跳过
-        if (b.left <= 5) {
+        if (b.left <= reserve) {
           st.back = page.next;
           st.done = false;
           break;
         }
       }
       // 历史：从上次停下的地方接着往前翻
-      while (!st.done && st.back != null && b.left > 5) {
+      while (!st.done && st.back != null && b.left > reserve) {
         const page = await fetchPage(st.back);
         added += await insertRecs(env, page.recs);
         st.back = page.next ?? null;
@@ -376,9 +407,45 @@ async function sync(env: Env, chain: CryptoChain, address: string) {
     unpriced: left?.n ?? 0,
     complete,
     pending: !!limited || skipped || !complete || (left?.n ?? 0) > 0,
+    /** 本次发出的外部请求数 */
+    used: b.used,
     // 被限流时建议前端等待的秒数
     ...(limited ? { retryAfter: 20, limitedBy: limited } : {}),
   };
+}
+
+/** 定时同步每轮的外部请求上限：Cloudflare 免费套餐每次调用最多 50 个子请求，要给提醒和备份留余量 */
+const AUTO_BUDGET = 20;
+/** 定时同步时每个地址的请求上限，让多个地址轮流前进 */
+const AUTO_PER_ADDRESS = 8;
+
+/**
+ * 定时增量同步：按上次同步时间从旧到新轮流处理地址，每个地址走与手动同步相同的增量逻辑。
+ * 单个地址出错或被限流只记日志，不影响其他地址；用完本轮额度就停，下一轮接着从最久没同步的开始。
+ */
+export async function scheduledCryptoSync(env: Env): Promise<string[]> {
+  const rows = (
+    await env.DB.prepare('SELECT chain, address FROM crypto_addresses ORDER BY synced_at IS NOT NULL, synced_at, created_at').all<{
+      chain: string;
+      address: string;
+    }>()
+  ).results;
+  const log: string[] = [];
+  let left = AUTO_BUDGET;
+  for (const r of rows) {
+    if (left < 3 || !isChain(r.chain)) continue;
+    const limit = Math.min(AUTO_PER_ADDRESS, left);
+    try {
+      const res = await sync(env, r.chain, r.address, limit);
+      left -= res.used;
+      if (res.added || res.priced) log.push(`${r.chain}:${r.address.slice(0, 8)} +${res.added} priced ${res.priced}`);
+    } catch (e) {
+      // 出错时不知道用了多少，按上限扣
+      left -= limit;
+      log.push(`${r.chain}:${r.address.slice(0, 8)} ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return log;
 }
 
 async function currentPrices(): Promise<Partial<Record<CryptoChain, number>>> {

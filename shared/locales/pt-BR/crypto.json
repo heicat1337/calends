@@ -18,7 +18,7 @@
     "one": "{count} endereço",
     "other": "{count} endereços"
   },
-  "addressesFoot": "Transferências entre seus próprios endereços não contam como receita.",
+  "addressesFoot": "Transferências entre seus próprios endereços não contam como receita. Novas transações são buscadas automaticamente a cada hora, de forma incremental.",
   "noAddresses": "Nenhum endereço ainda",
   "cancel": "Cancelar",
   "save": "Salvar",
