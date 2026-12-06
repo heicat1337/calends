@@ -219,3 +219,31 @@ test('按签名添加只接受 SOL 签名格式', () => {
   assert.ok(!validTxid('SOL', `${sig.slice(0, -1)}0`));
   assert.ok(!validTxid('ETH', sig));
 });
+
+test('持仓均价随卖出变化；摊薄成本即回本价', () => {
+  // 10 个 @100、10 个 @80，之后 @90 卖出 5 个（手续费 5）
+  const txs = [tx({ ts: 100, amount: '10', price: '100' }), tx({ ts: 200, amount: '10', price: '80' })];
+  const sales = [sale({ ts: 300, amount: '5', price: '90', fee: '5' })];
+  const fifo = summarize('LTC', txs, sales, [], 'fifo', 60);
+  assert.equal(fifo.cost, 1800);
+  assert.equal(fifo.proceeds, 445);
+  assert.equal(fifo.holdingCost, 1300); // 剩 5 @100 + 10 @80
+  assert.ok(Math.abs(fifo.holdingAvg! - 1300 / 15) < 1e-9);
+  assert.ok(Math.abs(fifo.diluted! - (1800 - 445) / 15) < 1e-9);
+  // 剩余持仓按摊薄成本全部卖出时，总盈亏为 0
+  assert.ok(Math.abs(fifo.realized + (fifo.diluted! * fifo.holding - fifo.holdingCost)) < 1e-9);
+  // 摊薄成本与成本方法无关；平均成本下持仓均价不变
+  const avg = summarize('LTC', txs, sales, [], 'avg', 60);
+  assert.ok(Math.abs(avg.diluted! - fifo.diluted!) < 1e-9);
+  assert.ok(Math.abs(avg.holdingAvg! - 90) < 1e-9);
+});
+
+test('摊薄成本的边界：全部卖完、已回本、缺价格', () => {
+  const txs = [tx({ ts: 100, amount: '2', price: '100' })];
+  assert.equal(summarize('LTC', txs, [sale({ ts: 200, amount: '2', price: '120' })], [], 'fifo', 60).diluted, null);
+  const back = summarize('LTC', txs, [sale({ ts: 200, amount: '1', price: '250' })], [], 'fifo', 60);
+  assert.ok(back.diluted! < 0);
+  const missing = summarize('LTC', [...txs, tx({ ts: 150, txid: 'm', amount: '1', price: null })], [], [], 'fifo', 60);
+  assert.ok(Number.isNaN(missing.diluted!));
+  assert.ok(Number.isNaN(missing.holdingAvg!));
+});

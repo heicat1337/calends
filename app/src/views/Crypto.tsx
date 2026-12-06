@@ -202,19 +202,28 @@ export function Crypto() {
 
             {summaries.map((s) => (
               <Group key={s.chain} title={s.chain} foot={s.missingPrice ? t('crypto.missingPrice', { count: s.missingPrice }) : undefined}>
-                <Cell label={t('crypto.s.received')} sub={t('crypto.s.receivedSub', { count: s.lots.length })}>
+                <Cell
+                  label={t('crypto.s.received')}
+                  sub={`${t('crypto.s.receivedSub', { count: s.lots.length })} / ${t('crypto.s.receivedCost', { cost: usd(s.cost), price: usd(s.received > 0 ? s.cost / s.received : NaN) })}`}
+                >
                   {coin(s.received, s.chain)}
                 </Cell>
-                <Cell label={t('crypto.s.cost')} sub={s.received > 0 ? t('crypto.s.avg', { price: usd(s.cost / s.received) }) : undefined}>
-                  {usd(s.cost)}
+                <Cell label={t('crypto.s.sold')} sub={s.sales.length ? t('crypto.s.soldSub', { amount: usd(s.proceeds) }) : undefined}>
+                  {coin(s.sold, s.chain)}
                 </Cell>
-                <Cell label={t('crypto.s.sold')}>{coin(s.sold, s.chain)}</Cell>
                 <Cell label={t('crypto.s.realized')}>
                   <b style={tone(s.realized)}>{signed(s.realized)}</b>
                 </Cell>
-                <Cell label={t('crypto.s.holding')} sub={t('crypto.s.holdingCost', { cost: usd(s.holdingCost) })}>
-                  {coin(s.holding, s.chain)}
+                <Cell label={t('crypto.s.holding')}>{coin(s.holding, s.chain)}</Cell>
+                {/* 持仓成本随卖出变化（按所选的先进先出或平均成本扣除）；累计收款成本在上面「累计收款」里 */}
+                <Cell label={t('crypto.s.cost')} sub={s.holdingAvg == null ? undefined : t('crypto.s.avg', { price: usd(s.holdingAvg) })}>
+                  {usd(s.holdingCost)}
                 </Cell>
+                {s.diluted != null && (
+                  <Cell label={t('crypto.s.diluted')} sub={t('crypto.s.dilutedSub')}>
+                    {s.diluted <= 0 ? t('crypto.s.recovered') : usd(s.diluted)}
+                  </Cell>
+                )}
                 <Cell label={t('crypto.s.current')} sub={s.current == null ? undefined : t('crypto.s.value', { value: usd(s.holding * s.current) })}>
                   {s.current == null ? t('crypto.s.noPrice') : usd(s.current)}
                 </Cell>
