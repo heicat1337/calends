@@ -84,9 +84,8 @@
     "noSale": "Sale not found",
     "noTx": "Transaction not found",
     "upstream": "{host} returned {status}, try again later",
-    "badTxid": "Invalid transaction signature",
-    "lookupUnsupported": "Adding by signature isn't supported for this chain yet",
-    "txNotFound": "Transaction not found; the signature may be wrong or not finalized yet",
+    "badTxid": "Invalid transaction ID",
+    "txNotFound": "Transaction not found; the ID may be wrong or not confirmed yet",
     "txUnrelated": "This transaction doesn't change this address's balance",
     "limited": "{host} is rate limiting, try again later",
     "rpcBlocked": "{host} refused the request ({status}). The official public endpoint does not accept requests from Cloudflare Workers; set your own Solana RPC URL in SOLANA_RPC_URL"

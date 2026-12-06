@@ -102,13 +102,25 @@
   "saleDate": "日期",
   "waiting": "{host} 限流，{seconds} 秒後繼續",
   "rateLimited": "{host} 持續限流。進度已儲存，稍後再同步會接著取得。",
-  "addTx": "按簽名新增",
-  "addTxTitle": "按交易簽名新增",
-  "txid": "交易簽名",
-  "txidHint": "貼上這個地址收到或轉出的交易簽名。只查詢這一筆，金額、時間和價格會自動填寫。",
+  "addTx": "按交易新增",
+  "addTxTitle": "按交易 ID 新增",
+  "txid": "交易 ID",
+  "txidHint": "貼上這個地址收到或轉出的交易 ID（交易雜湊）。只查詢這一筆，金額、時間和價格會自動填寫。",
   "lookup": "查詢並新增",
   "lookingUp": "查詢中…",
   "txAdded": "已新增，查到 {priced} 個價格",
   "txExists": "這筆交易已經在帳上了",
-  "badTxid": "這不像是交易簽名"
+  "badTxid": "這不像是 {chain} 的交易 ID",
+  "txidHintSol": "貼上這個地址收到或轉出的交易簽名。只查詢這一筆，金額、時間和價格會自動填寫。",
+  "core": {
+    "label": "底倉目標",
+    "unset": "未設定",
+    "over": "超出 {amount}，可用於做 T",
+    "under": "距底倉還差 {amount}",
+    "exact": "正好達到底倉",
+    "title": "{chain} 底倉目標",
+    "hint": "長期持有、不打算賣出的數量。剩餘持倉超出的部分會顯示為可用於做 T 的數量。只儲存在這部裝置上。",
+    "amount": "數量（{chain}）",
+    "clear": "清除"
+  }
 }

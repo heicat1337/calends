@@ -102,13 +102,25 @@
   "saleDate": "Tanggal",
   "waiting": "{host} membatasi permintaan; lanjut dalam {seconds} detik",
   "rateLimited": "{host} masih membatasi. Progres sudah tersimpan; sinkronkan lagi nanti.",
-  "addTx": "Tambah lewat tanda tangan",
-  "addTxTitle": "Tambah lewat tanda tangan transaksi",
-  "txid": "Tanda tangan",
-  "txidHint": "Tempel tanda tangan transaksi yang diterima atau dikirim alamat ini. Hanya transaksi itu yang dicari; jumlah, waktu, dan harga diisi otomatis.",
+  "addTx": "Tambah lewat transaksi",
+  "addTxTitle": "Tambah lewat ID transaksi",
+  "txid": "ID transaksi",
+  "txidHint": "Tempel ID (hash) transaksi yang diterima atau dikirim alamat ini. Hanya transaksi itu yang dicari; jumlah, waktu, dan harga diisi otomatis.",
   "lookup": "Cari dan tambahkan",
   "lookingUp": "Mencari…",
   "txAdded": "Ditambahkan; {priced} harga ditemukan",
   "txExists": "Transaksi ini sudah tercatat",
-  "badTxid": "Ini tidak tampak seperti tanda tangan transaksi"
+  "badTxid": "Ini tidak tampak seperti ID transaksi {chain}",
+  "txidHintSol": "Tempel tanda tangan transaksi yang diterima atau dikirim alamat ini. Hanya transaksi itu yang dicari; jumlah, waktu, dan harga diisi otomatis.",
+  "core": {
+    "label": "Posisi inti",
+    "unset": "Belum diatur",
+    "over": "Lebih {amount}, bisa dipakai trading",
+    "under": "Kurang {amount} dari posisi inti",
+    "exact": "Tepat di posisi inti",
+    "title": "Posisi inti {chain}",
+    "hint": "Jumlah yang ingin Anda pegang jangka panjang. Kelebihannya ditampilkan sebagai jumlah yang bisa dipakai trading jangka pendek. Hanya disimpan di perangkat ini.",
+    "amount": "Jumlah ({chain})",
+    "clear": "Hapus"
+  }
 }

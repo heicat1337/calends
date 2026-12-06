@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CHAIN_DECIMALS,
   CRYPTO_CHAINS,
+  isChain,
   summarize,
   validAddress,
   validTxid,
@@ -59,6 +61,33 @@ const fromLocalParts = (date: string, time: string) => {
   const [, h, min] = time.match(HHMM) ?? ['', '0', '0'];
   return Math.floor(new Date(y, m - 1, d, Number(h), Number(min)).getTime() / 1000);
 };
+const CORE_KEY = 'calends:crypto-core';
+type CoreTargets = Partial<Record<CryptoChain, string>>;
+/** 各链的底仓目标（长期持有、不打算卖的数量）只存在本机，与成本方法一样不进同步偏好 */
+function useLocalCore(): [CoreTargets, (chain: CryptoChain, v: string | null) => void] {
+  const [core, setCore] = useState<CoreTargets>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CORE_KEY) ?? '{}') as Record<string, unknown>;
+      return Object.fromEntries(Object.entries(raw).filter(([c, v]) => isChain(c) && typeof v === 'string' && Number(v) > 0)) as CoreTargets;
+    } catch {
+      return {};
+    }
+  });
+  return [
+    core,
+    (chain, v) => {
+      const next = { ...core };
+      if (v == null) delete next[chain];
+      else next[chain] = v;
+      setCore(next);
+      try {
+        localStorage.setItem(CORE_KEY, JSON.stringify(next));
+      } catch {
+        /* 隐私模式 */
+      }
+    },
+  ];
+}
 const METHOD_KEY = 'calends:crypto-method';
 /** 成本方法只存在本机：不进同步偏好，免得改动 MCP 的偏好清单 */
 function useLocalMethod(): [CostMethod, (v: CostMethod) => void] {
@@ -87,6 +116,8 @@ export function Crypto() {
   const [data, setData] = useState<CryptoData>();
   const [failed, setFailed] = useState(false);
   const [method, setMethod] = useLocalMethod();
+  const [core, setCore] = useLocalCore();
+  const [coreOpen, setCoreOpen] = useState<CryptoChain>();
   const [syncing, setSyncing] = useState<string>();
   const [addOpen, setAddOpen] = useState(false);
   const [lookup, setLookup] = useState<CryptoAddress>();
@@ -215,6 +246,7 @@ export function Crypto() {
                   <b style={tone(s.realized)}>{signed(s.realized)}</b>
                 </Cell>
                 <Cell label={t('crypto.s.holding')}>{coin(s.holding, s.chain)}</Cell>
+                <CoreCell chain={s.chain} holding={s.holding} target={core[s.chain]} onClick={() => setCoreOpen(s.chain)} />
                 {/* 持仓成本随卖出变化（按所选的先进先出或平均成本扣除）；累计收款成本在上面「累计收款」里 */}
                 <Cell label={t('crypto.s.cost')} sub={s.holdingAvg == null ? undefined : t('crypto.s.avg', { price: usd(s.holdingAvg) })}>
                   {usd(s.holdingCost)}
@@ -262,7 +294,7 @@ export function Crypto() {
                     busy={syncing === key}
                     disabled={!!syncing}
                     onSync={() => void syncOne(a)}
-                    onLookup={a.chain === 'SOL' ? () => setLookup(a) : undefined}
+                    onLookup={() => setLookup(a)}
                     onDelete={() =>
                       void run(async () => {
                         await api('/api/crypto/addresses', { method: 'DELETE', body: JSON.stringify({ chain: a.chain, address: a.address }) });
@@ -340,6 +372,17 @@ export function Crypto() {
         )}
       </div>
       {addOpen && <AddAddressSheet onClose={() => setAddOpen(false)} onSaved={load} />}
+      {coreOpen && (
+        <CoreSheet
+          chain={coreOpen}
+          value={core[coreOpen]}
+          onClose={() => setCoreOpen(undefined)}
+          onSave={(v) => {
+            setCore(coreOpen, v);
+            setCoreOpen(undefined);
+          }}
+        />
+      )}
       {lookup && <TxidSheet a={lookup} onClose={() => setLookup(undefined)} onSaved={load} />}
       {sale && <SaleSheet sale={sale === 'new' ? undefined : sale} chains={summaries.map((s) => s.chain)} onClose={() => setSale(undefined)} onSaved={load} />}
       {tx && <TxSheet tx={tx} onClose={() => setTx(undefined)} onSaved={load} />}
@@ -359,7 +402,7 @@ function AddressRow({
   busy: boolean;
   disabled: boolean;
   onSync: () => void;
-  /** 按交易签名添加；目前只有 SOL 支持 */
+  /** 按交易 ID 添加 */
   onLookup?: () => void;
   onDelete: () => void;
 }) {
@@ -393,7 +436,63 @@ function AddressRow({
   );
 }
 
-/** 按交易签名添加一笔：服务端只查这一笔，金额、时间和价格自动填写 */
+/** 底仓目标：剩余持仓超出的部分显示为可用于做 T 的数量，不足时显示还差多少 */
+function CoreCell({ chain, holding, target, onClick }: { chain: CryptoChain; holding: number; target?: string; onClick: () => void }) {
+  const goal = target == null ? null : Number(target);
+  let sub: string | undefined;
+  if (goal != null) {
+    const diff = holding - goal;
+    // 按最小单位比较，避免浮点误差把「正好」显示成极小的超出或不足
+    const eps = 10 ** -CHAIN_DECIMALS[chain];
+    sub =
+      diff > eps
+        ? t('crypto.core.over', { amount: coin(diff, chain) })
+        : diff < -eps
+          ? t('crypto.core.under', { amount: coin(-diff, chain) })
+          : t('crypto.core.exact');
+  }
+  return (
+    <Cell label={t('crypto.core.label')} sub={sub} onClick={onClick}>
+      {goal == null ? t('crypto.core.unset') : coin(goal, chain)}
+    </Cell>
+  );
+}
+
+function CoreSheet({ chain, value, onClose, onSave }: { chain: CryptoChain; value?: string; onClose: () => void; onSave: (v: string | null) => void }) {
+  const [amount, setAmount] = useState(value ?? '');
+  const ok = /^\d+(\.\d+)?$/.test(amount.trim()) && Number(amount) > 0;
+  return (
+    <Sheet
+      narrow
+      title={t('crypto.core.title', { chain })}
+      onClose={onClose}
+      foot={
+        <>
+          {value != null && (
+            <button className="btn" onClick={() => onSave(null)}>
+              {t('crypto.core.clear')}
+            </button>
+          )}
+          <span className="grow" />
+          <button className="btn" onClick={onClose}>
+            {t('crypto.cancel')}
+          </button>
+          <button className="btn primary" disabled={!ok} onClick={() => onSave(amount.trim())}>
+            {t('crypto.save')}
+          </button>
+        </>
+      }
+    >
+      <Group foot={t('crypto.core.hint')}>
+        <Cell label={t('crypto.core.amount', { chain })}>
+          <input autoFocus inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        </Cell>
+      </Group>
+    </Sheet>
+  );
+}
+
+/** 按交易 ID 添加一笔：服务端只查这一笔，金额、时间和价格自动填写 */
 function TxidSheet({ a, onClose, onSaved }: { a: CryptoAddress; onClose: () => void; onSaved: () => Promise<void> }) {
   const [txid, setTxid] = useState('');
   const [busy, setBusy] = useState(false);
@@ -431,8 +530,10 @@ function TxidSheet({ a, onClose, onSaved }: { a: CryptoAddress; onClose: () => v
         </>
       }
     >
-      <Group foot={txid && !ok ? t('crypto.badTxid') : t('crypto.txidHint')}>
-        <Cell label={t('crypto.address')}>{a.label || short(a.address)}</Cell>
+      <Group foot={txid && !ok ? t('crypto.badTxid', { chain: a.chain }) : t(a.chain === 'SOL' ? 'crypto.txidHintSol' : 'crypto.txidHint')}>
+        <Cell label={t('crypto.address')}>
+          {a.chain} / {a.label || short(a.address)}
+        </Cell>
         <Cell label={t('crypto.txid')}>
           <input autoFocus value={txid} spellCheck={false} onChange={(e) => setTxid(e.target.value)} />
         </Cell>

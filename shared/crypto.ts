@@ -22,9 +22,12 @@ export function validAddress(chain: CryptoChain, address: string): boolean {
   return /^(ltc1[02-9ac-hj-np-z]{11,87}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
 }
 
-/** 交易签名格式粗检（目前只用于 SOL 按签名添加）：64 字节签名的 base58，约 87–88 个字符 */
+/** 按交易添加时的交易 ID 格式粗检：SOL 是 64 字节签名的 base58（约 87–88 个字符），比特币系是 64 位十六进制，ETH 是 0x 加 64 位十六进制 */
 export function validTxid(chain: CryptoChain, txid: string): boolean {
-  return chain === 'SOL' && /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(txid.trim());
+  const s = txid.trim();
+  if (chain === 'SOL') return /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(s);
+  if (chain === 'ETH') return /^0x[0-9a-fA-F]{64}$/.test(s);
+  return /^[0-9a-fA-F]{64}$/.test(s);
 }
 
 /** 同一地址比较：ETH 不分大小写，比特币系的 base58 区分大小写、bech32 统一小写；SOL 是 base58，区分大小写 */

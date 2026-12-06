@@ -84,9 +84,8 @@
     "noSale": "Verkauf nicht gefunden",
     "noTx": "Transaktion nicht gefunden",
     "upstream": "{host} lieferte {status}, bitte später erneut versuchen",
-    "badTxid": "Ungültige Transaktionssignatur",
-    "lookupUnsupported": "Hinzufügen per Signatur wird für diese Chain noch nicht unterstützt",
-    "txNotFound": "Transaktion nicht gefunden; die Signatur ist evtl. falsch oder noch nicht finalisiert",
+    "badTxid": "Ungültige Transaktions-ID",
+    "txNotFound": "Transaktion nicht gefunden; die ID ist evtl. falsch oder noch nicht bestätigt",
     "txUnrelated": "Diese Transaktion ändert den Saldo dieser Adresse nicht",
     "limited": "{host} drosselt Anfragen, bitte später erneut versuchen",
     "rpcBlocked": "{host} hat die Anfrage abgelehnt ({status}). Der offizielle öffentliche Endpunkt akzeptiert keine Anfragen von Cloudflare Workers; trage eine eigene Solana-RPC-URL in SOLANA_RPC_URL ein"

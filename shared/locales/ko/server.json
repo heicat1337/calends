@@ -79,9 +79,8 @@
     "noSale": "매도를 찾을 수 없습니다",
     "noTx": "거래를 찾을 수 없습니다",
     "upstream": "{host}에서 {status}를 반환했습니다. 잠시 후 다시 시도하세요",
-    "badTxid": "트랜잭션 서명 형식이 올바르지 않습니다",
-    "lookupUnsupported": "이 체인은 아직 서명으로 추가를 지원하지 않습니다",
-    "txNotFound": "트랜잭션을 찾을 수 없습니다. 서명이 틀렸거나 아직 확정되지 않았을 수 있습니다",
+    "badTxid": "거래 ID 형식이 올바르지 않습니다",
+    "txNotFound": "거래를 찾을 수 없습니다. ID가 틀렸거나 아직 확인되지 않았을 수 있습니다",
     "txUnrelated": "이 트랜잭션은 이 주소의 잔액을 바꾸지 않습니다",
     "limited": "{host}에서 요청을 제한하고 있습니다. 잠시 후 다시 시도하세요",
     "rpcBlocked": "{host}이(가) 요청을 거부했습니다({status}). 공식 공개 엔드포인트는 Cloudflare Workers의 요청을 받지 않습니다. SOLANA_RPC_URL에 자체 Solana RPC 주소를 설정하세요"
