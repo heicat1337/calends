@@ -117,13 +117,25 @@
   "saleDate": "Data",
   "waiting": "{host} está limitando as requisições; continuando em {seconds} s",
   "rateLimited": "{host} continua limitando. O progresso foi salvo; sincronize mais tarde para continuar.",
-  "addTx": "Adicionar por assinatura",
-  "addTxTitle": "Adicionar por assinatura da transação",
-  "txid": "Assinatura",
-  "txidHint": "Cole a assinatura de uma transação que este endereço recebeu ou enviou. Só essa transação é consultada; valor, horário e preço são preenchidos automaticamente.",
+  "addTx": "Adicionar por transação",
+  "addTxTitle": "Adicionar por ID da transação",
+  "txid": "ID da transação",
+  "txidHint": "Cole o ID (hash) de uma transação que este endereço recebeu ou enviou. Só essa transação é consultada; valor, horário e preço são preenchidos automaticamente.",
   "lookup": "Consultar e adicionar",
   "lookingUp": "Consultando…",
   "txAdded": "Adicionada; {priced} preços encontrados",
   "txExists": "Esta transação já está registrada",
-  "badTxid": "Isso não parece uma assinatura de transação"
+  "badTxid": "Isso não parece um ID de transação de {chain}",
+  "txidHintSol": "Cole a assinatura de uma transação que este endereço recebeu ou enviou. Só essa transação é consultada; valor, horário e preço são preenchidos automaticamente.",
+  "core": {
+    "label": "Posição base",
+    "unset": "Não definida",
+    "over": "{amount} acima, disponível para operar",
+    "under": "Faltam {amount} para a posição base",
+    "exact": "Exatamente na posição base",
+    "title": "Posição base de {chain}",
+    "hint": "A quantidade que você pretende manter no longo prazo. O que passar disso aparece como disponível para operações de curto prazo. Salvo apenas neste dispositivo.",
+    "amount": "Quantidade ({chain})",
+    "clear": "Limpar"
+  }
 }

@@ -117,13 +117,25 @@
   "saleDate": "Datum",
   "waiting": "{host} drosselt Anfragen; weiter in {seconds} s",
   "rateLimited": "{host} drosselt weiterhin. Der Fortschritt ist gespeichert; später erneut synchronisieren.",
-  "addTx": "Per Signatur hinzufügen",
-  "addTxTitle": "Per Transaktionssignatur hinzufügen",
-  "txid": "Signatur",
-  "txidHint": "Füge die Signatur einer Transaktion ein, die diese Adresse empfangen oder gesendet hat. Nur diese Transaktion wird abgefragt; Betrag, Zeit und Preis werden automatisch ausgefüllt.",
+  "addTx": "Per Transaktion hinzufügen",
+  "addTxTitle": "Per Transaktions-ID hinzufügen",
+  "txid": "Transaktions-ID",
+  "txidHint": "Füge die ID (den Hash) einer Transaktion ein, die diese Adresse empfangen oder gesendet hat. Nur diese Transaktion wird abgefragt; Betrag, Zeit und Preis werden automatisch ausgefüllt.",
   "lookup": "Abfragen und hinzufügen",
   "lookingUp": "Wird abgefragt…",
   "txAdded": "Hinzugefügt; {priced} Preise gefunden",
   "txExists": "Diese Transaktion ist bereits erfasst",
-  "badTxid": "Das sieht nicht wie eine Transaktionssignatur aus"
+  "badTxid": "Das sieht nicht wie eine {chain}-Transaktions-ID aus",
+  "txidHintSol": "Füge die Signatur einer Transaktion ein, die diese Adresse empfangen oder gesendet hat. Nur diese Transaktion wird abgefragt; Betrag, Zeit und Preis werden automatisch ausgefüllt.",
+  "core": {
+    "label": "Kernbestand",
+    "unset": "Nicht festgelegt",
+    "over": "{amount} darüber, für Trading verfügbar",
+    "under": "{amount} unter dem Kernbestand",
+    "exact": "Genau beim Kernbestand",
+    "title": "{chain}-Kernbestand",
+    "hint": "Die Menge, die du langfristig halten willst. Was darüber liegt, wird als für kurzfristiges Trading verfügbar angezeigt. Nur auf diesem Gerät gespeichert.",
+    "amount": "Menge ({chain})",
+    "clear": "Löschen"
+  }
 }

@@ -73,10 +73,12 @@ class Budget {
   get left() {
     return BUDGET - this.used;
   }
-  async json(url: string): Promise<unknown> {
+  /** GET JSON；missingOk 时 404 返回 null（按交易 ID 查询时表示「没有这笔」） */
+  async json(url: string, missingOk = false): Promise<unknown> {
     if (this.used >= BUDGET) throw new OutOfBudget();
     this.used++;
     const res = await fetch(url, { headers: HEADERS });
+    if (missingOk && res.status === 404) return null;
     if (res.status === 429) throw new RateLimited(new URL(url).host);
     if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host: new URL(url).host }));
     return res.json();
@@ -446,21 +448,56 @@ function saleFrom(b: Record<string, unknown>, id: string): CryptoSale {
  * 按交易签名补一笔：只查这一笔，不翻地址历史，适合公共 RPC 限流严重的 SOL。
  * 入库方式与同步相同（同一笔不会重复），之后顺带补价格。
  */
+/**
+ * 按交易 ID 查一笔，解析出本地址在这笔里的流水；查不到或还没确认时返回 null。
+ * 比特币系查 Esplora 的 /tx，ETH 查 Blockscout 的交易和它的内部转账，SOL 查 RPC 的 getTransaction。
+ */
+async function lookupTx(env: Env, b: Budget, chain: CryptoChain, address: string, txid: string): Promise<Rec[] | null> {
+  if (chain === 'SOL') {
+    const [tx] = await solanaTxs(b, solanaRpc(env), [txid]);
+    return tx ? parseSolana(address, [{ signature: txid, tx }]) : null;
+  }
+  if (chain === 'ETH') {
+    const tx = (await b.json(`${BLOCKSCOUT}/transactions/${txid}`, true)) as { hash?: string; timestamp?: string | null } | null;
+    // 还在内存池里的交易没有时间戳
+    if (!tx?.hash || !tx.timestamp) return null;
+    const recs = parseBlockscout(address, 'tx', [tx as never]);
+    let qs = '';
+    for (;;) {
+      const j = (await b.json(`${BLOCKSCOUT}/transactions/${tx.hash}/internal-transactions${qs}`)) as {
+        items?: unknown[];
+        next_page_params?: Record<string, unknown> | null;
+      };
+      recs.push(...parseBlockscout(address, 'internal', (j.items ?? []) as never));
+      if (!j.next_page_params) break;
+      qs = `?${new URLSearchParams(Object.entries(j.next_page_params).map(([k, v]) => [k, String(v)]))}`;
+    }
+    return recs;
+  }
+  const tx = (await b.json(`${ESPLORA[chain]}/tx/${txid.toLowerCase()}`, true)) as { status?: { confirmed?: boolean } } | null;
+  if (!tx?.status?.confirmed) return null;
+  return parseEsplora(chain, address, [tx as never]);
+}
+
+/**
+ * 按交易 ID 补一笔：只查这一笔，不翻地址历史。适合限流严重的 SOL，也适合只想记某几笔的情况。
+ * 入库方式与同步相同（同一笔不会重复），之后顺带补价格。
+ */
 async function addByTxid(env: Env, chain: CryptoChain, address: string, txid: string) {
-  if (chain !== 'SOL') throw new HttpError(400, t('server.crypto.lookupUnsupported'));
   if (!validTxid(chain, txid)) throw new HttpError(400, t('server.crypto.badTxid'));
   await getAddress(env, chain, address);
   const b = new Budget();
-  let tx: SolanaTx | null;
+  let recs: Rec[] | null;
   try {
-    [tx] = await solanaTxs(b, solanaRpc(env), [txid]);
+    recs = await lookupTx(env, b, chain, address, txid.trim());
   } catch (e) {
     if (e instanceof RateLimited) throw new HttpError(429, t('server.crypto.limited', { host: e.host }));
+    // 内部转账分页太多、额度用完：不能只记一部分
+    if (e instanceof OutOfBudget) throw new HttpError(502, t('server.crypto.upstream', { status: 'budget', host: new URL(BLOCKSCOUT).host }));
     throw e;
   }
-  // 查不到：签名不对，或交易还没最终确认
-  if (!tx) throw new HttpError(404, t('server.crypto.txNotFound'));
-  const recs = parseSolana(address, [{ signature: txid, tx }]);
+  // 查不到：交易 ID 不对，或交易还没确认
+  if (!recs) throw new HttpError(404, t('server.crypto.txNotFound'));
   if (!recs.length) throw new HttpError(422, t('server.crypto.txUnrelated'));
   const added = await insertRecs(env, recs);
   let priced = 0;

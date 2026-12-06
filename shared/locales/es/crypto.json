@@ -117,13 +117,25 @@
   "saleDate": "Fecha",
   "waiting": "{host} está limitando peticiones; se continúa en {seconds} s",
   "rateLimited": "{host} sigue limitando. El progreso está guardado; sincroniza más tarde para continuar.",
-  "addTx": "Añadir por firma",
-  "addTxTitle": "Añadir por firma de transacción",
-  "txid": "Firma",
-  "txidHint": "Pega la firma de una transacción que esta dirección recibió o envió. Solo se consulta esa transacción; el importe, la hora y el precio se rellenan automáticamente.",
+  "addTx": "Añadir por transacción",
+  "addTxTitle": "Añadir por ID de transacción",
+  "txid": "ID de transacción",
+  "txidHint": "Pega el ID (hash) de una transacción que esta dirección recibió o envió. Solo se consulta esa transacción; el importe, la hora y el precio se rellenan automáticamente.",
   "lookup": "Consultar y añadir",
   "lookingUp": "Consultando…",
   "txAdded": "Añadida; {priced} precios encontrados",
   "txExists": "Esta transacción ya está registrada",
-  "badTxid": "Esto no parece una firma de transacción"
+  "badTxid": "Esto no parece un ID de transacción de {chain}",
+  "txidHintSol": "Pega la firma de una transacción que esta dirección recibió o envió. Solo se consulta esa transacción; el importe, la hora y el precio se rellenan automáticamente.",
+  "core": {
+    "label": "Posición base",
+    "unset": "Sin definir",
+    "over": "{amount} por encima, disponible para operar",
+    "under": "Faltan {amount} para la posición base",
+    "exact": "Justo en la posición base",
+    "title": "Posición base de {chain}",
+    "hint": "La cantidad que piensas mantener a largo plazo. Lo que la supere se muestra como disponible para operar a corto plazo. Solo se guarda en este dispositivo.",
+    "amount": "Cantidad ({chain})",
+    "clear": "Borrar"
+  }
 }

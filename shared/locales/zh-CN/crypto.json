@@ -102,13 +102,25 @@
   "saleDate": "日期",
   "waiting": "{host} 限流，{seconds} 秒后继续",
   "rateLimited": "{host} 持续限流。进度已保存，稍后再同步会接着拉取。",
-  "addTx": "按签名添加",
-  "addTxTitle": "按交易签名添加",
-  "txid": "交易签名",
-  "txidHint": "粘贴这个地址收到或转出的交易签名。只查询这一笔，金额、时间和价格会自动填写。",
+  "addTx": "按交易添加",
+  "addTxTitle": "按交易 ID 添加",
+  "txid": "交易 ID",
+  "txidHint": "粘贴这个地址收到或转出的交易 ID（交易哈希）。只查询这一笔，金额、时间和价格会自动填写。",
   "lookup": "查询并添加",
   "lookingUp": "查询中…",
   "txAdded": "已添加，查到 {priced} 个价格",
   "txExists": "这笔交易已经在账上了",
-  "badTxid": "这不像是交易签名"
+  "badTxid": "这不像是 {chain} 的交易 ID",
+  "txidHintSol": "粘贴这个地址收到或转出的交易签名。只查询这一笔，金额、时间和价格会自动填写。",
+  "core": {
+    "label": "底仓目标",
+    "unset": "未设置",
+    "over": "超出 {amount}，可用于做 T",
+    "under": "距底仓还差 {amount}",
+    "exact": "正好达到底仓",
+    "title": "{chain} 底仓目标",
+    "hint": "长期持有、不打算卖出的数量。剩余持仓超出的部分会显示为可用于做 T 的数量。只保存在这台设备上。",
+    "amount": "数量（{chain}）",
+    "clear": "清除"
+  }
 }

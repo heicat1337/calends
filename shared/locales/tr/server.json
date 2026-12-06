@@ -84,9 +84,8 @@
     "noSale": "Satış bulunamadı",
     "noTx": "İşlem bulunamadı",
     "upstream": "{host} {status} döndürdü, daha sonra tekrar deneyin",
-    "badTxid": "Geçersiz işlem imzası",
-    "lookupUnsupported": "Bu zincir için imzayla ekleme henüz desteklenmiyor",
-    "txNotFound": "İşlem bulunamadı; imza yanlış olabilir veya henüz kesinleşmemiş olabilir",
+    "badTxid": "Geçersiz işlem kimliği",
+    "txNotFound": "İşlem bulunamadı; kimlik yanlış olabilir veya henüz onaylanmamış olabilir",
     "txUnrelated": "Bu işlem bu adresin bakiyesini değiştirmiyor",
     "limited": "{host} istekleri sınırlıyor, daha sonra tekrar deneyin",
     "rpcBlocked": "{host} isteği reddetti ({status}). Resmî genel uç nokta Cloudflare Workers isteklerini kabul etmiyor; SOLANA_RPC_URL içinde kendi Solana RPC adresinizi ayarlayın"

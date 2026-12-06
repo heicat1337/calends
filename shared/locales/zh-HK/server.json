@@ -75,9 +75,8 @@
     "noSale": "找不到這筆賣出",
     "noTx": "找不到這筆交易",
     "upstream": "{host} 回傳 {status}，請稍後再試",
-    "badTxid": "交易簽名格式不對",
-    "lookupUnsupported": "這條鏈暫不支援按簽名新增",
-    "txNotFound": "查不到這筆交易，可能簽名有誤或尚未最終確認",
+    "badTxid": "交易 ID 格式不對",
+    "txNotFound": "查不到這筆交易，可能交易 ID 有誤或尚未確認",
     "txUnrelated": "這筆交易沒有改變該地址的餘額",
     "limited": "{host} 限流，請稍後再試",
     "rpcBlocked": "{host} 拒絕了請求（{status}）。官方公共節點不接受來自 Cloudflare Worker 的請求，請在 SOLANA_RPC_URL 設定自己的 Solana RPC 地址"

@@ -211,13 +211,21 @@ test('SOL 付费方同笔收到少量 SOL 时网络费按净支出封顶', () =>
   assert.deepEqual([r.dir, r.amount, r.fee], ['out', '0', '0.000002']);
 });
 
-test('按签名添加只接受 SOL 签名格式', () => {
+test('按交易添加：各链的交易 ID 格式', () => {
   const sig = '5aCqu8Q8tPkz6EdYqepB7V3QXneZthJsLRrMP2EZSUCB13A9wESu9RZbBZwauZBsibmofnM9pBNxYrgTW6cPyriN';
   assert.ok(validTxid('SOL', sig));
   assert.ok(validTxid('SOL', ` ${sig} `));
   assert.ok(!validTxid('SOL', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM'));
   assert.ok(!validTxid('SOL', `${sig.slice(0, -1)}0`));
   assert.ok(!validTxid('ETH', sig));
+  const hex = '4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b';
+  assert.ok(validTxid('BTC', hex));
+  assert.ok(validTxid('LTC', hex.toUpperCase()));
+  assert.ok(!validTxid('BTC', `0x${hex}`));
+  assert.ok(validTxid('ETH', `0x${hex}`));
+  assert.ok(!validTxid('ETH', hex));
+  assert.ok(!validTxid('SOL', hex.replace(/a/g, '0')));
+  assert.ok(!validTxid('BTC', hex.slice(1)));
 });
 
 test('持仓均价随卖出变化；摊薄成本即回本价', () => {

@@ -117,13 +117,25 @@
   "saleDate": "Tarih",
   "waiting": "{host} istekleri sınırlıyor; {seconds} sn sonra devam edilecek",
   "rateLimited": "{host} sınırlamaya devam ediyor. İlerleme kaydedildi; daha sonra yeniden eşitleyin.",
-  "addTx": "İmzayla ekle",
-  "addTxTitle": "İşlem imzasıyla ekle",
-  "txid": "İmza",
-  "txidHint": "Bu adresin aldığı veya gönderdiği bir işlemin imzasını yapıştırın. Yalnızca bu işlem sorgulanır; tutar, zaman ve fiyat otomatik doldurulur.",
+  "addTx": "İşlemle ekle",
+  "addTxTitle": "İşlem kimliğiyle ekle",
+  "txid": "İşlem kimliği",
+  "txidHint": "Bu adresin aldığı veya gönderdiği bir işlemin kimliğini (hash) yapıştırın. Yalnızca bu işlem sorgulanır; tutar, zaman ve fiyat otomatik doldurulur.",
   "lookup": "Sorgula ve ekle",
   "lookingUp": "Sorgulanıyor…",
   "txAdded": "Eklendi; {priced} fiyat bulundu",
   "txExists": "Bu işlem zaten kayıtlı",
-  "badTxid": "Bu bir işlem imzasına benzemiyor"
+  "badTxid": "Bu bir {chain} işlem kimliğine benzemiyor",
+  "txidHintSol": "Bu adresin aldığı veya gönderdiği bir işlemin imzasını yapıştırın. Yalnızca bu işlem sorgulanır; tutar, zaman ve fiyat otomatik doldurulur.",
+  "core": {
+    "label": "Ana pozisyon",
+    "unset": "Ayarlanmadı",
+    "over": "{amount} fazla, kısa vadeli işlem için kullanılabilir",
+    "under": "Ana pozisyona {amount} eksik",
+    "exact": "Tam ana pozisyonda",
+    "title": "{chain} ana pozisyonu",
+    "hint": "Uzun vadede tutmayı planladığınız miktar. Bunun üstündeki kısım kısa vadeli işlem için kullanılabilir olarak gösterilir. Yalnızca bu cihazda saklanır.",
+    "amount": "Miktar ({chain})",
+    "clear": "Temizle"
+  }
 }

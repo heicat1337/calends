@@ -79,9 +79,8 @@
     "noSale": "Không tìm thấy lệnh bán",
     "noTx": "Không tìm thấy giao dịch",
     "upstream": "{host} trả về {status}, vui lòng thử lại sau",
-    "badTxid": "Chữ ký giao dịch không hợp lệ",
-    "lookupUnsupported": "Chuỗi này chưa hỗ trợ thêm theo chữ ký",
-    "txNotFound": "Không tìm thấy giao dịch; chữ ký có thể sai hoặc chưa được xác nhận cuối cùng",
+    "badTxid": "ID giao dịch không hợp lệ",
+    "txNotFound": "Không tìm thấy giao dịch; ID có thể sai hoặc chưa được xác nhận",
     "txUnrelated": "Giao dịch này không làm thay đổi số dư của địa chỉ này",
     "limited": "{host} đang giới hạn yêu cầu, hãy thử lại sau",
     "rpcBlocked": "{host} đã từ chối yêu cầu ({status}). Endpoint công khai chính thức không nhận yêu cầu từ Cloudflare Workers; hãy đặt URL RPC Solana của riêng bạn trong SOLANA_RPC_URL"

@@ -117,13 +117,25 @@
   "saleDate": "Date",
   "waiting": "{host} is rate-limiting requests; waiting {seconds}s before continuing",
   "rateLimited": "{host} keeps rate-limiting. Progress is saved; sync again later to continue.",
-  "addTx": "Add by signature",
-  "addTxTitle": "Add by transaction signature",
-  "txid": "Signature",
-  "txidHint": "Paste the signature of a transaction this address received or sent. Only that transaction is looked up; amount, time and price are filled in automatically.",
+  "addTx": "Add by transaction",
+  "addTxTitle": "Add by transaction ID",
+  "txid": "Transaction ID",
+  "txidHint": "Paste the ID (hash) of a transaction this address received or sent. Only that transaction is looked up; amount, time and price are filled in automatically.",
   "lookup": "Look up and add",
   "lookingUp": "Looking up…",
   "txAdded": "Added; {priced} prices found",
   "txExists": "This transaction is already recorded",
-  "badTxid": "This doesn't look like a transaction signature"
+  "badTxid": "This doesn't look like a {chain} transaction ID",
+  "txidHintSol": "Paste the signature of a transaction this address received or sent. Only that transaction is looked up; amount, time and price are filled in automatically.",
+  "core": {
+    "label": "Core position",
+    "unset": "Not set",
+    "over": "{amount} above, available for trading",
+    "under": "{amount} below the core position",
+    "exact": "Exactly at the core position",
+    "title": "{chain} core position",
+    "hint": "The amount you plan to hold long term. Holdings above it are shown as available for short-term trading. Saved on this device only.",
+    "amount": "Amount ({chain})",
+    "clear": "Clear"
+  }
 }
