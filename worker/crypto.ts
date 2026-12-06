@@ -9,6 +9,7 @@ import {
   parseEsplora,
   parseSolana,
   validAddress,
+  validTxid,
   type CryptoAddress,
   type CryptoChain,
   type CryptoSale,
@@ -24,9 +25,12 @@ import { HttpError, readJson } from './http.ts';
 const BUDGET = 40;
 const ESPLORA: Record<'BTC' | 'LTC', string> = { BTC: 'https://mempool.space/api', LTC: 'https://litecoinspace.org/api' };
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2';
-// Solana 公共 RPC：getTransaction 按 IP 限流，批量请求里每笔单独计数，同时到达的大约只放行 5 笔，
+// Solana RPC：默认用官方公共节点。它拒绝带 CF-Worker 头的请求，所以部署在 Cloudflare 上时用不了，
+// 要在 SOLANA_RPC_URL 填自己的 RPC（地址里可以带密钥，报错只显示主机名）。
+// 公共节点对 getTransaction 按 IP 限流，批量请求里每笔单独计数，同时到达的大约只放行 5 笔，
 // 所以每页 10 笔，被限流的那几笔稍等后单独补查
-const SOLANA_RPC = 'https://api.mainnet-beta.solana.com';
+const SOLANA_PUBLIC_RPC = 'https://api.mainnet-beta.solana.com';
+const solanaRpc = (env: Env) => env.SOLANA_RPC_URL?.trim() || SOLANA_PUBLIC_RPC;
 const SOLANA_PAGE = 10;
 const SOLANA_RETRIES = 4;
 /** 批量请求里被限流的那一笔 */
@@ -77,54 +81,92 @@ class Budget {
     if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host: new URL(url).host }));
     return res.json();
   }
-  /** JSON-RPC 2.0 批量请求：整次被限流时抛出，单笔被限流时该位置返回 LIMITED，其他错误照常抛出 */
+  /**
+   * JSON-RPC 2.0：多笔时发批量请求，单笔被限流时该位置返回 LIMITED；整次被限流时抛出，其他错误照常抛出。
+   * 服务商不接受批量（返回单个错误对象而不是数组）时改为逐笔请求，每笔都计入额度。
+   */
   async rpc<T>(url: string, calls: Array<{ method: string; params: unknown[] }>): Promise<Array<T | typeof LIMITED>> {
+    const host = new URL(url).host;
+    const one = (r: RpcReply<T> | undefined): T | typeof LIMITED => {
+      if (r?.error?.code === 429) return LIMITED;
+      if (r?.error) throw new HttpError(502, t('server.crypto.upstream', { status: r.error.code ?? 'error', host }));
+      return r?.result as T;
+    };
+    if (calls.length === 1) {
+      const d = await this.post(url, { jsonrpc: '2.0', id: 0, ...calls[0] });
+      return [one((Array.isArray(d) ? d[0] : d) as RpcReply<T>)];
+    }
+    const items = await this.post(
+      url,
+      calls.map((c, id) => ({ jsonrpc: '2.0', id, ...c })),
+    );
+    if (!Array.isArray(items)) {
+      const out: Array<T | typeof LIMITED> = [];
+      for (const c of calls) out.push(...(await this.rpc<T>(url, [c])));
+      return out;
+    }
+    return calls.map((_, id) => one((items as Array<RpcReply<T>>).find((x) => x.id === id)));
+  }
+  /** 发一次 JSON-RPC 请求，返回解析后的响应体；带 JSON 错误体的 4xx（如不支持批量）也交给调用方判断 */
+  private async post(url: string, body: unknown): Promise<unknown> {
     if (this.used >= BUDGET) throw new OutOfBudget();
     this.used++;
     const host = new URL(url).host;
-    const body = calls.map((c, id) => ({ jsonrpc: '2.0', id, ...c }));
     const res = await fetch(url, { method: 'POST', headers: { ...HEADERS, 'content-type': 'application/json' }, body: JSON.stringify(body) });
     if (res.status === 429) throw new RateLimited(host);
-    if (!res.ok) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host }));
-    const items = (await res.json()) as Array<{ id: number; result?: T; error?: { code?: number } }>;
-    if (!Array.isArray(items)) throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host }));
-    const bad = items.find((r) => r.error && r.error.code !== 429);
-    if (bad) throw new HttpError(502, t('server.crypto.upstream', { status: bad.error?.code ?? 'error', host }));
-    return calls.map((_, id) => {
-      const r = items.find((x) => x.id === id);
-      return r?.error ? LIMITED : (r?.result as T);
-    });
+    // 官方公共节点对 Cloudflare Worker 一律返回 403：提示配置自己的 RPC，而不是「稍后再试」
+    if (res.status === 401 || res.status === 403) throw new HttpError(502, t('server.crypto.rpcBlocked', { host, status: res.status }));
+    const data: unknown = await res.json().catch(() => undefined);
+    if (data && typeof data === 'object' && res.status < 500) return data;
+    throw new HttpError(502, t('server.crypto.upstream', { status: res.status, host }));
+  }
+}
+
+interface RpcReply<T> {
+  id?: number;
+  result?: T;
+  error?: { code?: number };
+}
+
+/**
+ * 批量查 Solana 交易详情（与签名一一对应，查不到的为 null）。被限流的几笔稍等后单独补查；
+ * 补查几次仍被限流就抛 RateLimited，调用方不能只拿到一部分。
+ */
+async function solanaTxs(b: Budget, rpc: string, signatures: string[]): Promise<Array<SolanaTx | null>> {
+  const txs: Array<SolanaTx | null | typeof LIMITED> = signatures.map(() => LIMITED);
+  for (let attempt = 0; ; attempt++) {
+    const todo = txs.flatMap((x, i) => (x === LIMITED ? [i] : []));
+    if (!todo.length) return txs as Array<SolanaTx | null>;
+    if (attempt > SOLANA_RETRIES) throw new RateLimited(new URL(rpc).host);
+    if (attempt > 0) await sleep(2000 * attempt);
+    const got = await b.rpc<SolanaTx | null>(
+      rpc,
+      todo.map((i) => ({
+        method: 'getTransaction',
+        params: [signatures[i], { encoding: 'json', commitment: 'finalized', maxSupportedTransactionVersion: 0 }],
+      })),
+    );
+    todo.forEach((i, k) => (txs[i] = got[k] ?? null));
   }
 }
 
 /** 一条地址的数据流：比特币系一条，ETH 普通交易和内部交易各一条 */
-function streams(chain: CryptoChain, address: string, b: Budget): Record<string, (cursor: unknown) => Promise<Page>> {
+function streams(env: Env, chain: CryptoChain, address: string, b: Budget): Record<string, (cursor: unknown) => Promise<Page>> {
   if (chain === 'SOL') {
+    const rpc = solanaRpc(env);
     return {
       tx: async (cursor) => {
         const opts = { limit: SOLANA_PAGE, commitment: 'finalized', ...(cursor ? { before: String(cursor) } : {}) };
-        const host = new URL(SOLANA_RPC).host;
-        const [sigs] = await b.rpc<Array<{ signature: string }>>(SOLANA_RPC, [{ method: 'getSignaturesForAddress', params: [address, opts] }]);
-        if (sigs === LIMITED) throw new RateLimited(host);
+        const [sigs] = await b.rpc<Array<{ signature: string }>>(rpc, [{ method: 'getSignaturesForAddress', params: [address, opts] }]);
+        if (sigs === LIMITED) throw new RateLimited(new URL(rpc).host);
         if (!sigs?.length) return { recs: [], next: null };
-        const txs: Array<SolanaTx | null | typeof LIMITED> = sigs.map(() => LIMITED);
-        for (let attempt = 0; ; attempt++) {
-          const todo = txs.flatMap((x, i) => (x === LIMITED ? [i] : []));
-          if (!todo.length) break;
-          // 补查几次仍被限流：整页不入库、游标不前进，下次从这一页重来
-          if (attempt > SOLANA_RETRIES) throw new RateLimited(host);
-          if (attempt > 0) await sleep(2000 * attempt);
-          const got = await b.rpc<SolanaTx | null>(
-            SOLANA_RPC,
-            todo.map((i) => ({
-              method: 'getTransaction',
-              params: [sigs[i].signature, { encoding: 'json', commitment: 'finalized', maxSupportedTransactionVersion: 0 }],
-            })),
-          );
-          todo.forEach((i, k) => (txs[i] = got[k]));
-        }
+        const txs = await solanaTxs(
+          b,
+          rpc,
+          sigs.map((x) => x.signature),
+        );
         // 已确认的交易查不到说明节点缺数据：整页报错，不能跳过后把游标往前推
-        if (txs.some((x) => !x)) throw new HttpError(502, t('server.crypto.upstream', { status: 'null', host }));
+        if (txs.some((x) => !x)) throw new HttpError(502, t('server.crypto.upstream', { status: 'null', host: new URL(rpc).host }));
         const recs = parseSolana(
           address,
           sigs.map((x, i) => ({ signature: x.signature, tx: txs[i] as SolanaTx })),
@@ -265,7 +307,7 @@ async function sync(env: Env, chain: CryptoChain, address: string) {
   let failure: unknown;
   let limited: string | undefined;
   try {
-    for (const [name, fetchPage] of Object.entries(streams(chain, address, b))) {
+    for (const [name, fetchPage] of Object.entries(streams(env, chain, address, b))) {
       const st = (cursor[name] ??= { back: null, done: false });
       if (b.left <= 5) {
         skipped = true;
@@ -400,6 +442,36 @@ function saleFrom(b: Record<string, unknown>, id: string): CryptoSale {
   };
 }
 
+/**
+ * 按交易签名补一笔：只查这一笔，不翻地址历史，适合公共 RPC 限流严重的 SOL。
+ * 入库方式与同步相同（同一笔不会重复），之后顺带补价格。
+ */
+async function addByTxid(env: Env, chain: CryptoChain, address: string, txid: string) {
+  if (chain !== 'SOL') throw new HttpError(400, t('server.crypto.lookupUnsupported'));
+  if (!validTxid(chain, txid)) throw new HttpError(400, t('server.crypto.badTxid'));
+  await getAddress(env, chain, address);
+  const b = new Budget();
+  let tx: SolanaTx | null;
+  try {
+    [tx] = await solanaTxs(b, solanaRpc(env), [txid]);
+  } catch (e) {
+    if (e instanceof RateLimited) throw new HttpError(429, t('server.crypto.limited', { host: e.host }));
+    throw e;
+  }
+  // 查不到：签名不对，或交易还没最终确认
+  if (!tx) throw new HttpError(404, t('server.crypto.txNotFound'));
+  const recs = parseSolana(address, [{ signature: txid, tx }]);
+  if (!recs.length) throw new HttpError(422, t('server.crypto.txUnrelated'));
+  const added = await insertRecs(env, recs);
+  let priced = 0;
+  try {
+    priced = await fillPrices(env, chain, b);
+  } catch {
+    // 交易已入库；查价失败（限流或行情接口出错）只是这笔暂缺价格，列表里会标出，下次同步或再加一笔时会补
+  }
+  return { added, existed: recs.length - added, priced };
+}
+
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
 /** /api/crypto/*：只在登录后由 worker/index.ts 调用；不匹配时返回 undefined */
@@ -437,6 +509,11 @@ export async function cryptoApi(req: Request, env: Env, path: string): Promise<R
   if (path === '/api/crypto/sync' && method === 'POST') {
     const b = await readJson<Record<string, unknown>>(req);
     return json(await sync(env, chainOf(b.chain), text(b.address, 120)));
+  }
+
+  if (path === '/api/crypto/txs' && method === 'POST') {
+    const b = await readJson<Record<string, unknown>>(req);
+    return json(await addByTxid(env, chainOf(b.chain), text(b.address, 120), text(b.txid, 200)), 201);
   }
 
   if (path === '/api/crypto/txs' && method === 'PATCH') {

@@ -7055,6 +7055,15 @@ button.ld-row:hover:not(:disabled):not(.ld-th) {
   max-width: 100%;
 }
 
+/* 链上收款的地址行：按钮一行放不下时换到地址下面，不盖住地址 */
+.cell.crypto-address {
+  flex-wrap: wrap;
+}
+.cell.crypto-address > .cell-r {
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+
 /* 表单里独占一行的分段控件撑满宽度，各段等分 */
 .cell > .seg:only-child,
 .stack > .seg {

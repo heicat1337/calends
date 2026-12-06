@@ -83,6 +83,12 @@
     "noAddress": "Adresse introuvable",
     "noSale": "Vente introuvable",
     "noTx": "Transaction introuvable",
-    "upstream": "{host} a renvoyé {status}, réessayez plus tard"
+    "upstream": "{host} a renvoyé {status}, réessayez plus tard",
+    "badTxid": "Signature de transaction invalide",
+    "lookupUnsupported": "L'ajout par signature n'est pas encore pris en charge pour cette chaîne",
+    "txNotFound": "Transaction introuvable ; la signature est peut-être incorrecte ou pas encore finalisée",
+    "txUnrelated": "Cette transaction ne modifie pas le solde de cette adresse",
+    "limited": "{host} limite les requêtes, réessayez plus tard",
+    "rpcBlocked": "{host} a refusé la requête ({status}). Le point d'accès public officiel n'accepte pas les requêtes des Cloudflare Workers ; définissez votre propre URL RPC Solana dans SOLANA_RPC_URL"
   }
 }

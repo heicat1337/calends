@@ -9,6 +9,7 @@ import {
   parseSolana,
   summarize,
   validAddress,
+  validTxid,
   type CryptoSale,
   type CryptoTx,
 } from './crypto.ts';
@@ -208,4 +209,13 @@ test('SOL 付费方同笔收到少量 SOL 时网络费按净支出封顶', () =>
     },
   ]);
   assert.deepEqual([r.dir, r.amount, r.fee], ['out', '0', '0.000002']);
+});
+
+test('按签名添加只接受 SOL 签名格式', () => {
+  const sig = '5aCqu8Q8tPkz6EdYqepB7V3QXneZthJsLRrMP2EZSUCB13A9wESu9RZbBZwauZBsibmofnM9pBNxYrgTW6cPyriN';
+  assert.ok(validTxid('SOL', sig));
+  assert.ok(validTxid('SOL', ` ${sig} `));
+  assert.ok(!validTxid('SOL', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM'));
+  assert.ok(!validTxid('SOL', `${sig.slice(0, -1)}0`));
+  assert.ok(!validTxid('ETH', sig));
 });

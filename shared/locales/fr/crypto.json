@@ -112,5 +112,14 @@
   "priceHint": "Effacez le prix pour le rechercher à la prochaine synchronisation.",
   "saleDate": "Date",
   "waiting": "{host} limite les requêtes ; reprise dans {seconds} s",
-  "rateLimited": "{host} limite toujours. La progression est enregistrée ; resynchronisez plus tard."
+  "rateLimited": "{host} limite toujours. La progression est enregistrée ; resynchronisez plus tard.",
+  "addTx": "Ajouter par signature",
+  "addTxTitle": "Ajouter par signature de transaction",
+  "txid": "Signature",
+  "txidHint": "Collez la signature d'une transaction reçue ou envoyée par cette adresse. Seule cette transaction est consultée ; le montant, l'heure et le prix sont remplis automatiquement.",
+  "lookup": "Rechercher et ajouter",
+  "lookingUp": "Recherche…",
+  "txAdded": "Ajoutée ; {priced} prix trouvés",
+  "txExists": "Cette transaction est déjà enregistrée",
+  "badTxid": "Cela ne ressemble pas à une signature de transaction"
 }

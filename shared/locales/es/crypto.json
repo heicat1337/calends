@@ -112,5 +112,14 @@
   "priceHint": "Borra el precio para consultarlo de nuevo en la próxima sincronización.",
   "saleDate": "Fecha",
   "waiting": "{host} está limitando peticiones; se continúa en {seconds} s",
-  "rateLimited": "{host} sigue limitando. El progreso está guardado; sincroniza más tarde para continuar."
+  "rateLimited": "{host} sigue limitando. El progreso está guardado; sincroniza más tarde para continuar.",
+  "addTx": "Añadir por firma",
+  "addTxTitle": "Añadir por firma de transacción",
+  "txid": "Firma",
+  "txidHint": "Pega la firma de una transacción que esta dirección recibió o envió. Solo se consulta esa transacción; el importe, la hora y el precio se rellenan automáticamente.",
+  "lookup": "Consultar y añadir",
+  "lookingUp": "Consultando…",
+  "txAdded": "Añadida; {priced} precios encontrados",
+  "txExists": "Esta transacción ya está registrada",
+  "badTxid": "Esto no parece una firma de transacción"
 }

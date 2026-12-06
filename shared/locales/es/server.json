@@ -83,6 +83,12 @@
     "noAddress": "Dirección no encontrada",
     "noSale": "Venta no encontrada",
     "noTx": "Transacción no encontrada",
-    "upstream": "{host} devolvió {status}, inténtalo más tarde"
+    "upstream": "{host} devolvió {status}, inténtalo más tarde",
+    "badTxid": "Firma de transacción no válida",
+    "lookupUnsupported": "Esta cadena aún no admite añadir por firma",
+    "txNotFound": "No se encontró la transacción; puede que la firma sea incorrecta o aún no esté finalizada",
+    "txUnrelated": "Esta transacción no cambia el saldo de esta dirección",
+    "limited": "{host} está limitando las solicitudes, inténtalo más tarde",
+    "rpcBlocked": "{host} rechazó la solicitud ({status}). El endpoint público oficial no acepta solicitudes de Cloudflare Workers; configura tu propia URL de RPC de Solana en SOLANA_RPC_URL"
   }
 }

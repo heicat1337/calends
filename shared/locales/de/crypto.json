@@ -112,5 +112,14 @@
   "priceHint": "Kurs leeren, um ihn bei der nächsten Synchronisierung neu abzufragen.",
   "saleDate": "Datum",
   "waiting": "{host} drosselt Anfragen; weiter in {seconds} s",
-  "rateLimited": "{host} drosselt weiterhin. Der Fortschritt ist gespeichert; später erneut synchronisieren."
+  "rateLimited": "{host} drosselt weiterhin. Der Fortschritt ist gespeichert; später erneut synchronisieren.",
+  "addTx": "Per Signatur hinzufügen",
+  "addTxTitle": "Per Transaktionssignatur hinzufügen",
+  "txid": "Signatur",
+  "txidHint": "Füge die Signatur einer Transaktion ein, die diese Adresse empfangen oder gesendet hat. Nur diese Transaktion wird abgefragt; Betrag, Zeit und Preis werden automatisch ausgefüllt.",
+  "lookup": "Abfragen und hinzufügen",
+  "lookingUp": "Wird abgefragt…",
+  "txAdded": "Hinzugefügt; {priced} Preise gefunden",
+  "txExists": "Diese Transaktion ist bereits erfasst",
+  "badTxid": "Das sieht nicht wie eine Transaktionssignatur aus"
 }
