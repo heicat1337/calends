@@ -132,7 +132,10 @@
       "previewHead": "{date} tarihinde {count} harcama:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: bu ay {left} kalır, biriken {balance}",
-      "savedMulti": "{count} harcama kaydedildi."
-    }
+      "savedMulti": "{count} harcama kaydedildi.",
+      "byAi": "(yapay zekâ çözümledi; kaydetmeden önce kontrol edin)",
+      "previewHeadDays": "{count} harcama:"
+    },
+    "badFixed": "Sabit gider: {currency} cinsinden 0’dan büyük tutar ve 1–31 arası gün girin"
   }
 }

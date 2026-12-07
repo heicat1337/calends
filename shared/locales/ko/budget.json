@@ -23,7 +23,8 @@
     "assistant": "어시스턴트",
     "mcp": "MCP",
     "api": "API",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "auto": "고정 지출 자동"
   },
   "transfers": "옮긴 기록 ({count})",
   "transfersFoot": "카테고리 잔액에서 꺼낸 돈(저축, 투자 등). 해당 카테고리의 누적 잔액이 줄어듭니다.",
@@ -110,5 +111,16 @@
     "done": "완료",
     "stepsTitle": "단축어 만들기",
     "steps": "1. 단축어 앱에서 “입력 요청”(텍스트)을 추가합니다.\n2. “URL 콘텐츠 가져오기”: 해석 URL, 방법 POST, 헤더 Authorization = Bearer 토큰, 본문 JSON에 텍스트 필드 text = 제공된 입력.\n3. “사전 값 가져오기”로 message를 가져오고 “메뉴에서 선택”의 프롬프트로 사용, 항목은 “기록”, “취소”.\n4. “기록” 아래에 “URL 콘텐츠 가져오기”: 저장 URL, 같은 헤더, JSON 필드 draft_id = 2단계 결과의 draft_id.\n5. 4단계 결과의 message를 “알림 보기”로 표시합니다. 홈 화면에 두거나 Siri로 실행하세요.\n카테고리를 못 알아보면 그 카테고리에 키워드를 추가하세요."
-  }
+  },
+  "overspend": "초과 지출 알림",
+  "overspendFoot": "카테고리가 이번 달 한도를 넘으면 켜 둔 알림 채널로 바로 한 번 알립니다. 카테고리별로 한 달에 한 번까지입니다.",
+  "aiParse": "AI로 메시지 해석",
+  "aiParseFoot": "AI 어시스턴트를 설정했다면 Telegram과 단축어 메시지를 먼저 AI가 해석합니다(자유로운 표현, 한자 숫자, 날짜). 실패하면 기본 규칙을 씁니다. 저장 전 확인은 그대로입니다. 메시지와 카테고리 이름이 설정한 AI 제공자에게 전송됩니다.",
+  "fixed": "고정 지출",
+  "fixedAmount": "매월 금액({currency})",
+  "fixedDay": "기록일",
+  "dayOf": "{day}일",
+  "fixedNotePh": "예: 월세",
+  "fixedFoot": "이번 달부터 매달 그날 자동으로 기록합니다(그날이 없는 달은 말일). 삭제한 건은 다시 기록되지 않습니다.",
+  "fixedFootDone": "{month}까지 기록됨. 매달 그날 자동으로 기록하며 삭제한 건은 다시 기록하지 않습니다."
 }

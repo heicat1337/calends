@@ -127,7 +127,10 @@
       "previewHead": "{count} pengeluaran pada {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: sisa {left} bulan ini, akumulasi {balance}",
-      "savedMulti": "{count} pengeluaran tersimpan."
-    }
+      "savedMulti": "{count} pengeluaran tersimpan.",
+      "byAi": "(dibaca AI; periksa sebelum menyimpan)",
+      "previewHeadDays": "{count} pengeluaran:"
+    },
+    "badFixed": "Pengeluaran tetap: isi jumlah di atas 0 dalam {currency} dan tanggal 1–31"
   }
 }

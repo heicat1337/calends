@@ -132,6 +132,8 @@
     "balanceStat": "Acumulado ({currency})",
     "heading": "Categorías (acumulado)",
     "row": "Gastado {spent} de {allotted}, quedan {left}",
-    "moved": "{amount} retirado"
+    "moved": "{amount} retirado",
+    "overSubject": "{category} superó el presupuesto del mes",
+    "overIntro": "{category}: gastado {spent} de {allotted} este mes, {over} de más. Acumulado ahora: {balance}."
   }
 }

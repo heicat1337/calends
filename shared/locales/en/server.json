@@ -132,7 +132,10 @@
       "previewHead": "{count} expenses on {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: {left} left this month, {balance} saved",
-      "savedMulti": "Saved {count} expenses."
-    }
+      "savedMulti": "Saved {count} expenses.",
+      "byAi": "(read by AI; check before saving)",
+      "previewHeadDays": "{count} expenses:"
+    },
+    "badFixed": "Fixed expense: enter an amount above 0 in {currency} and a day from 1 to 31"
   }
 }

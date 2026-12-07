@@ -127,7 +127,10 @@
       "previewHead": "{date} {count}건:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: 기록 후 {left} 남음, 누적 {balance}",
-      "savedMulti": "{count}건을 기록했습니다."
-    }
+      "savedMulti": "{count}건을 기록했습니다.",
+      "byAi": "(AI 해석, 저장 전에 확인하세요)",
+      "previewHeadDays": "{count}건:"
+    },
+    "badFixed": "고정 지출: 0보다 큰 {currency} 금액과 1~31일을 입력하세요"
   }
 }

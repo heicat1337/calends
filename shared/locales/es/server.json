@@ -132,7 +132,10 @@
       "previewHead": "{count} gastos el {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: quedan {left} este mes, acumulado {balance}",
-      "savedMulti": "Se guardaron {count} gastos."
-    }
+      "savedMulti": "Se guardaron {count} gastos.",
+      "byAi": "(leído por IA; revisa antes de guardar)",
+      "previewHeadDays": "{count} gastos:"
+    },
+    "badFixed": "Gasto fijo: indica un importe mayor que 0 en {currency} y un día del 1 al 31"
   }
 }

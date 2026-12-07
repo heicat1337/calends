@@ -123,6 +123,8 @@
     "balanceStat": "累计结余（{currency}）",
     "heading": "各类别（累计结余）",
     "row": "花了 {spent} / {allotted}，剩 {left}",
-    "moved": "转出 {amount}"
+    "moved": "转出 {amount}",
+    "overSubject": "{category}本月超支了",
+    "overIntro": "{category}：本月已花 {spent}，额度 {allotted}，超出 {over}。累计结余现在是 {balance}。"
   }
 }

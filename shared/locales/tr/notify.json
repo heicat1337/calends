@@ -132,6 +132,8 @@
     "balanceStat": "Biriken ({currency})",
     "heading": "Kategoriler (biriken)",
     "row": "{allotted} içinden {spent} harcandı, {left} kaldı",
-    "moved": "{amount} aktarıldı"
+    "moved": "{amount} aktarıldı",
+    "overSubject": "{category} bu ay bütçeyi aştı",
+    "overIntro": "{category}: bu ay {allotted} içinden {spent} harcandı, {over} aşıldı. Şu anki birikim: {balance}."
   }
 }

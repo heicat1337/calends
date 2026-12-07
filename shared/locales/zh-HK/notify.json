@@ -123,6 +123,8 @@
     "balanceStat": "累積結餘（{currency}）",
     "heading": "各類別（累積結餘）",
     "row": "使咗 {spent} / {allotted}，剩 {left}",
-    "moved": "轉出 {amount}"
+    "moved": "轉出 {amount}",
+    "overSubject": "{category}本月超支咗",
+    "overIntro": "{category}：本月已使 {spent}，額度 {allotted}，超出 {over}。累積結餘而家係 {balance}。"
   }
 }

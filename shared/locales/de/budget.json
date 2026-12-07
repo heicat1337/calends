@@ -23,7 +23,8 @@
     "assistant": "über Assistent",
     "mcp": "über MCP",
     "api": "über API",
-    "telegram": "über Telegram"
+    "telegram": "über Telegram",
+    "auto": "fest, automatisch"
   },
   "transfers": "Entnahmen ({count})",
   "transfersFoot": "Geld, das du aus dem Angesparten einer Kategorie entnommen hast, z. B. aufs Sparkonto. Es senkt deren Stand.",
@@ -110,5 +111,16 @@
     "done": "Fertig",
     "stepsTitle": "Kurzbefehl einrichten",
     "steps": "1. In Kurzbefehle „Nach Eingabe fragen“ (Text) hinzufügen.\n2. „Inhalte von URL abrufen“: Auswerte-URL, Methode POST, Header Authorization = Bearer <Token>, JSON-Feld text = Eingabe.\n3. „Wörterbuchwert abrufen“ für message, dann „Aus Menü auswählen“ mit message als Hinweis und den Optionen Speichern und Abbrechen.\n4. Unter Speichern erneut „Inhalte von URL abrufen“: Speicher-URL, gleicher Header, JSON-Feld draft_id = draft_id aus Schritt 2.\n5. message aus Schritt 4 als Mitteilung zeigen. Auf den Home-Bildschirm legen oder per Siri starten.\nWird die Kategorie nicht erkannt, gib ihr Stichwörter."
-  }
+  },
+  "overspend": "Bei Überschreitung benachrichtigen",
+  "overspendFoot": "Gibt eine Kategorie mehr aus als das Monatsbudget, kommt sofort eine Nachricht über deine aktiven Kanäle – höchstens einmal pro Kategorie und Monat.",
+  "aiParse": "Nachrichten per KI auswerten",
+  "aiParseFoot": "Ist der KI-Assistent eingerichtet, liest zuerst die KI Nachrichten aus Telegram und Kurzbefehlen (freie Formulierung, chinesische Zahlen, Daten); klappt das nicht, gelten die eingebauten Regeln. Bestätigen musst du weiterhin. Nachricht und Kategorienamen gehen an deinen KI-Anbieter.",
+  "fixed": "Feste Monatsausgabe",
+  "fixedAmount": "Betrag pro Monat ({currency})",
+  "fixedDay": "Erfassen am",
+  "dayOf": "{day}.",
+  "fixedNotePh": "z. B. Miete",
+  "fixedFoot": "Ab diesem Monat jeden Monat an diesem Tag automatisch erfasst (in kürzeren Monaten am letzten Tag). Gelöschte Einträge kommen nicht zurück.",
+  "fixedFootDone": "Erfasst bis {month}. Wird jeden Monat an diesem Tag automatisch erfasst; Gelöschtes kommt nicht zurück."
 }

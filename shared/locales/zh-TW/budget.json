@@ -23,7 +23,8 @@
     "assistant": "助手記的",
     "mcp": "MCP 記的",
     "api": "介面記的",
-    "telegram": "Telegram 記的"
+    "telegram": "Telegram 記的",
+    "auto": "固定支出自動記的"
   },
   "transfers": "轉出記錄（{count}）",
   "transfersFoot": "從類別結餘裡拿走的錢，比如存進零錢包或拿去投資。轉出會減少該類別的累計結餘。",
@@ -110,5 +111,16 @@
     "done": "完成",
     "stepsTitle": "捷徑怎麼建",
     "steps": "1. 在「捷徑」裡新增，先加「要求輸入」（文字）。\n2. 加「取得 URL 內容」：網址填解析網址，方法 POST，標頭加 Authorization = Bearer 權杖，要求主體選 JSON，加文字欄位 text = 提供的輸入。\n3. 加「取得辭典值」取 message，再加「從選單中選擇」，提示用 message，選項為「記下」「取消」。\n4. 在「記下」下面再加「取得 URL 內容」：網址填確認網址，標頭相同，JSON 欄位 draft_id = 第 2 步結果裡的 draft_id。\n5. 最後「顯示通知」第 4 步結果裡的 message。可以把捷徑放到主畫面，或者用 Siri 叫它。\n沒認出類別時，給那個類別加上關鍵詞就行。"
-  }
+  },
+  "overspend": "超支提醒",
+  "overspendFoot": "某個類別本月花超了，馬上透過已開啟的通知管道提醒一次；每個類別每月最多提醒一次。",
+  "aiParse": "用 AI 解析一句話記帳",
+  "aiParseFoot": "設定了 AI 助手時，Telegram 和捷徑傳來的訊息先交給 AI 解析（怎麼寫都行、中文數字、日期都能認），AI 出錯再按內建規則解析；照樣要你確認才記帳。訊息內容和類別名會傳給你設定的 AI 服務商。",
+  "fixed": "固定支出",
+  "fixedAmount": "每月金額（{currency}）",
+  "fixedDay": "每月幾號記",
+  "dayOf": "{day} 號",
+  "fixedNotePh": "比如：房租",
+  "fixedFoot": "從本月起每月到這一天自動記一筆（小月沒有這一天就記在月底）。刪掉某個月那筆不會被補回來。",
+  "fixedFootDone": "已記到 {month}。每月到這一天自動記一筆，刪掉某個月那筆不會被補回來。"
 }
