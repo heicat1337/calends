@@ -22,7 +22,8 @@
   "source": {
     "assistant": "助手记的",
     "mcp": "MCP 记的",
-    "api": "接口记的"
+    "api": "接口记的",
+    "telegram": "Telegram 记的"
   },
   "transfers": "转出记录（{count}）",
   "transfersFoot": "从类别结余里拿走的钱，比如存进小荷包或拿去投资。转出会减少该类别的累计结余。",
@@ -74,5 +75,40 @@
   "historyFrom": "{month} 起",
   "end": "停止放额度",
   "endMonth": "最后一个月",
-  "endFoot": "最后一个月之后不再放额度，已有的流水和结余都保留。"
+  "endFoot": "最后一个月之后不再放额度，已有的流水和结余都保留。",
+  "keywords": "关键词",
+  "keywordsPh": "比如：午饭, 外卖, 奶茶",
+  "keywordsFoot": "用一句话记账（「午饭 35」）时，消息里有这些词就记到这个类别。用逗号或空格分隔。",
+  "quick": {
+    "copied": "已复制",
+    "copyFailed": "复制失败",
+    "tgTitle": "Telegram 记账",
+    "tgChannel": "机器人",
+    "tgEnable": "接收记账消息",
+    "tgTest": "检查连接",
+    "tgSend": "发一条说明",
+    "tgSent": "已发送，去 Telegram 看看",
+    "tgFoot": "使用 Telegram 通知渠道里的机器人和 chat。给机器人发「午饭 35」，它回复解析结果，你点「记下」才写入。其他聊天发来的消息一律不理。",
+    "tgNoChannel": "先在设置里添加一个 Telegram 通知渠道，记账会用它的机器人。",
+    "tgUnsupported": "Telegram 记账要在 Docker 或自托管 Node 部署上运行，它需要在后台一直连着 Telegram。",
+    "tgOk": "已连接，最近一次 {at}",
+    "tgError": "{at} 出错：{error}",
+    "tokensTitle": "记账令牌（iOS 快捷指令）",
+    "tokensFoot": "记账令牌只能解析、记下和撤销一句话记账，不能读账本，也不能登录。",
+    "tokenDefault": "iPhone 快捷指令",
+    "newToken": "新建令牌",
+    "noTokens": "还没有令牌",
+    "revoke": "吊销",
+    "revokeHint": "用这个令牌的快捷指令会失效",
+    "revoked": "已吊销",
+    "tokenCreated": "令牌已创建",
+    "tokenOnce": "令牌只显示这一次，请复制到快捷指令里。",
+    "token": "令牌",
+    "parseUrl": "解析地址",
+    "recordUrl": "确认地址",
+    "copy": "复制",
+    "done": "完成",
+    "stepsTitle": "快捷指令怎么搭",
+    "steps": "1. 在「快捷指令」里新建，先加「要求输入」（文本）。\n2. 加「获取 URL 内容」：地址填解析地址，方法 POST，头部加 Authorization = Bearer 令牌，请求体选 JSON，加文本字段 text = 提供的输入。\n3. 加「获取词典值」取 message，再加「从菜单中选取」，提示用 message，选项为「记下」「取消」。\n4. 在「记下」下面再加「获取 URL 内容」：地址填确认地址，头部相同，JSON 字段 draft_id = 第 2 步结果里的 draft_id。\n5. 最后「显示通知」第 4 步结果里的 message。可以把快捷指令放到主屏幕，或者用 Siri 叫它。\n没认出类别时，给那个类别加上关键词就行。"
+  }
 }

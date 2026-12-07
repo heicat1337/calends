@@ -22,7 +22,8 @@
   "source": {
     "assistant": "via assistant",
     "mcp": "via MCP",
-    "api": "via API"
+    "api": "via API",
+    "telegram": "via Telegram"
   },
   "transfers": "Moved out ({count})",
   "transfersFoot": "Money you took out of a category’s savings, e.g. into a savings pot or an investment. It lowers that category’s balance.",
@@ -74,5 +75,40 @@
   "historyFrom": "From {month}",
   "end": "Stop the monthly budget",
   "endMonth": "Last month",
-  "endFoot": "No more budget after the last month. Past expenses and savings stay."
+  "endFoot": "No more budget after the last month. Past expenses and savings stay.",
+  "keywords": "Keywords",
+  "keywordsPh": "e.g. lunch, takeaway, coffee",
+  "keywordsFoot": "When you record by message (\"lunch 35\"), these words pick this category. Separate with commas or spaces.",
+  "quick": {
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy",
+    "tgTitle": "Record via Telegram",
+    "tgChannel": "Bot",
+    "tgEnable": "Accept messages",
+    "tgTest": "Check the connection",
+    "tgSend": "Send help message",
+    "tgSent": "Sent; check Telegram",
+    "tgFoot": "Uses the bot and chat of a Telegram notification channel. Send \"lunch 35\" to the bot; it replies with what it understood and saves only after you tap Save. Messages from other chats are ignored.",
+    "tgNoChannel": "Add a Telegram notification channel in Settings first; its bot is used for recording.",
+    "tgUnsupported": "Telegram recording needs a Docker or self-hosted Node deployment, which keeps a background connection to Telegram.",
+    "tgOk": "Connected, last checked {at}",
+    "tgError": "Problem at {at}: {error}",
+    "tokensTitle": "Record tokens (iOS Shortcuts)",
+    "tokensFoot": "A record token can only parse, save and undo expenses sent by message. It cannot read your ledger or sign in.",
+    "tokenDefault": "iPhone Shortcut",
+    "newToken": "New token",
+    "noTokens": "No tokens yet",
+    "revoke": "Revoke",
+    "revokeHint": "Shortcuts using this token stop working",
+    "revoked": "Revoked",
+    "tokenCreated": "Token created",
+    "tokenOnce": "The token is shown only now. Copy it into your shortcut.",
+    "token": "Token",
+    "parseUrl": "Parse URL",
+    "recordUrl": "Save URL",
+    "copy": "Copy",
+    "done": "Done",
+    "stepsTitle": "Set up the shortcut",
+    "steps": "1. In Shortcuts, add \"Ask for Input\" (text).\n2. Add \"Get Contents of URL\": the parse URL, method POST, header Authorization = Bearer <token>, JSON body field text = Provided Input.\n3. Add \"Get Dictionary Value\" for message, then \"Choose from Menu\" with message as the prompt and the options Save and Cancel.\n4. Under Save, add another \"Get Contents of URL\": the save URL, same header, JSON field draft_id = draft_id from step 2.\n5. Show the message from step 4 as a notification. Add the shortcut to the Home Screen or run it with Siri.\nIf the category isn’t recognized, add keywords to that category."
+  }
 }

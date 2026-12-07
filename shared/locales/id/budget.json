@@ -22,7 +22,8 @@
   "source": {
     "assistant": "via asisten",
     "mcp": "via MCP",
-    "api": "via API"
+    "api": "via API",
+    "telegram": "via Telegram"
   },
   "transfers": "Pemindahan ({count})",
   "transfersFoot": "Uang yang diambil dari akumulasi kategori, mis. ke tabungan atau investasi. Mengurangi saldonya.",
@@ -74,5 +75,40 @@
   "historyFrom": "Sejak {month}",
   "end": "Hentikan anggaran",
   "endMonth": "Bulan terakhir",
-  "endFoot": "Setelah bulan terakhir tidak ada anggaran baru. Pengeluaran dan akumulasi tetap ada."
+  "endFoot": "Setelah bulan terakhir tidak ada anggaran baru. Pengeluaran dan akumulasi tetap ada.",
+  "keywords": "Kata kunci",
+  "keywordsPh": "mis. makan siang, pesan antar, kopi",
+  "keywordsFoot": "Saat mencatat lewat pesan (\"makan siang 35\"), kata ini memilih kategori. Pisahkan dengan koma atau spasi.",
+  "quick": {
+    "copied": "Disalin",
+    "copyFailed": "Gagal menyalin",
+    "tgTitle": "Catat via Telegram",
+    "tgChannel": "Bot",
+    "tgEnable": "Terima pesan",
+    "tgTest": "Periksa koneksi",
+    "tgSend": "Kirim bantuan",
+    "tgSent": "Terkirim, cek Telegram",
+    "tgFoot": "Memakai bot dan chat dari kanal notifikasi Telegram. Kirim \"makan siang 35\"; bot membalas hasilnya dan baru menyimpan setelah Anda menekan Simpan. Chat lain diabaikan.",
+    "tgNoChannel": "Tambahkan dulu kanal Telegram di Pengaturan; bot-nya yang dipakai.",
+    "tgUnsupported": "Pencatatan via Telegram butuh Docker atau Node sendiri yang tetap terhubung di latar belakang.",
+    "tgOk": "Terhubung, terakhir {at}",
+    "tgError": "Masalah pada {at}: {error}",
+    "tokensTitle": "Token pencatatan (Pintasan iOS)",
+    "tokensFoot": "Token pencatatan hanya bisa mengurai, menyimpan dan membatalkan pengeluaran lewat pesan; tidak bisa membaca buku atau masuk.",
+    "tokenDefault": "Pintasan iPhone",
+    "newToken": "Token baru",
+    "noTokens": "Belum ada token",
+    "revoke": "Cabut",
+    "revokeHint": "Pintasan dengan token ini berhenti bekerja",
+    "revoked": "Dicabut",
+    "tokenCreated": "Token dibuat",
+    "tokenOnce": "Token hanya ditampilkan sekarang. Salin ke pintasan.",
+    "token": "Token",
+    "parseUrl": "URL penguraian",
+    "recordUrl": "URL penyimpanan",
+    "copy": "Salin",
+    "done": "Selesai",
+    "stepsTitle": "Menyiapkan pintasan",
+    "steps": "1. Di Pintasan, tambahkan \"Minta Input\" (teks).\n2. \"Dapatkan Konten URL\": URL penguraian, metode POST, header Authorization = Bearer <token>, isi JSON dengan text = Input yang Diberikan.\n3. \"Dapatkan Nilai Kamus\" untuk message, lalu \"Pilih dari Menu\" dengan message sebagai petunjuk dan pilihan Simpan serta Batal.\n4. Di bawah Simpan, tambahkan \"Dapatkan Konten URL\": URL penyimpanan, header sama, kolom JSON draft_id = draft_id dari langkah 2.\n5. Tampilkan message dari langkah 4 sebagai notifikasi. Taruh di Layar Utama atau jalankan dengan Siri.\nJika kategori tidak dikenali, tambahkan kata kunci ke kategori itu."
+  }
 }

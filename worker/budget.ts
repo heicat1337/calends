@@ -31,7 +31,7 @@ import { getKv, getSettings, putKv } from './store.ts';
 
 const json = (data: unknown, status = 200) => Response.json(data, { status });
 const SETTINGS_KEY = 'budget';
-const SOURCES: BudgetSource[] = ['web', 'assistant', 'mcp', 'api'];
+const SOURCES: BudgetSource[] = ['web', 'assistant', 'mcp', 'api', 'telegram'];
 const MAX_NOTE = 200;
 
 interface CategoryRow {
@@ -42,6 +42,7 @@ interface CategoryRow {
   end_month: string | null;
   icon: string;
   sort: number;
+  keywords: string;
 }
 interface EntryRow {
   id: string;
@@ -68,6 +69,7 @@ const toCategory = (r: CategoryRow): BudgetCategory => ({
   ...(r.end_month ? { endMonth: r.end_month } : {}),
   icon: r.icon,
   sort: r.sort,
+  ...(r.keywords ? { keywords: r.keywords } : {}),
 });
 const toEntry = (r: EntryRow): BudgetEntry => ({
   id: r.id,
@@ -80,7 +82,7 @@ const toEntry = (r: EntryRow): BudgetEntry => ({
 const toTransfer = (r: TransferRow): BudgetTransfer => ({ id: r.id, categoryId: r.category_id, date: r.date, amount: r.amount, dest: r.dest, note: r.note });
 
 export async function loadCategories(env: Env): Promise<BudgetCategory[]> {
-  const rows = await env.DB.prepare('SELECT id, name, currency, amounts, end_month, icon, sort FROM budget_categories').all<CategoryRow>();
+  const rows = await env.DB.prepare('SELECT id, name, currency, amounts, end_month, icon, sort, keywords FROM budget_categories').all<CategoryRow>();
   return sortCategories(rows.results.map(toCategory));
 }
 
@@ -181,6 +183,7 @@ export interface CategoryInput {
   name?: unknown;
   currency?: unknown;
   icon?: unknown;
+  keywords?: unknown;
   sort?: unknown;
   amounts?: unknown;
   /** 便捷写法：自 from（缺省本月）起每月 amount */
@@ -220,8 +223,18 @@ export function categoryFrom(
     else endMonth = b.endMonth;
   }
   if (endMonth && endMonth < amounts[0].from) throw bad('endBeforeStart');
+  const keywords = 'keywords' in b ? text(b.keywords, 200) : (prev?.keywords ?? '');
   const sort = typeof b.sort === 'number' && Number.isInteger(b.sort) ? b.sort : (prev?.sort ?? opts.sort);
-  return { id: opts.id, name, currency, amounts, ...(endMonth ? { endMonth } : {}), icon: 'icon' in b ? text(b.icon, 16) : (prev?.icon ?? ''), sort };
+  return {
+    id: opts.id,
+    name,
+    currency,
+    amounts,
+    ...(endMonth ? { endMonth } : {}),
+    icon: 'icon' in b ? text(b.icon, 16) : (prev?.icon ?? ''),
+    sort,
+    ...(keywords ? { keywords } : {}),
+  };
 }
 
 export interface EntryInput {
@@ -271,9 +284,9 @@ export function transferFrom(b: TransferInput, categories: BudgetCategory[], opt
 
 const categoryStmt = (env: Env, c: BudgetCategory) =>
   env.DB.prepare(
-    `INSERT INTO budget_categories (id, name, currency, amounts, end_month, icon, sort) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-     ON CONFLICT(id) DO UPDATE SET name = excluded.name, currency = excluded.currency, amounts = excluded.amounts, end_month = excluded.end_month, icon = excluded.icon, sort = excluded.sort`,
-  ).bind(c.id, c.name, c.currency, JSON.stringify(c.amounts), c.endMonth ?? null, c.icon, c.sort);
+    `INSERT INTO budget_categories (id, name, currency, amounts, end_month, icon, sort, keywords) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+     ON CONFLICT(id) DO UPDATE SET name = excluded.name, currency = excluded.currency, amounts = excluded.amounts, end_month = excluded.end_month, icon = excluded.icon, sort = excluded.sort, keywords = excluded.keywords`,
+  ).bind(c.id, c.name, c.currency, JSON.stringify(c.amounts), c.endMonth ?? null, c.icon, c.sort, c.keywords ?? '');
 const entryStmt = (env: Env, e: BudgetEntry) =>
   env.DB.prepare(
     `INSERT INTO budget_entries (id, category_id, date, amount, note, source) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
@@ -333,6 +346,9 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
     const b = await readJson<Partial<BudgetSettings>>(req);
     const next: BudgetSettings = { ...(await getBudgetSettings(env)) };
     if (typeof b.monthlyDigest === 'boolean') next.monthlyDigest = b.monthlyDigest;
+    if (b.telegram === null) delete next.telegram;
+    else if (b.telegram && typeof b.telegram.channelId === 'string' && typeof b.telegram.enabled === 'boolean')
+      next.telegram = { channelId: b.telegram.channelId.slice(0, 40), enabled: b.telegram.enabled };
     await putKv(env, SETTINGS_KEY, next);
     return json(next);
   }
@@ -454,6 +470,7 @@ export function parseBudgetBackup(raw: unknown): BudgetBackup {
       amounts: c.amounts.map((a) => ({ from: a.from, amount: a.amount })),
       ...(c.endMonth ? { endMonth: c.endMonth } : {}),
       icon: typeof c.icon === 'string' ? c.icon.slice(0, 16) : '',
+      ...(typeof c.keywords === 'string' && c.keywords ? { keywords: c.keywords.slice(0, 200) } : {}),
       sort: Number.isInteger(c.sort) ? c.sort : 0,
     };
   });
@@ -487,7 +504,12 @@ export function parseBudgetBackup(raw: unknown): BudgetBackup {
       note: typeof x.note === 'string' ? x.note.slice(0, MAX_NOTE) : '',
     } satisfies BudgetTransfer;
   });
-  const settings = { ...DEFAULT_BUDGET_SETTINGS, ...(typeof b.settings?.monthlyDigest === 'boolean' ? { monthlyDigest: b.settings.monthlyDigest } : {}) };
+  const tg = b.settings?.telegram;
+  const settings: BudgetSettings = {
+    ...DEFAULT_BUDGET_SETTINGS,
+    ...(typeof b.settings?.monthlyDigest === 'boolean' ? { monthlyDigest: b.settings.monthlyDigest } : {}),
+    ...(tg && typeof tg.channelId === 'string' && typeof tg.enabled === 'boolean' ? { telegram: { channelId: tg.channelId, enabled: tg.enabled } } : {}),
+  };
   return { categories, entries, transfers, settings };
 }
 

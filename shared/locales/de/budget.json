@@ -22,7 +22,8 @@
   "source": {
     "assistant": "über Assistent",
     "mcp": "über MCP",
-    "api": "über API"
+    "api": "über API",
+    "telegram": "über Telegram"
   },
   "transfers": "Entnahmen ({count})",
   "transfersFoot": "Geld, das du aus dem Angesparten einer Kategorie entnommen hast, z. B. aufs Sparkonto. Es senkt deren Stand.",
@@ -74,5 +75,40 @@
   "historyFrom": "Ab {month}",
   "end": "Monatsbudget beenden",
   "endMonth": "Letzter Monat",
-  "endFoot": "Nach dem letzten Monat kommt kein Budget mehr dazu. Bisherige Ausgaben und Erspartes bleiben."
+  "endFoot": "Nach dem letzten Monat kommt kein Budget mehr dazu. Bisherige Ausgaben und Erspartes bleiben.",
+  "keywords": "Stichwörter",
+  "keywordsPh": "z. B. Mittag, Lieferung, Kaffee",
+  "keywordsFoot": "Beim Erfassen per Nachricht („Mittag 35“) wählen diese Wörter die Kategorie. Mit Komma oder Leerzeichen trennen.",
+  "quick": {
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "tgTitle": "Per Telegram erfassen",
+    "tgChannel": "Bot",
+    "tgEnable": "Nachrichten annehmen",
+    "tgTest": "Verbindung prüfen",
+    "tgSend": "Hilfe senden",
+    "tgSent": "Gesendet, sieh in Telegram nach",
+    "tgFoot": "Nutzt Bot und Chat eines Telegram-Benachrichtigungskanals. Schick „Mittag 35“; der Bot antwortet mit dem Verstandenen und speichert erst nach „Speichern“. Andere Chats werden ignoriert.",
+    "tgNoChannel": "Lege zuerst in den Einstellungen einen Telegram-Kanal an; dessen Bot wird genutzt.",
+    "tgUnsupported": "Telegram-Erfassung braucht eine Docker- oder eigene Node-Installation, die im Hintergrund mit Telegram verbunden bleibt.",
+    "tgOk": "Verbunden, zuletzt {at}",
+    "tgError": "Fehler um {at}: {error}",
+    "tokensTitle": "Erfassungs-Tokens (iOS-Kurzbefehle)",
+    "tokensFoot": "Ein Erfassungs-Token kann nur Nachrichten auswerten, speichern und rückgängig machen – kein Lesen, keine Anmeldung.",
+    "tokenDefault": "iPhone-Kurzbefehl",
+    "newToken": "Neues Token",
+    "noTokens": "Noch keine Tokens",
+    "revoke": "Widerrufen",
+    "revokeHint": "Kurzbefehle mit diesem Token funktionieren nicht mehr",
+    "revoked": "Widerrufen",
+    "tokenCreated": "Token erstellt",
+    "tokenOnce": "Das Token wird nur jetzt angezeigt. Kopiere es in den Kurzbefehl.",
+    "token": "Token",
+    "parseUrl": "URL zum Auswerten",
+    "recordUrl": "URL zum Speichern",
+    "copy": "Kopieren",
+    "done": "Fertig",
+    "stepsTitle": "Kurzbefehl einrichten",
+    "steps": "1. In Kurzbefehle „Nach Eingabe fragen“ (Text) hinzufügen.\n2. „Inhalte von URL abrufen“: Auswerte-URL, Methode POST, Header Authorization = Bearer <Token>, JSON-Feld text = Eingabe.\n3. „Wörterbuchwert abrufen“ für message, dann „Aus Menü auswählen“ mit message als Hinweis und den Optionen Speichern und Abbrechen.\n4. Unter Speichern erneut „Inhalte von URL abrufen“: Speicher-URL, gleicher Header, JSON-Feld draft_id = draft_id aus Schritt 2.\n5. message aus Schritt 4 als Mitteilung zeigen. Auf den Home-Bildschirm legen oder per Siri starten.\nWird die Kategorie nicht erkannt, gib ihr Stichwörter."
+  }
 }

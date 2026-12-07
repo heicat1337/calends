@@ -22,7 +22,8 @@
   "source": {
     "assistant": "어시스턴트",
     "mcp": "MCP",
-    "api": "API"
+    "api": "API",
+    "telegram": "Telegram"
   },
   "transfers": "옮긴 기록 ({count})",
   "transfersFoot": "카테고리 잔액에서 꺼낸 돈(저축, 투자 등). 해당 카테고리의 누적 잔액이 줄어듭니다.",
@@ -74,5 +75,40 @@
   "historyFrom": "{month}부터",
   "end": "월 한도 중지",
   "endMonth": "마지막 달",
-  "endFoot": "마지막 달 이후로는 한도가 추가되지 않습니다. 기존 기록과 잔액은 유지됩니다."
+  "endFoot": "마지막 달 이후로는 한도가 추가되지 않습니다. 기존 기록과 잔액은 유지됩니다.",
+  "keywords": "키워드",
+  "keywordsPh": "예: 점심, 배달, 커피",
+  "keywordsFoot": "메시지로 기록할 때(“점심 35”) 이 단어가 있으면 이 카테고리로 기록합니다. 쉼표나 공백으로 구분하세요.",
+  "quick": {
+    "copied": "복사됨",
+    "copyFailed": "복사하지 못했습니다",
+    "tgTitle": "Telegram으로 기록",
+    "tgChannel": "봇",
+    "tgEnable": "메시지 받기",
+    "tgTest": "연결 확인",
+    "tgSend": "도움말 보내기",
+    "tgSent": "보냈습니다. Telegram을 확인하세요",
+    "tgFoot": "Telegram 알림 채널의 봇과 채팅을 사용합니다. “점심 35”를 보내면 해석 결과를 답하고, “기록”을 눌러야 저장합니다. 다른 채팅의 메시지는 무시합니다.",
+    "tgNoChannel": "먼저 설정에서 Telegram 알림 채널을 추가하세요. 그 봇으로 기록합니다.",
+    "tgUnsupported": "Telegram 기록은 백그라운드에서 Telegram과 계속 연결하는 Docker 또는 자체 Node 배포가 필요합니다.",
+    "tgOk": "연결됨, 마지막 확인 {at}",
+    "tgError": "{at} 오류: {error}",
+    "tokensTitle": "기록 토큰(iOS 단축어)",
+    "tokensFoot": "기록 토큰은 메시지 기록의 해석, 저장, 취소만 할 수 있으며 장부를 읽거나 로그인할 수 없습니다.",
+    "tokenDefault": "iPhone 단축어",
+    "newToken": "토큰 만들기",
+    "noTokens": "토큰이 없습니다",
+    "revoke": "폐기",
+    "revokeHint": "이 토큰을 쓰는 단축어가 작동하지 않습니다",
+    "revoked": "폐기됨",
+    "tokenCreated": "토큰이 생성됨",
+    "tokenOnce": "토큰은 지금만 표시됩니다. 단축어에 복사하세요.",
+    "token": "토큰",
+    "parseUrl": "해석 URL",
+    "recordUrl": "저장 URL",
+    "copy": "복사",
+    "done": "완료",
+    "stepsTitle": "단축어 만들기",
+    "steps": "1. 단축어 앱에서 “입력 요청”(텍스트)을 추가합니다.\n2. “URL 콘텐츠 가져오기”: 해석 URL, 방법 POST, 헤더 Authorization = Bearer 토큰, 본문 JSON에 텍스트 필드 text = 제공된 입력.\n3. “사전 값 가져오기”로 message를 가져오고 “메뉴에서 선택”의 프롬프트로 사용, 항목은 “기록”, “취소”.\n4. “기록” 아래에 “URL 콘텐츠 가져오기”: 저장 URL, 같은 헤더, JSON 필드 draft_id = 2단계 결과의 draft_id.\n5. 4단계 결과의 message를 “알림 보기”로 표시합니다. 홈 화면에 두거나 Siri로 실행하세요.\n카테고리를 못 알아보면 그 카테고리에 키워드를 추가하세요."
+  }
 }

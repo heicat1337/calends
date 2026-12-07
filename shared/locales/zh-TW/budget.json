@@ -22,7 +22,8 @@
   "source": {
     "assistant": "助手記的",
     "mcp": "MCP 記的",
-    "api": "介面記的"
+    "api": "介面記的",
+    "telegram": "Telegram 記的"
   },
   "transfers": "轉出記錄（{count}）",
   "transfersFoot": "從類別結餘裡拿走的錢，比如存進零錢包或拿去投資。轉出會減少該類別的累計結餘。",
@@ -74,5 +75,40 @@
   "historyFrom": "{month} 起",
   "end": "停止放額度",
   "endMonth": "最後一個月",
-  "endFoot": "最後一個月之後不再放額度，已有的流水和結餘都保留。"
+  "endFoot": "最後一個月之後不再放額度，已有的流水和結餘都保留。",
+  "keywords": "關鍵詞",
+  "keywordsPh": "比如：午餐, 外送, 奶茶",
+  "keywordsFoot": "用一句話記帳（「午餐 35」）時，訊息裡有這些詞就記到這個類別。用逗號或空格分隔。",
+  "quick": {
+    "copied": "已複製",
+    "copyFailed": "複製失敗",
+    "tgTitle": "Telegram 記帳",
+    "tgChannel": "機器人",
+    "tgEnable": "接收記帳訊息",
+    "tgTest": "檢查連線",
+    "tgSend": "發一則說明",
+    "tgSent": "已傳送，去 Telegram 看看",
+    "tgFoot": "使用 Telegram 通知管道裡的機器人和 chat。給機器人發「午餐 35」，它回覆解析結果，你點「記下」才寫入。其他聊天傳來的訊息一律不理。",
+    "tgNoChannel": "先在設定裡新增一個 Telegram 通知管道，記帳會用它的機器人。",
+    "tgUnsupported": "Telegram 記帳要在 Docker 或自架 Node 部署上執行，它需要在背景一直連著 Telegram。",
+    "tgOk": "已連線，最近一次 {at}",
+    "tgError": "{at} 出錯：{error}",
+    "tokensTitle": "記帳權杖（iOS 捷徑）",
+    "tokensFoot": "記帳權杖只能解析、記下和撤銷一句話記帳，不能讀帳本，也不能登入。",
+    "tokenDefault": "iPhone 捷徑",
+    "newToken": "新增權杖",
+    "noTokens": "還沒有權杖",
+    "revoke": "撤銷",
+    "revokeHint": "用這個權杖的捷徑會失效",
+    "revoked": "已撤銷",
+    "tokenCreated": "權杖已建立",
+    "tokenOnce": "權杖只顯示這一次，請複製到捷徑裡。",
+    "token": "權杖",
+    "parseUrl": "解析網址",
+    "recordUrl": "確認網址",
+    "copy": "複製",
+    "done": "完成",
+    "stepsTitle": "捷徑怎麼建",
+    "steps": "1. 在「捷徑」裡新增，先加「要求輸入」（文字）。\n2. 加「取得 URL 內容」：網址填解析網址，方法 POST，標頭加 Authorization = Bearer 權杖，要求主體選 JSON，加文字欄位 text = 提供的輸入。\n3. 加「取得辭典值」取 message，再加「從選單中選擇」，提示用 message，選項為「記下」「取消」。\n4. 在「記下」下面再加「取得 URL 內容」：網址填確認網址，標頭相同，JSON 欄位 draft_id = 第 2 步結果裡的 draft_id。\n5. 最後「顯示通知」第 4 步結果裡的 message。可以把捷徑放到主畫面，或者用 Siri 叫它。\n沒認出類別時，給那個類別加上關鍵詞就行。"
+  }
 }

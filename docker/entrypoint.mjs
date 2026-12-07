@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import worker from '../worker/index.ts';
 import { normalizeBasePath } from '../shared/base.ts';
 import { ensureMigrated } from '../worker/migrate.ts';
+import { startTelegramPoller } from '../worker/budget-quick.ts';
 import { createAssets } from './assets.mjs';
 import { openD1 } from './d1.mjs';
 import { openR2 } from './r2.mjs';
@@ -108,11 +109,15 @@ function scheduleNext() {
 }
 scheduleNext();
 
+// Telegram 记账：长轮询收机器人消息，不需要公网地址；页面上没开时只是定期看一眼设置
+const stopTelegram = startTelegramPoller(env, log);
+
 // 6. 停止时等手头的请求和后台任务收尾，再关库让 WAL 落盘
 async function shutdown() {
   if (stopping) return;
   stopping = true;
   clearTimeout(timer);
+  stopTelegram();
   await new Promise((resolve) => {
     server.close(resolve);
     server.closeIdleConnections();

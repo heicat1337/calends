@@ -108,6 +108,26 @@
     "categoryInUse": "This category has expenses or transfers. Stop its monthly budget instead of deleting it.",
     "noEntry": "Expense not found",
     "noTransfer": "Transfer not found",
-    "badBackup": "The budget section of this backup is invalid; nothing was restored"
+    "badBackup": "The budget section of this backup is invalid; nothing was restored",
+    "quick": {
+      "noCategories": "No budget categories yet. Create one on the Budget page first.",
+      "noAmount": "I couldn’t find an amount. Try something like \"lunch 35\".",
+      "pickCategory": "{amount} for \"{note}\": which category?",
+      "preview": "{category} {amount}\n{date} / {note}\nAfter this: {left} left this month, {balance} saved up",
+      "draftGone": "This draft has expired or was already handled. Send the message again.",
+      "saved": "Saved: {category} {amount}. {left} left this month.",
+      "tokenName": "Record token",
+      "badToken": "Invalid or revoked record token",
+      "undone": "Undone; that expense was removed.",
+      "cancelled": "Cancelled, nothing was saved.",
+      "tgSave": "Save",
+      "tgCancel": "Cancel",
+      "tgUndo": "Undo",
+      "summaryTitle": "This month:",
+      "summaryRow": "{category}: {left} left, {balance} saved",
+      "tgSummaryWord": "budget",
+      "tgHelp": "Calends budget is connected.\nSend an expense like \"lunch 35\" or \"yesterday taxi 28\"; I reply with what I understood and save it only after you tap Save. Add \"refund\" for refunds.\nSend /budget to see what is left this month.",
+      "tgOff": "Turn on Telegram recording on the Budget page first."
+    }
   }
 }

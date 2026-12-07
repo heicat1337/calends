@@ -103,6 +103,26 @@
     "categoryInUse": "Danh mục đã có giao dịch. Hãy dừng hạn mức thay vì xóa.",
     "noEntry": "Không tìm thấy khoản chi",
     "noTransfer": "Không tìm thấy lần chuyển",
-    "badBackup": "Phần ngân sách trong bản sao lưu không hợp lệ; chưa khôi phục gì"
+    "badBackup": "Phần ngân sách trong bản sao lưu không hợp lệ; chưa khôi phục gì",
+    "quick": {
+      "noCategories": "Chưa có danh mục ngân sách. Hãy tạo trên trang Ngân sách trước.",
+      "noAmount": "Không thấy số tiền. Thử viết \"bữa trưa 35\".",
+      "pickCategory": "{amount} cho \"{note}\": danh mục nào?",
+      "preview": "{category} {amount}\n{date} / {note}\nSau khi ghi: tháng này còn {left}, tích lũy {balance}",
+      "draftGone": "Bản nháp đã hết hạn hoặc đã xử lý. Hãy gửi lại.",
+      "saved": "Đã ghi: {category} {amount}. Tháng này còn {left}.",
+      "tokenName": "Mã ghi",
+      "badToken": "Mã không hợp lệ hoặc đã thu hồi",
+      "undone": "Đã hoàn tác, khoản chi đã xóa.",
+      "cancelled": "Đã hủy, chưa ghi gì.",
+      "tgSave": "Lưu",
+      "tgCancel": "Hủy",
+      "tgUndo": "Hoàn tác",
+      "summaryTitle": "Tháng này:",
+      "summaryRow": "{category}: còn {left}, tích lũy {balance}",
+      "tgSummaryWord": "ngân sách",
+      "tgHelp": "Đã kết nối ngân sách Calends.\nGửi khoản chi như \"bữa trưa 35\" hoặc \"yesterday taxi 28\"; tôi trả lời nội dung hiểu được và chỉ lưu khi bạn bấm Lưu. Hoàn tiền thì thêm \"refund\".\nGửi /budget để xem tháng này còn bao nhiêu.",
+      "tgOff": "Hãy bật ghi qua Telegram trên trang Ngân sách trước."
+    }
   }
 }

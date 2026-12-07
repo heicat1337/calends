@@ -22,7 +22,8 @@
   "source": {
     "assistant": "qua trợ lý",
     "mcp": "qua MCP",
-    "api": "qua API"
+    "api": "qua API",
+    "telegram": "qua Telegram"
   },
   "transfers": "Đã chuyển ({count})",
   "transfersFoot": "Tiền lấy ra từ phần tích lũy của danh mục, ví dụ gửi tiết kiệm hay đầu tư. Làm giảm số dư danh mục đó.",
@@ -74,5 +75,40 @@
   "historyFrom": "Từ {month}",
   "end": "Dừng hạn mức tháng",
   "endMonth": "Tháng cuối",
-  "endFoot": "Sau tháng cuối sẽ không cộng thêm hạn mức. Các khoản chi và tích lũy vẫn được giữ."
+  "endFoot": "Sau tháng cuối sẽ không cộng thêm hạn mức. Các khoản chi và tích lũy vẫn được giữ.",
+  "keywords": "Từ khóa",
+  "keywordsPh": "ví dụ: bữa trưa, giao đồ, cà phê",
+  "keywordsFoot": "Khi ghi bằng tin nhắn (\"bữa trưa 35\"), các từ này chọn danh mục. Ngăn cách bằng dấu phẩy hoặc khoảng trắng.",
+  "quick": {
+    "copied": "Đã sao chép",
+    "copyFailed": "Không sao chép được",
+    "tgTitle": "Ghi qua Telegram",
+    "tgChannel": "Bot",
+    "tgEnable": "Nhận tin nhắn",
+    "tgTest": "Kiểm tra kết nối",
+    "tgSend": "Gửi hướng dẫn",
+    "tgSent": "Đã gửi, xem Telegram",
+    "tgFoot": "Dùng bot và chat của một kênh thông báo Telegram. Gửi \"bữa trưa 35\", bot trả lời nội dung hiểu được và chỉ lưu khi bạn bấm Lưu. Tin nhắn từ chat khác bị bỏ qua.",
+    "tgNoChannel": "Hãy thêm kênh thông báo Telegram trong Cài đặt trước; bot của kênh đó sẽ được dùng.",
+    "tgUnsupported": "Ghi qua Telegram cần chạy trên Docker hoặc Node tự lưu trữ, vốn giữ kết nối nền với Telegram.",
+    "tgOk": "Đã kết nối, lần cuối {at}",
+    "tgError": "Lỗi lúc {at}: {error}",
+    "tokensTitle": "Mã ghi (Phím tắt iOS)",
+    "tokensFoot": "Mã ghi chỉ phân tích, lưu và hoàn tác khoản chi gửi bằng tin nhắn; không đọc sổ và không đăng nhập được.",
+    "tokenDefault": "Phím tắt iPhone",
+    "newToken": "Tạo mã",
+    "noTokens": "Chưa có mã",
+    "revoke": "Thu hồi",
+    "revokeHint": "Phím tắt dùng mã này sẽ ngừng hoạt động",
+    "revoked": "Đã thu hồi",
+    "tokenCreated": "Đã tạo mã",
+    "tokenOnce": "Mã chỉ hiện lần này. Hãy sao chép vào phím tắt.",
+    "token": "Mã",
+    "parseUrl": "Địa chỉ phân tích",
+    "recordUrl": "Địa chỉ lưu",
+    "copy": "Sao chép",
+    "done": "Xong",
+    "stepsTitle": "Cách tạo phím tắt",
+    "steps": "1. Trong Phím tắt, thêm \"Yêu cầu đầu vào\" (văn bản).\n2. \"Lấy nội dung URL\": địa chỉ phân tích, phương thức POST, header Authorization = Bearer <mã>, thân JSON có trường text = Đầu vào được cung cấp.\n3. \"Lấy giá trị từ điển\" cho message, rồi \"Chọn từ menu\" với lời nhắc là message, lựa chọn Lưu và Hủy.\n4. Dưới Lưu, thêm \"Lấy nội dung URL\": địa chỉ lưu, cùng header, trường JSON draft_id = draft_id ở bước 2.\n5. Hiện message ở bước 4 dưới dạng thông báo. Đưa ra màn hình chính hoặc gọi bằng Siri.\nNếu không nhận ra danh mục, hãy thêm từ khóa cho danh mục đó."
+  }
 }

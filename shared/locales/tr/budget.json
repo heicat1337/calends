@@ -22,7 +22,8 @@
   "source": {
     "assistant": "asistan ile",
     "mcp": "MCP ile",
-    "api": "API ile"
+    "api": "API ile",
+    "telegram": "Telegram ile"
   },
   "transfers": "Aktarımlar ({count})",
   "transfersFoot": "Bir kategorinin birikiminden çektiğin para, örn. kumbaraya ya da yatırıma. O kategorinin bakiyesini düşürür.",
@@ -74,5 +75,40 @@
   "historyFrom": "{month} itibarıyla",
   "end": "Aylık bütçeyi durdur",
   "endMonth": "Son ay",
-  "endFoot": "Son aydan sonra bütçe eklenmez. Geçmiş harcamalar ve birikim kalır."
+  "endFoot": "Son aydan sonra bütçe eklenmez. Geçmiş harcamalar ve birikim kalır.",
+  "keywords": "Anahtar kelimeler",
+  "keywordsPh": "örn. öğle, paket, kahve",
+  "keywordsFoot": "Mesajla kaydederken (\"öğle 35\") bu kelimeler kategoriyi seçer. Virgül ya da boşlukla ayırın.",
+  "quick": {
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "tgTitle": "Telegram ile kaydet",
+    "tgChannel": "Bot",
+    "tgEnable": "Mesajları al",
+    "tgTest": "Bağlantıyı denetle",
+    "tgSend": "Yardım gönder",
+    "tgSent": "Gönderildi, Telegram’a bakın",
+    "tgFoot": "Bir Telegram bildirim kanalının botunu ve sohbetini kullanır. \"öğle 35\" gönderin; anladığını yanıtlar ve yalnızca Kaydet’e bastığınızda kaydeder. Diğer sohbetler yok sayılır.",
+    "tgNoChannel": "Önce Ayarlar’da bir Telegram kanalı ekleyin; onun botu kullanılır.",
+    "tgUnsupported": "Telegram ile kayıt, arka planda bağlı kalan Docker ya da kendi Node kurulumunu gerektirir.",
+    "tgOk": "Bağlı, son kontrol {at}",
+    "tgError": "{at} hata: {error}",
+    "tokensTitle": "Kayıt anahtarları (iOS Kestirmeler)",
+    "tokensFoot": "Kayıt anahtarı yalnızca mesajla gelen harcamaları çözümler, kaydeder ve geri alır; defteri okuyamaz, giriş yapamaz.",
+    "tokenDefault": "iPhone Kestirmesi",
+    "newToken": "Yeni anahtar",
+    "noTokens": "Henüz anahtar yok",
+    "revoke": "İptal et",
+    "revokeHint": "Bu anahtarı kullanan kestirmeler çalışmaz",
+    "revoked": "İptal edildi",
+    "tokenCreated": "Anahtar oluşturuldu",
+    "tokenOnce": "Anahtar yalnızca şimdi gösterilir. Kestirmeye kopyalayın.",
+    "token": "Anahtar",
+    "parseUrl": "Çözümleme adresi",
+    "recordUrl": "Kaydetme adresi",
+    "copy": "Kopyala",
+    "done": "Tamam",
+    "stepsTitle": "Kestirmeyi kurma",
+    "steps": "1. Kestirmeler’de \"Girdi İste\" (metin) ekleyin.\n2. \"URL İçeriğini Al\": çözümleme adresi, yöntem POST, başlık Authorization = Bearer <anahtar>, JSON gövdesinde text = Sağlanan Girdi.\n3. message için \"Sözlük Değerini Al\", ardından istem olarak message ve seçenekler Kaydet ile İptal olan \"Menüden Seç\".\n4. Kaydet altında yine \"URL İçeriğini Al\": kaydetme adresi, aynı başlık, JSON alanı draft_id = 2. adımdaki draft_id.\n5. 4. adımdaki message’ı bildirim olarak gösterin. Ana ekrana ekleyin ya da Siri ile çalıştırın.\nKategori tanınmazsa o kategoriye anahtar kelime ekleyin."
+  }
 }

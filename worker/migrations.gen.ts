@@ -115,5 +115,12 @@ export const MIGRATIONS: Array<{ name: string; statements: string[] }> = [
       "-- 转出：把信封里攒下的钱拿去小荷包、投资等；金额为类别币种，转回为负\nCREATE TABLE budget_transfers (\n  id TEXT PRIMARY KEY,\n  category_id TEXT NOT NULL,\n  date TEXT NOT NULL,\n  amount REAL NOT NULL,\n  dest TEXT NOT NULL DEFAULT '',\n  note TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)",
       "CREATE INDEX budget_transfers_cat_date ON budget_transfers (category_id, date)"
     ]
+  },
+  {
+    "name": "0014_budget_quick.sql",
+    "statements": [
+      "-- 一句话记账：类别关键词，以及等待确认的草稿（来自 Telegram 或快捷指令，确认后才写入 budget_entries）\nALTER TABLE budget_categories ADD COLUMN keywords TEXT NOT NULL DEFAULT ''",
+      "CREATE TABLE budget_drafts (\n  id TEXT PRIMARY KEY,\n  data TEXT NOT NULL,\n  created_at INTEGER NOT NULL\n)"
+    ]
   }
 ];

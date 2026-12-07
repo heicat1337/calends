@@ -99,6 +99,26 @@
     "categoryInUse": "这个类别已有流水或转出，不能删除；可以改为停止放额度。",
     "noEntry": "找不到这笔花费",
     "noTransfer": "找不到这条转出",
-    "badBackup": "备份里的预算数据格式不对，没有恢复任何内容"
+    "badBackup": "备份里的预算数据格式不对，没有恢复任何内容",
+    "quick": {
+      "noCategories": "还没有预算类别，先在「预算」页面建一个。",
+      "noAmount": "没看到金额，试试「午饭 35」这样写。",
+      "pickCategory": "{amount}（{note}）记到哪个类别？",
+      "preview": "{category} {amount}\n{date} / {note}\n记完本月剩 {left}，累计结余 {balance}",
+      "draftGone": "这条草稿已过期或已经处理过，请重新发一次。",
+      "saved": "已记下：{category} {amount}，本月还剩 {left}。",
+      "tokenName": "记账令牌",
+      "badToken": "记账令牌无效或已吊销",
+      "undone": "已撤销，这笔已删除。",
+      "cancelled": "已取消，没有记账。",
+      "tgSave": "记下",
+      "tgCancel": "取消",
+      "tgUndo": "撤销",
+      "summaryTitle": "本月预算：",
+      "summaryRow": "{category}：本月剩 {left}，累计 {balance}",
+      "tgSummaryWord": "预算",
+      "tgHelp": "Calends 预算已连接。\n发一句「午饭 35」或「昨天 打车 28」，我会回复解析结果，你点「记下」才写入；退款写「退款 20」。\n发 /budget 或「预算」看本月还剩多少。",
+      "tgOff": "先在「预算」页面打开 Telegram 记账。"
+    }
   }
 }
