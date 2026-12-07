@@ -112,6 +112,12 @@
     "stepsTitle": "Cách tạo phím tắt",
     "steps": "1. Trong Phím tắt, thêm \"Yêu cầu đầu vào\" (văn bản).\n2. \"Lấy nội dung URL\": địa chỉ phân tích, phương thức POST, header Authorization = Bearer <mã>, thân JSON có trường text = Đầu vào được cung cấp.\n3. \"Lấy giá trị từ điển\" cho message, rồi \"Chọn từ menu\" với lời nhắc là message, lựa chọn Lưu và Hủy.\n4. Dưới Lưu, thêm \"Lấy nội dung URL\": địa chỉ lưu, cùng header, trường JSON draft_id = draft_id ở bước 2.\n5. Hiện message ở bước 4 dưới dạng thông báo. Đưa ra màn hình chính hoặc gọi bằng Siri.\nNếu không nhận ra danh mục, hãy thêm từ khóa cho danh mục đó."
   },
+  "brief": {
+    "title": "Chi tiêu tháng này",
+    "all": "Xem tất cả",
+    "empty": "Tạo danh mục trước, ví dụ Ăn uống 1500 mỗi tháng",
+    "recent": "Gần đây"
+  },
   "overspend": "Báo khi chi vượt",
   "overspendFoot": "Khi một danh mục chi vượt hạn mức tháng, bạn nhận một thông báo qua các kênh đang bật, mỗi danh mục tối đa một lần mỗi tháng.",
   "aiParse": "Dùng AI đọc tin nhắn",

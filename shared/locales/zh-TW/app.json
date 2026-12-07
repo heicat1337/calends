@@ -17,7 +17,7 @@
     "label": "主導覽",
     "settings": "設定",
     "crypto": "鏈上收款",
-    "budget": "預算"
+    "budget": "記帳"
   },
   "navShort": {
     "overview": "概覽",
@@ -35,7 +35,7 @@
     "theme": "主題",
     "currency": "貨幣",
     "crypto": "鏈上",
-    "budget": "預算"
+    "budget": "記帳"
   },
   "login": {
     "username": "帳號",

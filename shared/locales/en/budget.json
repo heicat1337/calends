@@ -112,6 +112,12 @@
     "stepsTitle": "Set up the shortcut",
     "steps": "1. In Shortcuts, add \"Ask for Input\" (text).\n2. Add \"Get Contents of URL\": the parse URL, method POST, header Authorization = Bearer <token>, JSON body field text = Provided Input.\n3. Add \"Get Dictionary Value\" for message, then \"Choose from Menu\" with message as the prompt and the options Save and Cancel.\n4. Under Save, add another \"Get Contents of URL\": the save URL, same header, JSON field draft_id = draft_id from step 2.\n5. Show the message from step 4 as a notification. Add the shortcut to the Home Screen or run it with Siri.\nIf the category isn’t recognized, add keywords to that category."
   },
+  "brief": {
+    "title": "This month’s spending",
+    "all": "Open",
+    "empty": "Set up your spending categories, e.g. Food 1500 a month",
+    "recent": "Latest"
+  },
   "overspend": "Alert when a category goes over",
   "overspendFoot": "When a category spends more than this month’s budget, you get one message through your enabled notification channels, at most once per category per month.",
   "aiParse": "Use AI to read messages",

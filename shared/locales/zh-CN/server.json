@@ -101,7 +101,7 @@
     "noTransfer": "找不到这条转出",
     "badBackup": "备份里的预算数据格式不对，没有恢复任何内容",
     "quick": {
-      "noCategories": "还没有预算类别，先在「预算」页面建一个。",
+      "noCategories": "还没有预算类别，先在「记账」页面建一个。",
       "noAmount": "没看到金额，试试「午饭 35」这样写。",
       "pickCategory": "{amount}（{note}）记到哪个类别？",
       "preview": "{category} {amount}\n{date} / {note}\n记完本月剩 {left}，累计结余 {balance}",
@@ -118,7 +118,7 @@
       "summaryRow": "{category}：本月剩 {left}，累计 {balance}",
       "tgSummaryWord": "预算",
       "tgHelp": "Calends 预算已连接。\n发一句「午饭 35」或「昨天 打车 28」，我会回复解析结果，你点「记下」才写入；退款写「退款 20」。\n发 /budget 或「预算」看本月还剩多少。",
-      "tgOff": "先在「预算」页面打开 Telegram 记账。",
+      "tgOff": "先在「记账」页面打开 Telegram 记账。",
       "pickCategoryOf": "第 {index}/{count} 笔：{amount}（{note}）记到哪个类别？",
       "previewHead": "{date} 共 {count} 笔：",
       "previewLine": "{index}. {category} {amount} / {note}",

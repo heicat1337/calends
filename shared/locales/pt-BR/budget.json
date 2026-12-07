@@ -112,6 +112,12 @@
     "stepsTitle": "Montar o atalho",
     "steps": "1. Em Atalhos, adicione \"Pedir Entrada\" (texto).\n2. \"Obter Conteúdo da URL\": URL de análise, método POST, cabeçalho Authorization = Bearer <token>, corpo JSON com text = Entrada Fornecida.\n3. \"Obter Valor do Dicionário\" para message e depois \"Escolher do Menu\" com message como aviso e as opções Salvar e Cancelar.\n4. Em Salvar, outro \"Obter Conteúdo da URL\": URL de gravação, mesmo cabeçalho, campo JSON draft_id = draft_id do passo 2.\n5. Mostre o message do passo 4 como notificação. Coloque na Tela de Início ou rode com a Siri.\nSe a categoria não for reconhecida, adicione palavras-chave a ela."
   },
+  "brief": {
+    "title": "Gastos do mês",
+    "all": "Ver tudo",
+    "empty": "Crie suas categorias, ex.: Comida 1500 por mês",
+    "recent": "Últimos"
+  },
   "overspend": "Avisar ao estourar",
   "overspendFoot": "Quando uma categoria passa do orçamento do mês, você recebe um aviso pelos canais ativos, no máximo uma vez por categoria por mês.",
   "aiParse": "Usar IA para ler mensagens",

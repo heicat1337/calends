@@ -26,7 +26,7 @@ import { api, run, toast } from '../store.ts';
 import type { Channel } from '../../../shared/types.ts';
 import { BudgetQuick } from './BudgetQuick.tsx';
 
-interface BudgetData {
+export interface BudgetData {
   month: string;
   categories: BudgetCategory[];
   flows: BudgetFlow[];
@@ -36,7 +36,7 @@ interface BudgetData {
 }
 
 const tone = (n: number) => (n < 0 ? { color: 'var(--red)' } : undefined);
-const catLabel = (c: BudgetCategory) => [c.icon, c.name].filter(Boolean).join(' ');
+export const catLabel = (c: BudgetCategory) => [c.icon, c.name].filter(Boolean).join(' ');
 /** 金额输入：空或不是数字时为 undefined */
 const parse = (v: string) => (v.trim() === '' || !Number.isFinite(Number(v)) ? undefined : Number(v));
 /** 月份下拉：开始月份往前两年、往后一年 */
@@ -292,7 +292,7 @@ function SettingToggle({
   );
 }
 
-function CategoryRow({ r, onClick }: { r: CategorySummary; onClick: () => void }) {
+export function CategoryRow({ r, onClick }: { r: CategorySummary; onClick: () => void }) {
   const ccy = r.category.currency;
   const used = r.allotted > 0 ? Math.min(1, Math.max(0, r.spent / r.allotted)) : r.spent > 0 ? 1 : 0;
   const sub = [
@@ -322,7 +322,7 @@ function CategoryRow({ r, onClick }: { r: CategorySummary; onClick: () => void }
   );
 }
 
-function EntrySheet({
+export function EntrySheet({
   entry,
   categories,
   today,
