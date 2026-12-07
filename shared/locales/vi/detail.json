@@ -75,7 +75,8 @@
     "add": "Thêm bản ghi (hoàn tiền, điều chỉnh, trừ tiền thất bại, số tiền trên thẻ…)",
     "head": {
       "service": "Kỳ dịch vụ",
-      "paid": "Ngày thanh toán"
+      "paid": "Ngày thanh toán",
+      "original": "Số tiền gốc"
     },
     "to": "Đến {date}"
   },
@@ -250,6 +251,7 @@
     "since": "Từ {date}"
   },
   "settlement": {
+    "allocationPending": "Khoản thanh toán ngày {date} còn {amount} chưa được phân bổ vì vượt quá phạm vi tính lịch hóa đơn.",
     "due": "Đến hạn",
     "overdue": "Quá hạn",
     "partial": "Đã trả một phần",

@@ -75,7 +75,8 @@
     "add": "Tambah catatan (refund, penyesuaian, tagihan gagal, jumlah di kartu…)",
     "head": {
       "service": "Periode layanan",
-      "paid": "Dibayar pada"
+      "paid": "Dibayar pada",
+      "original": "Tagihan asli"
     },
     "to": "Sampai {date}"
   },
@@ -250,6 +251,7 @@
     "since": "Sejak {date}"
   },
   "settlement": {
+    "allocationPending": "Sebesar {amount} dari pembayaran pada {date} masih menunggu alokasi karena melampaui rentang perhitungan tagihan.",
     "due": "Jatuh tempo",
     "overdue": "Terlambat",
     "partial": "Dibayar sebagian",

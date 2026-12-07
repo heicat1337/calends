@@ -78,7 +78,8 @@
     "add": "Adicionar registro (reembolso, ajuste, cobrança com falha, valor no cartão…)",
     "head": {
       "service": "Período de serviço",
-      "paid": "Pago em"
+      "paid": "Pago em",
+      "original": "Valor original"
     },
     "to": "Até {date}"
   },
@@ -264,6 +265,7 @@
     "since": "Desde {date}"
   },
   "settlement": {
+    "allocationPending": "Ainda falta alocar {amount} do pagamento de {date} porque o valor excede o intervalo de cálculo das cobranças.",
     "due": "A pagar",
     "overdue": "Vencida",
     "partial": "Paga em parte",
