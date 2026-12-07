@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Calends 安装与升级（Debian、Ubuntu + systemd）。重复运行就是升级：先备份，不覆盖数据和配置。
-#   curl -fsSL https://calends.date/install.sh | sudo bash
+#   curl -fsSL https://github.com/heicat1337/calends/releases/latest/download/install.sh | sudo bash
 #   sudo bash install.sh [--version 1.28.0] [--uninstall]
 # 整个脚本包在 main 里、最后一行才调用：下载中断时不会执行半截。
 set -euo pipefail
 
-REPO_URL="${CALENDS_RELEASE_URL:-https://github.com/imetn/calends/releases}"
+REPO_URL="${CALENDS_RELEASE_URL:-https://github.com/heicat1337/calends/releases}"
 NODE_URL="${CALENDS_NODE_URL:-https://nodejs.org/dist/latest-v24.x}"
 APP=/opt/calends
 NODE_DIR=/opt/calends-node
@@ -25,7 +25,7 @@ die() {
 }
 
 check_system() {
-  [ "$(id -u)" = 0 ] || die "run as root: curl -fsSL https://calends.date/install.sh | sudo bash"
+  [ "$(id -u)" = 0 ] || die "run as root: curl -fsSL https://github.com/heicat1337/calends/releases/latest/download/install.sh | sudo bash"
   [ "$(uname -s)" = Linux ] || die "only Linux is supported; use Docker on other systems"
   [ -d /run/systemd/system ] || die "systemd is required; use Docker on this system"
   [ -r /etc/os-release ] || die "cannot identify this system; use Docker instead"

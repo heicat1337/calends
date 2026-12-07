@@ -2,8 +2,14 @@
  * 版本号比较与「检查更新」的纯逻辑：不碰浏览器和网络，浏览器端的请求与缓存在 app/src/update-check.ts。
  */
 
-/** 发布仓库：最新稳定版取它的 releases/latest（GitHub 已排除 prerelease 和 draft） */
-export const RELEASE_REPO = 'imetn/calends';
+/**
+ * 发布仓库：最新稳定版取它的 releases/latest（GitHub 已排除 prerelease 和 draft）。
+ * 本 fork 读自己的发布：读上游会把上游的 1.88.0 当成比 1.88.0-heicat.1 新的版本，照着升级就换回了上游镜像。
+ */
+export const RELEASE_REPO = 'heicat1337/calends';
+/** 本 fork 的正式版号是「上游版本-heicat.N」：这种后缀是正式版，不当预发布 */
+export const FORK_SUFFIX = 'heicat';
+const isForkRelease = (pre: string[]) => pre.length === 2 && pre[0] === FORK_SUFFIX && /^\d+$/.test(pre[1]);
 export const LATEST_RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
 /** 全部版本列表：跨了几个版本升级时，中间版本的说明只能去这里看 */
 export const RELEASES_PAGE = `https://github.com/${RELEASE_REPO}/releases`;
@@ -223,14 +229,14 @@ function parseNotes(raw: unknown): ReleaseNote[] | undefined {
   return ok ? raw.map((n: ReleaseNote) => ({ kind: n.kind, text: n.text })) : undefined;
 }
 
-/** 从 GitHub releases/latest 的响应里取版本、发布页和正文摘录；草稿、预发布、非语义化标签或别处的链接一律不认 */
+/** 从 GitHub releases/latest 的响应里取版本、发布页和正文摘录；草稿、预发布（本 fork 的 -heicat.N 除外）、非语义化标签或别处的链接一律不认 */
 export function parseRelease(json: unknown): ReleaseInfo | null {
   if (!json || typeof json !== 'object') return null;
   const r = json as { tag_name?: unknown; html_url?: unknown; draft?: unknown; prerelease?: unknown; body?: unknown };
   if (r.draft === true || r.prerelease === true) return null;
   if (typeof r.tag_name !== 'string' || typeof r.html_url !== 'string') return null;
   const v = parseVersion(r.tag_name);
-  if (!v || v.pre.length) return null;
+  if (!v || (v.pre.length && !isForkRelease(v.pre))) return null;
   if (!r.html_url.startsWith(`https://github.com/${RELEASE_REPO}/releases/`)) return null;
   const info: ReleaseInfo = { version: plainVersion(r.tag_name).replace(/\+.*$/, ''), url: r.html_url };
   const notes = typeof r.body === 'string' ? releaseNotes(r.body) : [];

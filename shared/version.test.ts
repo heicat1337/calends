@@ -48,12 +48,22 @@ test('开发版本或非语义化版本不参与比较，也不算有新版', ()
 });
 
 test('GitHub release 解析：只认本仓库的正式版发布页', () => {
-  const url = 'https://github.com/imetn/calends/releases/tag/v1.38.0';
-  assert.equal(LATEST_RELEASE_API, 'https://api.github.com/repos/imetn/calends/releases/latest');
+  const url = 'https://github.com/heicat1337/calends/releases/tag/v1.38.0';
+  assert.equal(LATEST_RELEASE_API, 'https://api.github.com/repos/heicat1337/calends/releases/latest');
   assert.deepEqual(parseRelease({ tag_name: 'v1.38.0', html_url: url, draft: false, prerelease: false }), { version: '1.38.0', url });
   assert.equal(parseRelease({ tag_name: 'v1.38.0', html_url: url, prerelease: true }), null);
   assert.equal(parseRelease({ tag_name: 'v1.38.0', html_url: url, draft: true }), null);
   assert.equal(parseRelease({ tag_name: 'v1.38.0-rc.1', html_url: url }), null);
+  // 本 fork 的正式版带 -heicat.N 后缀：要认；上游仓库的发布页不认
+  const fork = 'https://github.com/heicat1337/calends/releases/tag/v1.88.0-heicat.1';
+  assert.deepEqual(parseRelease({ tag_name: 'v1.88.0-heicat.1', html_url: fork, draft: false, prerelease: false }), { version: '1.88.0-heicat.1', url: fork });
+  assert.equal(parseRelease({ tag_name: 'v1.88.0-heicat', html_url: fork }), null);
+  assert.equal(parseRelease({ tag_name: 'v1.88.0-heicat.1.2', html_url: fork }), null);
+  assert.equal(parseRelease({ tag_name: 'v1.88.0', html_url: 'https://github.com/imetn/calends/releases/tag/v1.88.0' }), null);
+  // fork 版本之间按序号比较；上游同号正式版不再出现在这里，免得被当成新版
+  assert.equal(isNewer('1.88.0-heicat.2', '1.88.0-heicat.1'), true);
+  assert.equal(isNewer('1.88.0-heicat.10', '1.88.0-heicat.9'), true);
+  assert.equal(isNewer('1.89.0-heicat.1', '1.88.0-heicat.7'), true);
   assert.equal(parseRelease({ tag_name: 'nightly', html_url: url }), null);
   assert.equal(parseRelease({ tag_name: 'v1.38.0', html_url: 'https://evil.example/releases/x' }), null);
   assert.equal(parseRelease({ message: 'API rate limit exceeded' }), null);
@@ -99,7 +109,7 @@ test('更新内容摘录：按小节取纯文本，去掉镜像小节、代码�
     { kind: 'h', text: 'Upgrading' },
     { kind: 'p', text: 'No new database migrations, dependency changes, or API/MCP changes.' },
   ]);
-  const url = 'https://github.com/imetn/calends/releases/tag/v1.45.0';
+  const url = 'https://github.com/heicat1337/calends/releases/tag/v1.45.0';
   assert.deepEqual(parseRelease({ tag_name: 'v1.45.0', html_url: url, body: BODY_145 })?.notes, releaseNotes(BODY_145));
   // HTML、图片、表格、分隔线不进摘录；没有小标题时就是前几段
   assert.deepEqual(releaseNotes('<img src="x.png"> Intro ![shot](a.png)\n\n---\n\n| a | b |\n|---|---|\n\n<script>alert(1)</script>next'), [
@@ -158,7 +168,7 @@ test('自动检查每台设备每小时最多一次；失败只记时间并保�
   // 设备时钟被往回调过：记录在未来，不能因此永远不查
   assert.equal(autoCheckDue({ checkedAt: now + 60_000 }, now), true);
 
-  const latest = { version: '1.38.0', url: 'https://github.com/imetn/calends/releases/tag/v1.38.0' };
+  const latest = { version: '1.38.0', url: 'https://github.com/heicat1337/calends/releases/tag/v1.38.0' };
   const ok = nextUpdateCache(null, now, latest);
   assert.deepEqual(ok, { checkedAt: now, latest });
   const failed = nextUpdateCache(ok, now + 1000, null);
@@ -167,7 +177,7 @@ test('自动检查每台设备每小时最多一次；失败只记时间并保�
 });
 
 test('缓存读回：坏数据当作没有缓存', () => {
-  const latest = { version: '1.38.0', url: 'https://github.com/imetn/calends/releases/tag/v1.38.0' };
+  const latest = { version: '1.38.0', url: 'https://github.com/heicat1337/calends/releases/tag/v1.38.0' };
   assert.deepEqual(parseUpdateCache(JSON.stringify({ checkedAt: 5, latest })), { checkedAt: 5, latest });
   assert.deepEqual(parseUpdateCache(JSON.stringify({ checkedAt: 5, latest: { version: 'x', url: 1 } })), { checkedAt: 5, latest: undefined });
   for (const raw of [null, '', '{', '[]', '{"checkedAt":"5"}', 'null']) assert.equal(parseUpdateCache(raw), null, String(raw));
@@ -210,7 +220,7 @@ test('公开页不检查更新：入口依赖里没有检查模块，也不请�
 
 test('issue #21：一天发多个版本时不会整天停在「已是最新」', () => {
   const now = Date.UTC(2026, 10, 19, 12, 45);
-  const r = (version: string) => ({ version, url: `https://github.com/imetn/calends/releases/tag/v${version}` });
+  const r = (version: string) => ({ version, url: `https://github.com/heicat1337/calends/releases/tag/v${version}` });
   // 10:47 升到 1.43.0 后查过一次，12:41 发了 1.44.0：一小时后的刷新或回到前台会重查
   assert.equal(UPDATE_CHECK_INTERVAL, 60 * 60 * 1000);
   assert.equal(autoCheckDue({ checkedAt: now - 2 * 60 * 60 * 1000, latest: r('1.43.0') }, now, UPDATE_CHECK_INTERVAL, '1.43.0'), true);
