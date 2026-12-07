@@ -738,13 +738,13 @@ function VersionCells() {
 
 /** 只有一行安装的升级命令是确定的；Docker（compose、docker run、固定标签、源码构建）和 Cloudflare 做法不一，只给文档 */
 const UPGRADE_COMMANDS: Record<string, string> = {
-  installer: 'curl -fsSL https://calends.date/install.sh | sudo bash',
+  installer: 'curl -fsSL https://github.com/heicat1337/calends/releases/latest/download/install.sh | sudo bash',
 };
 
 const upgradeDocs = () =>
   locale().startsWith('zh')
-    ? 'https://github.com/imetn/calends/blob/main/docs/self-hosting.zh-CN.md#%E5%8D%87%E7%BA%A7'
-    : 'https://github.com/imetn/calends/blob/main/docs/self-hosting.md#upgrading';
+    ? 'https://github.com/heicat1337/calends/blob/main/docs/self-hosting.zh-CN.md#%E5%8D%87%E7%BA%A7'
+    : 'https://github.com/heicat1337/calends/blob/main/docs/self-hosting.md#upgrading';
 
 /** 各运行方式怎么升级的一句话；Docker 和自己解压的压缩包都报 node，说法要两者都适用 */
 const UPGRADE_HOW: Record<string, string> = {
