@@ -13,7 +13,9 @@ RUN BASE_PATH="$BASE_PATH" npm run build && npm run build:docker
 FROM node:24-bookworm-slim
 WORKDIR /app
 # 堆上限让占用可预期，超限时进程退出、由重启策略拉起；想调整可用 -e NODE_OPTIONS=... 覆盖
+# CALENDS_RUNTIME=docker：设置页据此给出 docker compose 的升级命令（本 fork 只用 compose 部署）
 ENV NODE_ENV=production \
+    CALENDS_RUNTIME=docker \
     PORT=8787 \
     DATA_DIR=/data \
     NODE_OPTIONS="--max-old-space-size=192 --disable-warning=ExperimentalWarning"

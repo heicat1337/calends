@@ -496,7 +496,10 @@
     "howOther": "Dort aktualisieren, wo Calends läuft; hier ist kein direktes Update möglich.",
     "backup": "Vorher ein Backup exportieren.",
     "fullNotes": "Vollständige Versionshinweise",
-    "allReleases": "Alle Versionen"
+    "allReleases": "Alle Versionen",
+    "howDocker": "Führe auf dem Server im Ordner mit der docker-compose.yml den Befehl unten aus. Er lädt das neue Image und erstellt den Container neu; das Datenvolume bleibt erhalten.",
+    "pinnedTag": "Steht im Compose-File eine feste Version (z. B. :1.88.0-heicat.1), ändere sie zuerst auf die Zeile unten – oder auf :latest, dann entfällt das künftig:",
+    "copiedImage": "Image-Name kopiert"
   },
   "autobackup": {
     "title": "Automatische Sicherung",

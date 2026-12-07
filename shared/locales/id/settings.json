@@ -478,7 +478,10 @@
     "howOther": "Perbarui di tempat Calends diterapkan; tidak bisa diperbarui dari sini.",
     "backup": "Ekspor cadangan terlebih dahulu.",
     "fullNotes": "Catatan rilis lengkap",
-    "allReleases": "Semua rilis"
+    "allReleases": "Semua rilis",
+    "howDocker": "Di server, jalankan perintah di bawah pada folder yang berisi docker-compose.yml. Perintah ini menarik image baru dan membuat ulang kontainer; volume data tetap.",
+    "pinnedTag": "Jika image di compose memakai versi tetap (mis. :1.88.0-heicat.1), ganti dulu dengan baris di bawah; ganti ke :latest agar lain kali tidak perlu diubah:",
+    "copiedImage": "Nama image disalin"
   },
   "autobackup": {
     "title": "Cadangan otomatis",

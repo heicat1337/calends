@@ -736,10 +736,13 @@ function VersionCells() {
   );
 }
 
-/** 只有一行安装的升级命令是确定的；Docker（compose、docker run、固定标签、源码构建）和 Cloudflare 做法不一，只给文档 */
+/** 一行安装与 Docker（本 fork 用 compose 部署）的升级命令是确定的；Cloudflare 和自己解压的压缩包只给文档 */
 const UPGRADE_COMMANDS: Record<string, string> = {
   installer: 'curl -fsSL https://github.com/heicat1337/calends/releases/latest/download/install.sh | sudo bash',
+  docker: 'docker compose pull && docker compose up -d',
 };
+/** compose 里写死版本号时要改成的镜像 */
+const IMAGE = 'ghcr.io/heicat1337/calends';
 
 const upgradeDocs = () =>
   locale().startsWith('zh')
@@ -751,7 +754,20 @@ const UPGRADE_HOW: Record<string, string> = {
   cloudflare: 'settings.update.howCloudflare',
   node: 'settings.update.howNode',
   installer: 'settings.update.howInstaller',
+  docker: 'settings.update.howDocker',
 };
+
+/** 一行可复制的命令或镜像名 */
+function CopyBox({ text, copied }: { text: string; copied: string }) {
+  return (
+    <div className="codebox upgrade-command">
+      <code>{text}</code>
+      <IconButton className="codebox-copy" aria-label={t('settings.update.copy')} title={t('settings.update.copy')} onClick={() => void copyText(text, copied)}>
+        <Icon name="copy" size={16} />
+      </IconButton>
+    </div>
+  );
+}
 
 function UpgradeSheet({ release, onClose }: { release: ReleaseInfo; onClose: () => void }) {
   // 读不到运行方式时当作没有命令，只给通用说明和文档
@@ -778,20 +794,15 @@ function UpgradeSheet({ release, onClose }: { release: ReleaseInfo; onClose: () 
           <p className="upgrade-how">
             {/* 中日文句号后不留空格 */}
             {[t(UPGRADE_HOW[runtime ?? ''] ?? 'settings.update.howOther'), t('settings.update.backup')].join(/^(zh|ja)/.test(locale()) ? '' : ' ')}
-            {link(upgradeDocs(), t('settings.update.guide'))}
+            {/* 部署文档里的镜像地址是上游的；Docker 的步骤这里已写全，不再引过去 */}
+            {runtime !== 'docker' && link(upgradeDocs(), t('settings.update.guide'))}
           </p>
-          {command && (
-            <div className="codebox upgrade-command">
-              <code>{command}</code>
-              <IconButton
-                className="codebox-copy"
-                aria-label={t('settings.update.copy')}
-                title={t('settings.update.copy')}
-                onClick={() => void copyText(command, t('settings.update.copied'))}
-              >
-                <Icon name="copy" size={16} />
-              </IconButton>
-            </div>
+          {command && <CopyBox text={command} copied={t('settings.update.copied')} />}
+          {runtime === 'docker' && (
+            <>
+              <p className="upgrade-how">{t('settings.update.pinnedTag')}</p>
+              <CopyBox text={`${IMAGE}:${release.version}`} copied={t('settings.update.copiedImage')} />
+            </>
           )}
           {/* 摘录只有纯文本，唯一的链接是校验过的发布页；旧缓存没有摘录时只留链接 */}
           <section className="release-notes">

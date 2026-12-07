@@ -496,7 +496,10 @@
     "howOther": "Calends'in kurulu olduğu yerde yükseltin; buradan güncellenemez.",
     "backup": "Önce yedeği dışa aktarın.",
     "fullNotes": "Tüm sürüm notları",
-    "allReleases": "Tüm sürümler"
+    "allReleases": "Tüm sürümler",
+    "howDocker": "Sunucuda docker-compose.yml dosyasının bulunduğu klasörde aşağıdaki komutu çalıştırın. Yeni imajı çekip konteyneri yeniden oluşturur; veri birimi korunur.",
+    "pinnedTag": "Compose dosyasındaki imaj sabit bir sürümse (örn. :1.88.0-heicat.1), önce aşağıdaki satırla değiştirin; :latest yaparsanız bir dahaki sefere değiştirmeniz gerekmez:",
+    "copiedImage": "İmaj adı kopyalandı"
   },
   "autobackup": {
     "title": "Otomatik yedekleme",

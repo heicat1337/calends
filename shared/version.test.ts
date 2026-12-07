@@ -7,6 +7,7 @@ import {
   autoCheckDue,
   compareVersions,
   isNewer,
+  isStableVersion,
   LATEST_RELEASE_API,
   nextUpdateCache,
   parseRelease,
@@ -64,6 +65,11 @@ test('GitHub release 解析：只认本仓库的正式版发布页', () => {
   assert.equal(isNewer('1.88.0-heicat.2', '1.88.0-heicat.1'), true);
   assert.equal(isNewer('1.88.0-heicat.10', '1.88.0-heicat.9'), true);
   assert.equal(isNewer('1.89.0-heicat.1', '1.88.0-heicat.7'), true);
+  // 运行 fork 版本时照常自动检查；预发布和开发构建不查
+  assert.equal(isStableVersion('1.88.0-heicat.2'), true);
+  assert.equal(isStableVersion('1.88.0'), true);
+  assert.equal(isStableVersion('1.88.0-rc.1'), false);
+  assert.equal(isStableVersion('dev'), false);
   assert.equal(parseRelease({ tag_name: 'nightly', html_url: url }), null);
   assert.equal(parseRelease({ tag_name: 'v1.38.0', html_url: 'https://evil.example/releases/x' }), null);
   assert.equal(parseRelease({ message: 'API rate limit exceeded' }), null);
