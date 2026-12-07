@@ -108,6 +108,26 @@
     "categoryInUse": "Diese Kategorie hat Buchungen. Beende stattdessen das Monatsbudget.",
     "noEntry": "Ausgabe nicht gefunden",
     "noTransfer": "Entnahme nicht gefunden",
-    "badBackup": "Der Budgetteil der Sicherung ist ungültig; nichts wurde wiederhergestellt"
+    "badBackup": "Der Budgetteil der Sicherung ist ungültig; nichts wurde wiederhergestellt",
+    "quick": {
+      "noCategories": "Noch keine Budgetkategorien. Lege zuerst eine auf der Budgetseite an.",
+      "noAmount": "Kein Betrag gefunden. Versuch es mit „Mittag 35“.",
+      "pickCategory": "{amount} für „{note}“: welche Kategorie?",
+      "preview": "{category} {amount}\n{date} / {note}\nDanach: {left} übrig diesen Monat, {balance} angespart",
+      "draftGone": "Dieser Entwurf ist abgelaufen oder erledigt. Schick die Nachricht noch einmal.",
+      "saved": "Gespeichert: {category} {amount}. Noch {left} diesen Monat.",
+      "tokenName": "Erfassungs-Token",
+      "badToken": "Ungültiges oder widerrufenes Token",
+      "undone": "Rückgängig gemacht, die Ausgabe ist gelöscht.",
+      "cancelled": "Abgebrochen, nichts gespeichert.",
+      "tgSave": "Speichern",
+      "tgCancel": "Abbrechen",
+      "tgUndo": "Rückgängig",
+      "summaryTitle": "Dieser Monat:",
+      "summaryRow": "{category}: {left} übrig, {balance} angespart",
+      "tgSummaryWord": "budget",
+      "tgHelp": "Calends-Budget ist verbunden.\nSchick eine Ausgabe wie „Mittag 35“ oder „yesterday Taxi 28“; ich antworte mit dem Verstandenen und speichere erst nach „Speichern“. Für Erstattungen „refund“ dazuschreiben.\n/budget zeigt, was diesen Monat übrig ist.",
+      "tgOff": "Schalte zuerst auf der Budgetseite die Telegram-Erfassung ein."
+    }
   }
 }

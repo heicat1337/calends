@@ -7,7 +7,7 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode 
 import { addDays, currentPhase, diffDays, effectiveStatus, nextCharge, isStopped } from '../../shared/billing.ts';
 import { bundleSource, bundleView, isFreeBundlePhase } from '../../shared/bundle.ts';
 import { money, nearDate, setSignedAmounts } from '../../shared/format.ts';
-import { avatarOf, type AppState, type Subscription } from '../../shared/types.ts';
+import { avatarOf, channelsOf, type AppState, type Subscription } from '../../shared/types.ts';
 import { IconButton } from './components/ui.tsx';
 import { AiSwitch, Dock, type MobileItem } from './components/MobileNav.tsx';
 import { mobileNav, navPath, WIDE_DOCK } from './mobile-nav.ts';
@@ -664,7 +664,7 @@ function App() {
         view = <Files state={state} today={d} onOpen={open} />;
         break;
       case 'budget':
-        if (!ro) view = <Budget today={d} baseCurrency={state.settings.baseCurrency} />;
+        if (!ro) view = <Budget today={d} baseCurrency={state.settings.baseCurrency} channels={channelsOf(state.settings)} />;
         break;
       case 'crypto':
         if (!ro) view = <Crypto />;

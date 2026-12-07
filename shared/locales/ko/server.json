@@ -103,6 +103,26 @@
     "categoryInUse": "지출이나 옮김 기록이 있어 삭제할 수 없습니다. 월 한도를 중지하세요.",
     "noEntry": "지출을 찾을 수 없습니다",
     "noTransfer": "기록을 찾을 수 없습니다",
-    "badBackup": "백업의 예산 데이터가 올바르지 않아 아무것도 복원하지 않았습니다"
+    "badBackup": "백업의 예산 데이터가 올바르지 않아 아무것도 복원하지 않았습니다",
+    "quick": {
+      "noCategories": "예산 카테고리가 없습니다. 먼저 예산 페이지에서 만드세요.",
+      "noAmount": "금액을 찾지 못했습니다. “점심 35”처럼 보내 보세요.",
+      "pickCategory": "{amount}({note}) 어느 카테고리인가요?",
+      "preview": "{category} {amount}\n{date} / {note}\n기록 후: 이번 달 {left} 남음, 누적 {balance}",
+      "draftGone": "이 초안은 만료되었거나 이미 처리되었습니다. 다시 보내 주세요.",
+      "saved": "기록했습니다: {category} {amount}. 이번 달 {left} 남음.",
+      "tokenName": "기록 토큰",
+      "badToken": "기록 토큰이 잘못되었거나 폐기되었습니다",
+      "undone": "취소했습니다. 지출이 삭제되었습니다.",
+      "cancelled": "취소했습니다. 저장하지 않았습니다.",
+      "tgSave": "기록",
+      "tgCancel": "취소",
+      "tgUndo": "취소",
+      "summaryTitle": "이번 달 예산:",
+      "summaryRow": "{category}: {left} 남음, 누적 {balance}",
+      "tgSummaryWord": "예산",
+      "tgHelp": "Calends 예산에 연결되었습니다.\n“점심 35”, “yesterday 택시 28”처럼 보내면 해석 결과를 답하고 “기록”을 눌러야 저장합니다. 환불은 refund를 붙이세요.\n/budget으로 이번 달 남은 금액을 봅니다.",
+      "tgOff": "먼저 예산 페이지에서 Telegram 기록을 켜세요."
+    }
   }
 }

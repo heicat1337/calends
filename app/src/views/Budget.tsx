@@ -23,6 +23,8 @@ import { LoadFailed, Sheet } from '../components/overlays.tsx';
 import { CurrencySelect, Picker } from '../components/Picker.tsx';
 import { Cell, Group, IconButton, Metric, MetricCards, Toolbar } from '../components/ui.tsx';
 import { api, run, toast } from '../store.ts';
+import type { Channel } from '../../../shared/types.ts';
+import { BudgetQuick } from './BudgetQuick.tsx';
 
 interface BudgetData {
   month: string;
@@ -64,7 +66,7 @@ function rememberCategory(id: string) {
 }
 
 /** 日常预算：每个类别每月一笔额度，没花完的累计，超支从累计里扣，攒下的钱用转出记录拿走 */
-export function Budget({ today, baseCurrency }: { today: string; baseCurrency: string }) {
+export function Budget({ today, baseCurrency, channels }: { today: string; baseCurrency: string; channels: Channel[] }) {
   const current = monthOf(today);
   const [month, setMonth] = useState(current);
   const [data, setData] = useState<BudgetData>();
@@ -221,6 +223,8 @@ export function Budget({ today, baseCurrency }: { today: string; baseCurrency: s
                 />
               </Cell>
             </Group>
+
+            <BudgetQuick settings={shown.settings} channels={channels} onSaved={load} />
           </>
         )}
       </div>
@@ -505,6 +509,7 @@ function CategorySheet({
 }) {
   const [name, setName] = useState(category?.name ?? '');
   const [icon, setIcon] = useState(category?.icon ?? '');
+  const [keywords, setKeywords] = useState(category?.keywords ?? '');
   const [currency, setCurrency] = useState(category?.currency ?? baseCurrency);
   const [amount, setAmount] = useState(category ? String(allotment(category, month) || category.amounts.at(-1)!.amount) : '');
   const [from, setFrom] = useState(month);
@@ -516,7 +521,7 @@ function CategorySheet({
   const save = () =>
     run(
       async () => {
-        const body = JSON.stringify({ name, icon, currency, amount: n, from, endMonth: ended ? endMonth : null });
+        const body = JSON.stringify({ name, icon, keywords, currency, amount: n, from, endMonth: ended ? endMonth : null });
         await api(category ? `/api/budget/categories/${category.id}` : '/api/budget/categories', { method: category ? 'PATCH' : 'POST', body });
         await onSaved();
         onClose();
@@ -562,6 +567,11 @@ function CategorySheet({
           <Cell label={t('budget.currency')}>
             {/* 有流水后改币种会被服务端拒绝：历史金额不能换单位 */}
             <CurrencySelect value={currency} onChange={setCurrency} />
+          </Cell>
+        </Group>
+        <Group foot={t('budget.keywordsFoot')}>
+          <Cell label={t('budget.keywords')}>
+            <input value={keywords} maxLength={200} placeholder={t('budget.keywordsPh')} onChange={(e) => setKeywords(e.target.value)} />
           </Cell>
         </Group>
         <Group foot={category ? t('budget.amountFootEdit', { start: monthLabel(start, { long: true }) }) : t('budget.amountFoot')}>

@@ -108,6 +108,26 @@
     "categoryInUse": "Cette catégorie a des mouvements. Arrêtez son budget au lieu de la supprimer.",
     "noEntry": "Dépense introuvable",
     "noTransfer": "Sortie introuvable",
-    "badBackup": "La partie budget de la sauvegarde est invalide ; rien n’a été restauré"
+    "badBackup": "La partie budget de la sauvegarde est invalide ; rien n’a été restauré",
+    "quick": {
+      "noCategories": "Aucune catégorie de budget. Créez-en une dans la page Budget.",
+      "noAmount": "Montant introuvable. Essayez « déjeuner 35 ».",
+      "pickCategory": "{amount} pour « {note} » : quelle catégorie ?",
+      "preview": "{category} {amount}\n{date} / {note}\nEnsuite : reste {left} ce mois, cumul {balance}",
+      "draftGone": "Ce brouillon a expiré ou a déjà été traité. Renvoyez le message.",
+      "saved": "Enregistré : {category} {amount}. Reste {left} ce mois.",
+      "tokenName": "Jeton de saisie",
+      "badToken": "Jeton invalide ou révoqué",
+      "undone": "Annulé ; la dépense a été supprimée.",
+      "cancelled": "Annulé, rien n’a été enregistré.",
+      "tgSave": "Enregistrer",
+      "tgCancel": "Annuler",
+      "tgUndo": "Annuler",
+      "summaryTitle": "Ce mois-ci :",
+      "summaryRow": "{category} : reste {left}, cumul {balance}",
+      "tgSummaryWord": "budget",
+      "tgHelp": "Le budget Calends est connecté.\nEnvoyez une dépense comme « déjeuner 35 » ou « yesterday taxi 28 » ; je réponds avec ce que j’ai compris et n’enregistre qu’après « Enregistrer ». Pour un remboursement, ajoutez « refund ».\n/budget affiche ce qui reste ce mois.",
+      "tgOff": "Activez d’abord la saisie Telegram dans la page Budget."
+    }
   }
 }

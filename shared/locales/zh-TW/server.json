@@ -99,6 +99,26 @@
     "categoryInUse": "這個類別已有流水或轉出，不能刪除；可以改為停止放額度。",
     "noEntry": "找不到這筆花費",
     "noTransfer": "找不到這筆轉出",
-    "badBackup": "備份裡的預算資料格式不對，沒有還原任何內容"
+    "badBackup": "備份裡的預算資料格式不對，沒有還原任何內容",
+    "quick": {
+      "noCategories": "還沒有預算類別，先在「預算」頁面建立一個。",
+      "noAmount": "沒看到金額，試試「午餐 35」這樣寫。",
+      "pickCategory": "{amount}（{note}）記到哪個類別？",
+      "preview": "{category} {amount}\n{date} / {note}\n記完本月剩 {left}，累計結餘 {balance}",
+      "draftGone": "這筆草稿已過期或已處理過，請重新發一次。",
+      "saved": "已記下：{category} {amount}，本月還剩 {left}。",
+      "tokenName": "記帳權杖",
+      "badToken": "記帳權杖無效或已撤銷",
+      "undone": "已撤銷，這筆已刪除。",
+      "cancelled": "已取消，沒有記帳。",
+      "tgSave": "記下",
+      "tgCancel": "取消",
+      "tgUndo": "撤銷",
+      "summaryTitle": "本月預算：",
+      "summaryRow": "{category}：本月剩 {left}，累計 {balance}",
+      "tgSummaryWord": "預算",
+      "tgHelp": "Calends 預算已連線。\n發一句「午餐 35」或「昨天 計程車 28」，我會回覆解析結果，你點「記下」才寫入；退款寫「退款 20」。\n發 /budget 或「預算」看本月還剩多少。",
+      "tgOff": "先在「預算」頁面開啟 Telegram 記帳。"
+    }
   }
 }

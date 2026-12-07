@@ -108,6 +108,26 @@
     "categoryInUse": "A categoria tem movimentos. Encerre o orçamento em vez de excluí-la.",
     "noEntry": "Gasto não encontrado",
     "noTransfer": "Retirada não encontrada",
-    "badBackup": "A parte de orçamento do backup é inválida; nada foi restaurado"
+    "badBackup": "A parte de orçamento do backup é inválida; nada foi restaurado",
+    "quick": {
+      "noCategories": "Nenhuma categoria ainda. Crie uma na página Orçamento.",
+      "noAmount": "Não achei o valor. Tente \"almoço 35\".",
+      "pickCategory": "{amount} por \"{note}\": qual categoria?",
+      "preview": "{category} {amount}\n{date} / {note}\nDepois: restam {left} no mês, acumulado {balance}",
+      "draftGone": "Este rascunho expirou ou já foi tratado. Envie a mensagem de novo.",
+      "saved": "Salvo: {category} {amount}. Restam {left} no mês.",
+      "tokenName": "Token de registro",
+      "badToken": "Token inválido ou revogado",
+      "undone": "Desfeito; o gasto foi removido.",
+      "cancelled": "Cancelado, nada foi salvo.",
+      "tgSave": "Salvar",
+      "tgCancel": "Cancelar",
+      "tgUndo": "Desfazer",
+      "summaryTitle": "Este mês:",
+      "summaryRow": "{category}: restam {left}, acumulado {balance}",
+      "tgSummaryWord": "orçamento",
+      "tgHelp": "O orçamento do Calends está conectado.\nEnvie um gasto como \"almoço 35\" ou \"yesterday táxi 28\"; respondo com o que entendi e só salvo quando você toca em Salvar. Para reembolso, escreva \"refund\".\nEnvie /budget para ver o que resta no mês.",
+      "tgOff": "Ative antes o registro pelo Telegram em Orçamento."
+    }
   }
 }

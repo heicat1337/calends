@@ -108,6 +108,26 @@
     "categoryInUse": "Bu kategoride kayıt var. Silmek yerine aylık bütçeyi durdur.",
     "noEntry": "Harcama bulunamadı",
     "noTransfer": "Aktarım bulunamadı",
-    "badBackup": "Yedeğin bütçe bölümü geçersiz; hiçbir şey geri yüklenmedi"
+    "badBackup": "Yedeğin bütçe bölümü geçersiz; hiçbir şey geri yüklenmedi",
+    "quick": {
+      "noCategories": "Henüz bütçe kategorisi yok. Önce Bütçe sayfasında oluşturun.",
+      "noAmount": "Tutar bulunamadı. \"öğle 35\" gibi yazmayı deneyin.",
+      "pickCategory": "\"{note}\" için {amount}: hangi kategori?",
+      "preview": "{category} {amount}\n{date} / {note}\nSonra: bu ay {left} kalır, biriken {balance}",
+      "draftGone": "Bu taslağın süresi doldu ya da işlendi. Mesajı yeniden gönderin.",
+      "saved": "Kaydedildi: {category} {amount}. Bu ay {left} kaldı.",
+      "tokenName": "Kayıt anahtarı",
+      "badToken": "Geçersiz ya da iptal edilmiş anahtar",
+      "undone": "Geri alındı, harcama silindi.",
+      "cancelled": "İptal edildi, kaydedilmedi.",
+      "tgSave": "Kaydet",
+      "tgCancel": "İptal",
+      "tgUndo": "Geri al",
+      "summaryTitle": "Bu ay:",
+      "summaryRow": "{category}: {left} kaldı, biriken {balance}",
+      "tgSummaryWord": "bütçe",
+      "tgHelp": "Calends bütçesi bağlandı.\n\"öğle 35\" ya da \"yesterday taksi 28\" gibi bir harcama gönderin; anladığımı yanıtlarım ve yalnızca Kaydet’e bastığınızda kaydederim. İade için \"refund\" ekleyin.\n/budget bu ay kalanı gösterir.",
+      "tgOff": "Önce Bütçe sayfasında Telegram kaydını açın."
+    }
   }
 }

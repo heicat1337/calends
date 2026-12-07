@@ -1,4 +1,5 @@
 import { budgetApi } from './budget.ts';
+import { quickAdminApi, quickApi } from './budget-quick.ts';
 import { cryptoApi, scheduledCrypto } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
 import { validateAvatar, validatePeopleAvatars } from '../shared/avatar.ts';
@@ -200,6 +201,9 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
     return bad('not found', 404);
   }
 
+  // 一句话记账（快捷指令）：记账令牌就是授权，不走登录会话；只能解析、确认、撤销一笔记账
+  if (path.startsWith('/api/budget/quick/')) return (await quickApi(req, env, path))!;
+
   const authed = dev || (await isAuthed(req, env));
   if (path === '/api/public' && method === 'GET') {
     // 先看是否公开；公开时也只读加载（旧数据的转换只在内存里做），未登录访客的请求从不写库
@@ -247,7 +251,7 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   }
   // 日常预算：只在登录后可读写，不进公开页；随 JSON 备份导出
   if (path === '/api/budget' || path.startsWith('/api/budget/')) {
-    const res = await budgetApi(req, env, path);
+    const res = (await quickAdminApi(req, env, path)) ?? (await budgetApi(req, env, path));
     if (res) return res;
   }
   // 已登录：运行方式，设置页据此给出升级方法

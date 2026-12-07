@@ -10,6 +10,7 @@ Update the owning architecture section in the same change when responsibilities,
 
 ## Project boundaries
 
+- This fork is deployed with Docker. A feature that needs a long-running process (such as Telegram long polling for quick budget entry) may run only in the Docker/Node runtime; say so in its architecture section and show it as unavailable on Cloudflare instead of failing silently. Keep existing Cloudflare code working, since it is shared with upstream.
 - Put billing, phases, exchange-rate calculations and financial metrics in `shared/`; browser and Worker must agree. Keep this layer independent of browser and server APIs.
 - Preserve historical prices, currencies, plan periods and payments. Read failures or missing financial data must not silently become zero, an empty ledger or a replacement write.
 - Keep private state behind authentication. Public responses must pass through `maskForPublic`; hiding a field in the UI is insufficient.

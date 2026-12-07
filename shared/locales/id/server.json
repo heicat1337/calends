@@ -103,6 +103,26 @@
     "categoryInUse": "Kategori ini punya catatan. Hentikan anggarannya alih-alih menghapus.",
     "noEntry": "Pengeluaran tidak ditemukan",
     "noTransfer": "Pemindahan tidak ditemukan",
-    "badBackup": "Bagian anggaran pada cadangan tidak valid; tidak ada yang dipulihkan"
+    "badBackup": "Bagian anggaran pada cadangan tidak valid; tidak ada yang dipulihkan",
+    "quick": {
+      "noCategories": "Belum ada kategori anggaran. Buat dulu di halaman Anggaran.",
+      "noAmount": "Jumlah tidak ditemukan. Coba \"makan siang 35\".",
+      "pickCategory": "{amount} untuk \"{note}\": kategori apa?",
+      "preview": "{category} {amount}\n{date} / {note}\nSesudahnya: sisa bulan ini {left}, akumulasi {balance}",
+      "draftGone": "Draf ini kedaluwarsa atau sudah diproses. Kirim ulang pesannya.",
+      "saved": "Tersimpan: {category} {amount}. Sisa bulan ini {left}.",
+      "tokenName": "Token pencatatan",
+      "badToken": "Token tidak valid atau dicabut",
+      "undone": "Dibatalkan; pengeluaran dihapus.",
+      "cancelled": "Dibatalkan, tidak ada yang disimpan.",
+      "tgSave": "Simpan",
+      "tgCancel": "Batal",
+      "tgUndo": "Urungkan",
+      "summaryTitle": "Bulan ini:",
+      "summaryRow": "{category}: sisa {left}, akumulasi {balance}",
+      "tgSummaryWord": "anggaran",
+      "tgHelp": "Anggaran Calends terhubung.\nKirim pengeluaran seperti \"makan siang 35\" atau \"yesterday taksi 28\"; saya balas hasilnya dan baru menyimpan setelah Anda menekan Simpan. Untuk pengembalian dana, tambahkan \"refund\".\nKirim /budget untuk melihat sisa bulan ini.",
+      "tgOff": "Aktifkan dulu pencatatan Telegram di halaman Anggaran."
+    }
   }
 }

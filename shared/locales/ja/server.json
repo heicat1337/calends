@@ -103,6 +103,26 @@
     "categoryInUse": "このカテゴリには支出または移動があるため削除できません。毎月の予算を止めてください。",
     "noEntry": "支出が見つかりません",
     "noTransfer": "移動が見つかりません",
-    "badBackup": "バックアップの予算データが正しくないため、何も復元していません"
+    "badBackup": "バックアップの予算データが正しくないため、何も復元していません",
+    "quick": {
+      "noCategories": "予算カテゴリがありません。先に予算ページで作成してください。",
+      "noAmount": "金額が見つかりません。「ランチ 35」のように送ってください。",
+      "pickCategory": "{amount}（{note}）はどのカテゴリですか？",
+      "preview": "{category} {amount}\n{date} / {note}\n記録後：今月の残り {left}、積立 {balance}",
+      "draftGone": "この下書きは期限切れか処理済みです。もう一度送ってください。",
+      "saved": "記録しました：{category} {amount}。今月の残り {left}。",
+      "tokenName": "記録トークン",
+      "badToken": "記録トークンが無効か無効化されています",
+      "undone": "取り消しました。この支出は削除されました。",
+      "cancelled": "キャンセルしました。保存していません。",
+      "tgSave": "記録",
+      "tgCancel": "キャンセル",
+      "tgUndo": "取り消す",
+      "summaryTitle": "今月の予算：",
+      "summaryRow": "{category}：残り {left}、積立 {balance}",
+      "tgSummaryWord": "予算",
+      "tgHelp": "Calends の予算に接続しました。\n「ランチ 35」「昨日 タクシー 28」のように送ると解析結果を返し、「記録」を押したときだけ保存します。返金は refund を付けてください。\n/budget で今月の残りを表示します。",
+      "tgOff": "先に予算ページで Telegram 記録をオンにしてください。"
+    }
   }
 }

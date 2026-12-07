@@ -22,7 +22,8 @@
   "source": {
     "assistant": "via assistente",
     "mcp": "via MCP",
-    "api": "via API"
+    "api": "via API",
+    "telegram": "via Telegram"
   },
   "transfers": "Retiradas ({count})",
   "transfersFoot": "Dinheiro retirado do acumulado de uma categoria, ex.: para poupança ou investimento. Reduz o saldo dela.",
@@ -74,5 +75,40 @@
   "historyFrom": "Desde {month}",
   "end": "Encerrar orçamento",
   "endMonth": "Último mês",
-  "endFoot": "Depois do último mês não entra mais orçamento. Gastos e acumulado ficam."
+  "endFoot": "Depois do último mês não entra mais orçamento. Gastos e acumulado ficam.",
+  "keywords": "Palavras-chave",
+  "keywordsPh": "ex.: almoço, delivery, café",
+  "keywordsFoot": "Ao registrar por mensagem (\"almoço 35\"), estas palavras escolhem a categoria. Separe com vírgulas ou espaços.",
+  "quick": {
+    "copied": "Copiado",
+    "copyFailed": "Não foi possível copiar",
+    "tgTitle": "Registrar pelo Telegram",
+    "tgChannel": "Bot",
+    "tgEnable": "Aceitar mensagens",
+    "tgTest": "Verificar conexão",
+    "tgSend": "Enviar ajuda",
+    "tgSent": "Enviado; confira o Telegram",
+    "tgFoot": "Usa o bot e o chat de um canal de aviso do Telegram. Envie \"almoço 35\"; ele responde com o que entendeu e só salva quando você toca em Salvar. Outros chats são ignorados.",
+    "tgNoChannel": "Adicione antes um canal do Telegram em Configurações; o bot dele será usado.",
+    "tgUnsupported": "O registro pelo Telegram exige Docker ou um Node próprio que mantenha a conexão em segundo plano.",
+    "tgOk": "Conectado, última vez {at}",
+    "tgError": "Erro em {at}: {error}",
+    "tokensTitle": "Tokens de registro (Atalhos do iOS)",
+    "tokensFoot": "Um token de registro só interpreta, salva e desfaz gastos por mensagem; não lê o livro nem faz login.",
+    "tokenDefault": "Atalho do iPhone",
+    "newToken": "Novo token",
+    "noTokens": "Nenhum token ainda",
+    "revoke": "Revogar",
+    "revokeHint": "Atalhos com este token deixam de funcionar",
+    "revoked": "Revogado",
+    "tokenCreated": "Token criado",
+    "tokenOnce": "O token só aparece agora. Copie-o para o atalho.",
+    "token": "Token",
+    "parseUrl": "URL de análise",
+    "recordUrl": "URL de gravação",
+    "copy": "Copiar",
+    "done": "Concluído",
+    "stepsTitle": "Montar o atalho",
+    "steps": "1. Em Atalhos, adicione \"Pedir Entrada\" (texto).\n2. \"Obter Conteúdo da URL\": URL de análise, método POST, cabeçalho Authorization = Bearer <token>, corpo JSON com text = Entrada Fornecida.\n3. \"Obter Valor do Dicionário\" para message e depois \"Escolher do Menu\" com message como aviso e as opções Salvar e Cancelar.\n4. Em Salvar, outro \"Obter Conteúdo da URL\": URL de gravação, mesmo cabeçalho, campo JSON draft_id = draft_id do passo 2.\n5. Mostre o message do passo 4 como notificação. Coloque na Tela de Início ou rode com a Siri.\nSe a categoria não for reconhecida, adicione palavras-chave a ela."
+  }
 }

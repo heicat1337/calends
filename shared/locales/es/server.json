@@ -108,6 +108,26 @@
     "categoryInUse": "La categoría tiene movimientos. Detén su presupuesto en lugar de eliminarla.",
     "noEntry": "Gasto no encontrado",
     "noTransfer": "Retiro no encontrado",
-    "badBackup": "La parte de presupuesto de la copia no es válida; no se restauró nada"
+    "badBackup": "La parte de presupuesto de la copia no es válida; no se restauró nada",
+    "quick": {
+      "noCategories": "Aún no hay categorías. Crea una en la página Presupuesto.",
+      "noAmount": "No encontré el importe. Prueba con «almuerzo 35».",
+      "pickCategory": "{amount} por «{note}»: ¿qué categoría?",
+      "preview": "{category} {amount}\n{date} / {note}\nDespués: quedan {left} este mes, acumulado {balance}",
+      "draftGone": "Este borrador caducó o ya se procesó. Envía el mensaje otra vez.",
+      "saved": "Guardado: {category} {amount}. Quedan {left} este mes.",
+      "tokenName": "Token de registro",
+      "badToken": "Token no válido o revocado",
+      "undone": "Deshecho; el gasto se eliminó.",
+      "cancelled": "Cancelado, no se guardó nada.",
+      "tgSave": "Guardar",
+      "tgCancel": "Cancelar",
+      "tgUndo": "Deshacer",
+      "summaryTitle": "Este mes:",
+      "summaryRow": "{category}: quedan {left}, acumulado {balance}",
+      "tgSummaryWord": "presupuesto",
+      "tgHelp": "El presupuesto de Calends está conectado.\nEnvía un gasto como «almuerzo 35» o «yesterday taxi 28»; respondo con lo que entendí y guardo solo al pulsar Guardar. Para reembolsos añade «refund».\nEnvía /budget para ver lo que queda este mes.",
+      "tgOff": "Activa primero el registro por Telegram en Presupuesto."
+    }
   }
 }

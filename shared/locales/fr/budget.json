@@ -22,7 +22,8 @@
   "source": {
     "assistant": "via l’assistant",
     "mcp": "via MCP",
-    "api": "via API"
+    "api": "via API",
+    "telegram": "via Telegram"
   },
   "transfers": "Sorties ({count})",
   "transfersFoot": "Argent sorti du cumul d’une catégorie, vers une épargne ou un placement. Il réduit son solde.",
@@ -74,5 +75,40 @@
   "historyFrom": "Depuis {month}",
   "end": "Arrêter le budget",
   "endMonth": "Dernier mois",
-  "endFoot": "Après le dernier mois, plus de budget. Dépenses et cumul sont conservés."
+  "endFoot": "Après le dernier mois, plus de budget. Dépenses et cumul sont conservés.",
+  "keywords": "Mots-clés",
+  "keywordsPh": "p. ex. déjeuner, livraison, café",
+  "keywordsFoot": "En saisissant par message (« déjeuner 35 »), ces mots choisissent la catégorie. Séparez-les par des virgules ou des espaces.",
+  "quick": {
+    "copied": "Copié",
+    "copyFailed": "Copie impossible",
+    "tgTitle": "Saisir via Telegram",
+    "tgChannel": "Bot",
+    "tgEnable": "Accepter les messages",
+    "tgTest": "Vérifier la connexion",
+    "tgSend": "Envoyer l’aide",
+    "tgSent": "Envoyé ; regardez Telegram",
+    "tgFoot": "Utilise le bot et le chat d’un canal Telegram. Envoyez « déjeuner 35 » ; il répond avec ce qu’il a compris et n’enregistre qu’après « Enregistrer ». Les autres chats sont ignorés.",
+    "tgNoChannel": "Ajoutez d’abord un canal Telegram dans les réglages ; son bot sera utilisé.",
+    "tgUnsupported": "La saisie Telegram nécessite Docker ou un déploiement Node autohébergé qui reste connecté en arrière-plan.",
+    "tgOk": "Connecté, dernière vérification {at}",
+    "tgError": "Erreur le {at} : {error}",
+    "tokensTitle": "Jetons de saisie (Raccourcis iOS)",
+    "tokensFoot": "Un jeton de saisie peut seulement analyser, enregistrer et annuler des dépenses par message ; il ne lit pas le registre et ne connecte pas.",
+    "tokenDefault": "Raccourci iPhone",
+    "newToken": "Nouveau jeton",
+    "noTokens": "Aucun jeton",
+    "revoke": "Révoquer",
+    "revokeHint": "Les raccourcis utilisant ce jeton cesseront de fonctionner",
+    "revoked": "Révoqué",
+    "tokenCreated": "Jeton créé",
+    "tokenOnce": "Le jeton n’est affiché que maintenant. Copiez-le dans le raccourci.",
+    "token": "Jeton",
+    "parseUrl": "URL d’analyse",
+    "recordUrl": "URL d’enregistrement",
+    "copy": "Copier",
+    "done": "Terminé",
+    "stepsTitle": "Créer le raccourci",
+    "steps": "1. Dans Raccourcis, ajoutez « Demander une entrée » (texte).\n2. « Obtenir le contenu de l’URL » : URL d’analyse, méthode POST, en-tête Authorization = Bearer <jeton>, corps JSON avec text = Entrée fournie.\n3. « Obtenir la valeur du dictionnaire » pour message, puis « Choisir dans le menu » avec message comme invite et les options Enregistrer et Annuler.\n4. Sous Enregistrer, un autre « Obtenir le contenu de l’URL » : URL d’enregistrement, même en-tête, champ JSON draft_id = draft_id de l’étape 2.\n5. Affichez le message de l’étape 4 en notification. Placez-le sur l’écran d’accueil ou lancez-le avec Siri.\nSi la catégorie n’est pas reconnue, ajoutez-lui des mots-clés."
+  }
 }

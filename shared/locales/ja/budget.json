@@ -22,7 +22,8 @@
   "source": {
     "assistant": "アシスタント経由",
     "mcp": "MCP 経由",
-    "api": "API 経由"
+    "api": "API 経由",
+    "telegram": "Telegram 経由"
   },
   "transfers": "移動の記録（{count}）",
   "transfersFoot": "カテゴリの積立から移したお金（貯金や投資など）。そのカテゴリの残高が減ります。",
@@ -74,5 +75,40 @@
   "historyFrom": "{month} から",
   "end": "毎月の予算を止める",
   "endMonth": "最後の月",
-  "endFoot": "最後の月以降は予算を追加しません。過去の支出と残高は残ります。"
+  "endFoot": "最後の月以降は予算を追加しません。過去の支出と残高は残ります。",
+  "keywords": "キーワード",
+  "keywordsPh": "例：ランチ, 出前, コーヒー",
+  "keywordsFoot": "メッセージで記録するとき（「ランチ 35」）、これらの語があるとこのカテゴリになります。カンマか空白で区切ります。",
+  "quick": {
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした",
+    "tgTitle": "Telegram で記録",
+    "tgChannel": "ボット",
+    "tgEnable": "メッセージを受け付ける",
+    "tgTest": "接続を確認",
+    "tgSend": "ヘルプを送信",
+    "tgSent": "送信しました。Telegram を確認してください",
+    "tgFoot": "Telegram 通知チャネルのボットとチャットを使います。「ランチ 35」と送ると解析結果が返り、「記録」を押したときだけ保存します。他のチャットからのメッセージは無視します。",
+    "tgNoChannel": "先に設定で Telegram 通知チャネルを追加してください。そのボットを使います。",
+    "tgUnsupported": "Telegram での記録には、バックグラウンドで Telegram と接続し続ける Docker か自前の Node 環境が必要です。",
+    "tgOk": "接続済み、最終確認 {at}",
+    "tgError": "{at} にエラー：{error}",
+    "tokensTitle": "記録トークン（iOS ショートカット）",
+    "tokensFoot": "記録トークンでできるのはメッセージ記録の解析・保存・取り消しだけです。台帳の閲覧やログインはできません。",
+    "tokenDefault": "iPhone ショートカット",
+    "newToken": "トークンを作成",
+    "noTokens": "トークンはまだありません",
+    "revoke": "無効化",
+    "revokeHint": "このトークンを使うショートカットは動かなくなります",
+    "revoked": "無効化しました",
+    "tokenCreated": "トークンを作成しました",
+    "tokenOnce": "トークンは今だけ表示されます。ショートカットにコピーしてください。",
+    "token": "トークン",
+    "parseUrl": "解析 URL",
+    "recordUrl": "保存 URL",
+    "copy": "コピー",
+    "done": "完了",
+    "stepsTitle": "ショートカットの作り方",
+    "steps": "1. ショートカットで「入力を要求」（テキスト）を追加。\n2. 「URL の内容を取得」：解析 URL、方法 POST、ヘッダ Authorization = Bearer トークン、本文 JSON にテキスト項目 text = 指定された入力。\n3. 「辞書の値を取得」で message を取り、「メニューから選択」でプロンプトに message、項目は「記録」「キャンセル」。\n4. 「記録」の下に「URL の内容を取得」：保存 URL、同じヘッダ、JSON 項目 draft_id = 手順 2 の draft_id。\n5. 手順 4 の message を「通知を表示」。ホーム画面に置くか Siri で呼び出せます。\nカテゴリが認識されないときは、そのカテゴリにキーワードを追加してください。"
+  }
 }

@@ -23,9 +23,11 @@ export interface BudgetCategory {
   endMonth?: string;
   icon: string;
   sort: number;
+  /** 一句话记账时认这个类别的词，逗号或空格分隔（如「午饭, 外卖, 奶茶」） */
+  keywords?: string;
 }
 
-export type BudgetSource = 'web' | 'assistant' | 'mcp' | 'api';
+export type BudgetSource = 'web' | 'assistant' | 'mcp' | 'api' | 'telegram';
 
 export interface BudgetEntry {
   id: string;
@@ -52,6 +54,8 @@ export interface BudgetTransfer {
 export interface BudgetSettings {
   /** 每月 1 日推送上月预算结余，默认开 */
   monthlyDigest: boolean;
+  /** Telegram 记账：用哪个 Telegram 通知渠道的机器人收消息 */
+  telegram?: { channelId: string; enabled: boolean };
 }
 export const DEFAULT_BUDGET_SETTINGS: BudgetSettings = { monthlyDigest: true };
 
