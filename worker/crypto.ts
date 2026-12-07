@@ -2,6 +2,10 @@
 // Cloudflare 免费套餐每次请求最多 50 个子请求，所以一次同步只做固定额度的工作，返回 pending 让前端接着调用，直到拉完、查完价。
 import {
   addressKey,
+  autoSyncDue,
+  DEFAULT_SYNC_INTERVAL,
+  SYNC_INTERVALS,
+  type AutoSync,
   CHAIN_SYMBOL,
   isChain,
   klineAt,
@@ -20,6 +24,7 @@ import { uid } from '../shared/billing.ts';
 import { t } from '../shared/i18n.ts';
 import type { Env } from './env.ts';
 import { HttpError, readJson } from './http.ts';
+import { getKv, putKv } from './store.ts';
 
 /** 一次同步最多发出的外部请求数，留出余量给其他子请求 */
 const BUDGET = 40;
@@ -419,6 +424,23 @@ const AUTO_BUDGET = 20;
 /** 定时同步时每个地址的请求上限，让多个地址轮流前进 */
 const AUTO_PER_ADDRESS = 8;
 
+/** 自动同步设置与上次运行时间：kv 里的独立键，不推进 kv.rev，也不进备份 */
+const AUTO_KEY = 'cryptoAutoSync';
+async function getAutoSync(env: Env): Promise<AutoSync> {
+  const v = await getKv<Partial<AutoSync>>(env, AUTO_KEY);
+  const interval = (SYNC_INTERVALS as readonly number[]).includes(v?.interval as number) ? (v!.interval as AutoSync['interval']) : DEFAULT_SYNC_INTERVAL;
+  return { interval, ...(typeof v?.lastRun === 'number' ? { lastRun: v.lastRun } : {}) };
+}
+
+/** 定时任务每一轮都调用：没到设置的间隔就直接返回，到了再同步 */
+export async function scheduledCrypto(env: Env, now: number): Promise<string[]> {
+  const cfg = await getAutoSync(env);
+  if (!autoSyncDue(cfg, now)) return [];
+  // 先记下开始时间：这一轮中途出错也算跑过，不会每刻钟重试
+  await putKv(env, AUTO_KEY, { ...cfg, lastRun: now });
+  return scheduledCryptoSync(env);
+}
+
 /**
  * 定时增量同步：按上次同步时间从旧到新轮流处理地址，每个地址走与手动同步相同的增量逻辑。
  * 单个地址出错或被限流只记日志，不影响其他地址；用完本轮额度就停，下一轮接着从最久没同步的开始。
@@ -581,7 +603,15 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 /** /api/crypto/*：只在登录后由 worker/index.ts 调用；不匹配时返回 undefined */
 export async function cryptoApi(req: Request, env: Env, path: string): Promise<Response | undefined> {
   const method = req.method;
-  if (path === '/api/crypto' && method === 'GET') return json(await load(env));
+  if (path === '/api/crypto' && method === 'GET') return json({ ...(await load(env)), autoSync: await getAutoSync(env) });
+
+  if (path === '/api/crypto/auto-sync' && method === 'PUT') {
+    const b = await readJson<Record<string, unknown>>(req);
+    if (!(SYNC_INTERVALS as readonly unknown[]).includes(b.interval)) throw new HttpError(400, t('server.crypto.badInterval'));
+    const next = { ...(await getAutoSync(env)), interval: b.interval as AutoSync['interval'] };
+    await putKv(env, AUTO_KEY, next);
+    return json(next);
+  }
 
   if (path === '/api/crypto/addresses') {
     const b = await readJson<Record<string, unknown>>(req);

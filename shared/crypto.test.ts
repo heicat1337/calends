@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   addressKey,
+  autoSyncDue,
   fromUnits,
   klineAt,
   parseBlockscout,
@@ -254,4 +255,15 @@ test('摊薄成本的边界：全部卖完、已回本、缺价格', () => {
   const missing = summarize('LTC', [...txs, tx({ ts: 150, txid: 'm', amount: '1', price: null })], [], [], 'fifo', 60);
   assert.ok(Number.isNaN(missing.diluted!));
   assert.ok(Number.isNaN(missing.holdingAvg!));
+});
+
+test('自动同步：按设置的间隔触发，留 1 分钟余量', () => {
+  const h = 3_600_000;
+  assert.equal(autoSyncDue({ interval: 0 }, h), false);
+  assert.equal(autoSyncDue({ interval: 60 }, h), true);
+  assert.equal(autoSyncDue({ interval: 60, lastRun: 0 }, h - 30_000), true, '定时器早触发 30 秒也算到期');
+  assert.equal(autoSyncDue({ interval: 60, lastRun: 0 }, 45 * 60_000), false);
+  assert.equal(autoSyncDue({ interval: 15, lastRun: 0 }, 15 * 60_000), true);
+  assert.equal(autoSyncDue({ interval: 1440, lastRun: 0 }, 23 * h), false);
+  assert.equal(autoSyncDue({ interval: 60, lastRun: 10 * h }, h), true, '记录的时间在未来（时钟被调过）时照常跑');
 });

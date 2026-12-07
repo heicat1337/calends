@@ -18,7 +18,7 @@
     "one": "{count} endereço",
     "other": "{count} endereços"
   },
-  "addressesFoot": "Transferências entre seus próprios endereços não contam como receita. Novas transações são buscadas automaticamente a cada hora, de forma incremental.",
+  "addressesFoot": "Transferências entre seus próprios endereços não contam como receita.",
   "noAddresses": "Nenhum endereço ainda",
   "cancel": "Cancelar",
   "save": "Salvar",
@@ -137,5 +137,21 @@
     "hint": "A quantidade que você pretende manter no longo prazo. O que passar disso aparece como disponível para operações de curto prazo. Salvo apenas neste dispositivo.",
     "amount": "Quantidade ({chain})",
     "clear": "Limpar"
+  },
+  "auto": {
+    "label": "Sincronização automática",
+    "last": "Última execução {time}",
+    "never": "Ainda não executada",
+    "title": "Frequência da sincronização automática",
+    "hint": "Busca novas transações de todos os endereços, de forma incremental. Cada execução faz no máximo 20 requisições externas; com muitos endereços leva várias execuções. O agendador verifica a cada 15 minutos.",
+    "saved": "Salvo",
+    "i0": "Desligada",
+    "i15": "A cada 15 minutos",
+    "i30": "A cada 30 minutos",
+    "i60": "A cada hora",
+    "i180": "A cada 3 horas",
+    "i360": "A cada 6 horas",
+    "i720": "A cada 12 horas",
+    "i1440": "Diariamente"
   }
 }

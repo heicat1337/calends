@@ -18,7 +18,7 @@
     "one": "{count} dirección",
     "other": "{count} direcciones"
   },
-  "addressesFoot": "Las transferencias entre tus propias direcciones no cuentan como ingresos. Las transacciones nuevas se obtienen automáticamente cada hora, de forma incremental.",
+  "addressesFoot": "Las transferencias entre tus propias direcciones no cuentan como ingreso.",
   "noAddresses": "Aún no hay direcciones",
   "cancel": "Cancelar",
   "save": "Guardar",
@@ -137,5 +137,21 @@
     "hint": "La cantidad que piensas mantener a largo plazo. Lo que la supere se muestra como disponible para operar a corto plazo. Solo se guarda en este dispositivo.",
     "amount": "Cantidad ({chain})",
     "clear": "Borrar"
+  },
+  "auto": {
+    "label": "Sincronización automática",
+    "last": "Última vez {time}",
+    "never": "Aún no se ha ejecutado",
+    "title": "Frecuencia de sincronización automática",
+    "hint": "Obtiene las transacciones nuevas de todas las direcciones, de forma incremental. Cada ejecución hace como máximo 20 solicitudes externas; con muchas direcciones tarda varias ejecuciones. El programador comprueba cada 15 minutos.",
+    "saved": "Guardado",
+    "i0": "Desactivada",
+    "i15": "Cada 15 minutos",
+    "i30": "Cada 30 minutos",
+    "i60": "Cada hora",
+    "i180": "Cada 3 horas",
+    "i360": "Cada 6 horas",
+    "i720": "Cada 12 horas",
+    "i1440": "Cada día"
   }
 }

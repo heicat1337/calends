@@ -83,7 +83,8 @@
     "txNotFound": "Không tìm thấy giao dịch; ID có thể sai hoặc chưa được xác nhận",
     "txUnrelated": "Giao dịch này không làm thay đổi số dư của địa chỉ này",
     "limited": "{host} đang giới hạn yêu cầu, hãy thử lại sau",
-    "rpcBlocked": "{host} đã từ chối yêu cầu ({status}). Endpoint công khai chính thức không nhận yêu cầu từ Cloudflare Workers; hãy đặt URL RPC Solana của riêng bạn trong SOLANA_RPC_URL"
+    "rpcBlocked": "{host} đã từ chối yêu cầu ({status}). Endpoint công khai chính thức không nhận yêu cầu từ Cloudflare Workers; hãy đặt URL RPC Solana của riêng bạn trong SOLANA_RPC_URL",
+    "badInterval": "Tần suất đồng bộ không được hỗ trợ"
   },
   "budget": {
     "needCategory": "Hãy chọn danh mục ngân sách",

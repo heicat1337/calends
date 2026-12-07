@@ -18,7 +18,7 @@
     "one": "{count} address",
     "other": "{count} addresses"
   },
-  "addressesFoot": "Transfers between your own addresses don't count as income. New transactions are fetched automatically every hour, incrementally.",
+  "addressesFoot": "Transfers between your own addresses are not counted as income.",
   "noAddresses": "No addresses yet",
   "cancel": "Cancel",
   "save": "Save",
@@ -137,5 +137,21 @@
     "hint": "The amount you plan to hold long term. Holdings above it are shown as available for short-term trading. Saved on this device only.",
     "amount": "Amount ({chain})",
     "clear": "Clear"
+  },
+  "auto": {
+    "label": "Auto sync",
+    "last": "Last run {time}",
+    "never": "Not run yet",
+    "title": "Auto sync frequency",
+    "hint": "Fetches new transactions for all addresses, incrementally. Each run makes at most 20 outbound requests; with many addresses it takes several runs. The scheduler checks every 15 minutes.",
+    "saved": "Saved",
+    "i0": "Off",
+    "i15": "Every 15 minutes",
+    "i30": "Every 30 minutes",
+    "i60": "Hourly",
+    "i180": "Every 3 hours",
+    "i360": "Every 6 hours",
+    "i720": "Every 12 hours",
+    "i1440": "Daily"
   }
 }

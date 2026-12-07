@@ -88,7 +88,8 @@
     "txNotFound": "No se encontró la transacción; puede que el ID sea incorrecto o aún no esté confirmada",
     "txUnrelated": "Esta transacción no cambia el saldo de esta dirección",
     "limited": "{host} está limitando las solicitudes, inténtalo más tarde",
-    "rpcBlocked": "{host} rechazó la solicitud ({status}). El endpoint público oficial no acepta solicitudes de Cloudflare Workers; configura tu propia URL de RPC de Solana en SOLANA_RPC_URL"
+    "rpcBlocked": "{host} rechazó la solicitud ({status}). El endpoint público oficial no acepta solicitudes de Cloudflare Workers; configura tu propia URL de RPC de Solana en SOLANA_RPC_URL",
+    "badInterval": "Frecuencia de sincronización no admitida"
   },
   "budget": {
     "needCategory": "Elige una categoría",
