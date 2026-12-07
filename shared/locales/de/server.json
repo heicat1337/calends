@@ -127,7 +127,12 @@
       "summaryRow": "{category}: {left} übrig, {balance} angespart",
       "tgSummaryWord": "budget",
       "tgHelp": "Calends-Budget ist verbunden.\nSchick eine Ausgabe wie „Mittag 35“ oder „yesterday Taxi 28“; ich antworte mit dem Verstandenen und speichere erst nach „Speichern“. Für Erstattungen „refund“ dazuschreiben.\n/budget zeigt, was diesen Monat übrig ist.",
-      "tgOff": "Schalte zuerst auf der Budgetseite die Telegram-Erfassung ein."
+      "tgOff": "Schalte zuerst auf der Budgetseite die Telegram-Erfassung ein.",
+      "pickCategoryOf": "Posten {index} von {count}: {amount} für „{note}“. Welche Kategorie?",
+      "previewHead": "{count} Ausgaben am {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: danach {left} übrig, {balance} angespart",
+      "savedMulti": "{count} Ausgaben gespeichert."
     }
   }
 }

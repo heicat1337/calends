@@ -127,7 +127,12 @@
       "summaryRow": "{category}: restam {left}, acumulado {balance}",
       "tgSummaryWord": "orçamento",
       "tgHelp": "O orçamento do Calends está conectado.\nEnvie um gasto como \"almoço 35\" ou \"yesterday táxi 28\"; respondo com o que entendi e só salvo quando você toca em Salvar. Para reembolso, escreva \"refund\".\nEnvie /budget para ver o que resta no mês.",
-      "tgOff": "Ative antes o registro pelo Telegram em Orçamento."
+      "tgOff": "Ative antes o registro pelo Telegram em Orçamento.",
+      "pickCategoryOf": "Gasto {index} de {count}: {amount} por \"{note}\". Qual categoria?",
+      "previewHead": "{count} gastos em {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: restam {left} no mês, acumulado {balance}",
+      "savedMulti": "{count} gastos salvos."
     }
   }
 }

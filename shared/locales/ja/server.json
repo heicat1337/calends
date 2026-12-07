@@ -122,7 +122,12 @@
       "summaryRow": "{category}：残り {left}、積立 {balance}",
       "tgSummaryWord": "予算",
       "tgHelp": "Calends の予算に接続しました。\n「ランチ 35」「昨日 タクシー 28」のように送ると解析結果を返し、「記録」を押したときだけ保存します。返金は refund を付けてください。\n/budget で今月の残りを表示します。",
-      "tgOff": "先に予算ページで Telegram 記録をオンにしてください。"
+      "tgOff": "先に予算ページで Telegram 記録をオンにしてください。",
+      "pickCategoryOf": "{count} 件中 {index} 件目：{amount}（{note}）はどのカテゴリですか？",
+      "previewHead": "{date} の {count} 件：",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}：記録後の残り {left}、積立 {balance}",
+      "savedMulti": "{count} 件を記録しました。"
     }
   }
 }

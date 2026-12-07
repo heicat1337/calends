@@ -2,14 +2,14 @@
 // 两条路都是「先解析成草稿、回复结果，确认后才写入」：草稿只能用一次，一天后过期。
 // Telegram 复用已配置的 Telegram 通知渠道（同一个机器人和 chat），只处理来自那个 chat 的消息；
 // 收消息用长轮询，只在 Docker / Node 部署里运行（见 docker/entrypoint.mjs），不需要公网地址。
-import { parseQuick, type NoteHint, type QuickParse } from '../shared/budget-parse.ts';
+import { parseQuickMany, type NoteHint, type QuickParse } from '../shared/budget-parse.ts';
 import { monthOf, summarizeBudget, summarizeCategory, type BudgetCategory, type BudgetEntry } from '../shared/budget.ts';
 import { uid } from '../shared/billing.ts';
 import { cnDate, money } from '../shared/format.ts';
 import { t } from '../shared/i18n.ts';
 import { channelsOf, type Channel } from '../shared/types.ts';
 import { randomToken, sha256 } from './auth.ts';
-import { deleteEntry, entryFrom, findCategory, getBudgetSettings, getEntry, loadCategories, loadFlows, saveEntry, todayOf } from './budget.ts';
+import { deleteEntry, entryFrom, findCategory, getBudgetSettings, getEntry, loadCategories, loadFlows, saveEntries, todayOf } from './budget.ts';
 import type { Env } from './env.ts';
 import { HttpError, readJson } from './http.ts';
 import { applyLocale, settingsLocale, withLocaleScope } from './i18n.ts';
@@ -20,9 +20,12 @@ const DRAFT_TTL_MS = 24 * 3_600_000;
 
 // ---- 草稿 ----
 
-export interface Draft extends QuickParse {
+/** 一条消息解析出的草稿：可以有好几笔（「瑞幸13 晚饭自助餐93」）。done 是确认后写入的那几笔，撤销用 */
+export interface Draft {
   text: string;
   source: 'api' | 'telegram';
+  items: QuickParse[];
+  done?: string[];
 }
 
 async function saveDraft(env: Env, d: Draft, id = uid()): Promise<string> {
@@ -42,13 +45,16 @@ async function getDraft(env: Env, id: string): Promise<Draft | undefined> {
   const r = await env.DB.prepare('SELECT data FROM budget_drafts WHERE id = ?1 AND created_at >= ?2')
     .bind(id, Date.now() - DRAFT_TTL_MS)
     .first<{ data: string }>();
-  return r ? (JSON.parse(r.data) as Draft) : undefined;
+  if (!r) return undefined;
+  // 升级前存下的草稿只有一笔，字段在最外层
+  const d = JSON.parse(r.data) as Draft & QuickParse;
+  return d.items ? d : { text: d.text, source: d.source, items: [{ amount: d.amount, date: d.date, note: d.note, categoryId: d.categoryId, via: d.via }] };
 }
 
 /** 取走草稿：删除成功的那一次才算数，同一份草稿不会被确认两次 */
 async function takeDraft(env: Env, id: string): Promise<Draft | undefined> {
   const d = await getDraft(env, id);
-  if (!d) return undefined;
+  if (!d || d.done) return undefined;
   const r = await env.DB.prepare('DELETE FROM budget_drafts WHERE id = ?1').bind(id).run();
   return r.meta.changes ? d : undefined;
 }
@@ -66,49 +72,123 @@ async function loadHints(env: Env): Promise<NoteHint[]> {
 export async function draftFrom(env: Env, text: string, source: Draft['source']): Promise<{ id: string; draft: Draft; categories: BudgetCategory[] }> {
   const [categories, hints, today] = await Promise.all([loadCategories(env), loadHints(env), todayOf(env)]);
   if (!categories.length) throw new HttpError(409, t('server.budget.quick.noCategories'));
-  const draft: Draft = { ...parseQuick(text.slice(0, 200), categories, hints, today), text: text.slice(0, 200), source };
+  const draft: Draft = { items: parseQuickMany(text.slice(0, 300), categories, hints, today), text: text.slice(0, 300), source };
   return { id: await saveDraft(env, draft), draft, categories };
 }
 
 const label = (c: BudgetCategory) => [c.icon, c.name].filter(Boolean).join(' ');
+/** 第一笔还没定类别的；都定了返回 -1 */
+const pendingIndex = (d: Draft) => d.items.findIndex((x) => !x.categoryId);
+const openCategories = (categories: BudgetCategory[], d: Draft) => categories.filter((c) => !c.endMonth || d.items.some((x) => c.endMonth! >= monthOf(x.date)));
 
-/** 草稿的说明：缺什么、或者记下后这个类别本月还剩多少 */
-async function describe(env: Env, d: Draft, categories: BudgetCategory[]): Promise<{ message: string; needs?: 'amount' | 'category' }> {
-  if (d.amount === undefined || d.amount === 0) return { message: t('server.budget.quick.noAmount'), needs: 'amount' };
-  const c = categories.find((x) => x.id === d.categoryId);
-  if (!c) return { message: t('server.budget.quick.pickCategory', { amount: String(d.amount), note: d.note || '—' }), needs: 'category' };
+/** 给还没定类别的笔补上类别：只给第一笔（Telegram 逐笔问），或全部（快捷指令一次选一个） */
+function assignCategory(d: Draft, categoryId: string, all: boolean) {
+  for (const x of d.items) {
+    if (x.categoryId) continue;
+    x.categoryId = categoryId;
+    if (!all) break;
+  }
+}
+
+/** 草稿的说明：缺什么，或者每笔记到哪、记完后各类别本月还剩多少 */
+async function describe(env: Env, d: Draft, categories: BudgetCategory[]): Promise<{ message: string; needs?: 'amount' | 'category'; pending?: number }> {
+  if (d.items.some((x) => x.amount === undefined || x.amount === 0)) return { message: t('server.budget.quick.noAmount'), needs: 'amount' };
+  const n = d.items.length;
+  const pending = pendingIndex(d);
+  if (pending >= 0) {
+    const x = d.items[pending];
+    const p = { amount: String(x.amount), note: x.note || '—', index: pending + 1, count: n };
+    return { message: t(n > 1 ? 'server.budget.quick.pickCategoryOf' : 'server.budget.quick.pickCategory', p), needs: 'category', pending };
+  }
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  if (d.items.some((x) => !byId.has(x.categoryId!))) throw new HttpError(409, t('server.budget.noCategoryId'));
   const flows = await loadFlows(env);
-  const month = monthOf(d.date);
-  const after = summarizeCategory(c, [...flows, { categoryId: c.id, month, spent: d.amount, transferred: 0 }], month);
+  const added = d.items.map((x) => ({ categoryId: x.categoryId!, month: monthOf(x.date), spent: x.amount!, transferred: 0 }));
+  const after = (c: BudgetCategory, month: string) => summarizeCategory(c, [...flows, ...added], month);
+  if (n === 1) {
+    const [x] = d.items;
+    const c = byId.get(x.categoryId!)!;
+    const s = after(c, monthOf(x.date));
+    return {
+      message: t('server.budget.quick.preview', {
+        category: label(c),
+        amount: money(x.amount!, c.currency),
+        date: cnDate(x.date, true),
+        note: x.note || '—',
+        left: money(s.monthLeft, c.currency),
+        balance: money(s.balance, c.currency),
+      }),
+    };
+  }
+  const lines = d.items.map((x, i) => {
+    const c = byId.get(x.categoryId!)!;
+    return t('server.budget.quick.previewLine', { index: i + 1, category: label(c), amount: money(x.amount!, c.currency), note: x.note || '—' });
+  });
   return {
-    message: t('server.budget.quick.preview', {
-      category: label(c),
-      amount: money(d.amount, c.currency),
-      date: cnDate(d.date, true),
-      note: d.note || '—',
-      left: money(after.monthLeft, c.currency),
-      balance: money(after.balance, c.currency),
-    }),
+    message: [t('server.budget.quick.previewHead', { count: n, date: cnDate(d.items[0].date, true) }), ...lines, ...afterLines(d, byId, after)].join('\n'),
   };
 }
 
-/** 确认：取走草稿并写入。金额、类别缺失或类别已删时报错，草稿已取走不会重复写 */
-async function commit(env: Env, id: string): Promise<{ entry: BudgetEntry; category: BudgetCategory }> {
-  const d = await takeDraft(env, id);
-  if (!d) throw new HttpError(404, t('server.budget.quick.draftGone'));
-  const categories = await loadCategories(env);
-  const entry = entryFrom({ category: d.categoryId, amount: d.amount, date: d.date, note: d.note }, categories, {
-    id: uid(),
-    today: await todayOf(env),
-    source: d.source,
-  });
-  await saveEntry(env, entry);
-  return { entry, category: categories.find((c) => c.id === entry.categoryId)! };
+/** 每个涉及的类别一行：记完后本月剩多少、累计多少 */
+function afterLines(d: Draft, byId: Map<string, BudgetCategory>, after: (c: BudgetCategory, month: string) => { monthLeft: number; balance: number }) {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const x of d.items) {
+    const key = `${x.categoryId}|${monthOf(x.date)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const c = byId.get(x.categoryId!)!;
+    const s = after(c, monthOf(x.date));
+    out.push(t('server.budget.quick.previewAfter', { category: label(c), left: money(s.monthLeft, c.currency), balance: money(s.balance, c.currency) }));
+  }
+  return out;
 }
 
-async function savedMessage(env: Env, e: BudgetEntry, c: BudgetCategory): Promise<string> {
-  const s = summarizeCategory(c, await loadFlows(env), monthOf(e.date));
-  return t('server.budget.quick.saved', { category: label(c), amount: money(e.amount, c.currency), left: money(s.monthLeft, c.currency) });
+/**
+ * 确认：取走草稿，把几笔一起写入（一个事务）。写入失败时把草稿放回去，可以再点一次；
+ * 写好后草稿留着记下写入的 id，供一天内撤销，但不能再被确认。
+ */
+async function commit(env: Env, id: string): Promise<{ entries: BudgetEntry[]; categories: BudgetCategory[] }> {
+  const d = await takeDraft(env, id);
+  if (!d) throw new HttpError(404, t('server.budget.quick.draftGone'));
+  try {
+    const categories = await loadCategories(env);
+    const today = await todayOf(env);
+    const entries = d.items.map((x) =>
+      entryFrom({ category: x.categoryId, amount: x.amount, date: x.date, note: x.note }, categories, { id: uid(), today, source: d.source }),
+    );
+    await saveEntries(env, entries);
+    await saveDraft(env, { ...d, done: entries.map((e) => e.id) }, id);
+    return { entries, categories };
+  } catch (e) {
+    await saveDraft(env, d, id).catch(() => {});
+    throw e;
+  }
+}
+
+async function savedMessage(env: Env, entries: BudgetEntry[], categories: BudgetCategory[]): Promise<string> {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const flows = await loadFlows(env);
+  if (entries.length === 1) {
+    const [e] = entries;
+    const c = byId.get(e.categoryId)!;
+    const s = summarizeCategory(c, flows, monthOf(e.date));
+    return t('server.budget.quick.saved', { category: label(c), amount: money(e.amount, c.currency), left: money(s.monthLeft, c.currency) });
+  }
+  const d: Draft = { text: '', source: 'api', items: entries.map((e) => ({ amount: e.amount, date: e.date, note: e.note, categoryId: e.categoryId })) };
+  return [t('server.budget.quick.savedMulti', { count: entries.length }), ...afterLines(d, byId, (c, month) => summarizeCategory(c, flows, month))].join('\n');
+}
+
+/** 撤销一次确认写入的几笔：只删一句话记账来源的，网页和助手记的不经这里删 */
+async function undoDraft(env: Env, id: string): Promise<boolean> {
+  const d = await getDraft(env, id);
+  if (!d?.done) return false;
+  for (const eid of d.done) {
+    const e = await getEntry(env, eid);
+    if (e && (e.source === 'api' || e.source === 'telegram')) await deleteEntry(env, eid);
+  }
+  await dropDraft(env, id);
+  return true;
 }
 
 // ---- 记账令牌（快捷指令用）：只能记账，和登录、MCP 令牌分开 ----
@@ -158,9 +238,10 @@ async function tokenOk(req: Request, env: Env): Promise<boolean> {
 
 /**
  * 快捷指令接口（记账令牌鉴权，不走登录会话）：
- * POST /api/budget/quick/parse  { text, category? } → { ok, draft_id, message, needs?, categories? }
- * POST /api/budget/quick/record { draft_id, category? } → { ok, id, message }
- * POST /api/budget/quick/undo   { id } → { ok, message }
+ * POST /api/budget/quick/parse  { text, category? } → { ok, draft_id, message, items, needs?, categories? }
+ * POST /api/budget/quick/record { draft_id, category? } → { ok, id, ids, message }
+ * POST /api/budget/quick/undo   { draft_id } 或 { id } → { ok, message }
+ * 一条消息可以有好几笔；category 补给所有没认出类别的那几笔。
  */
 export async function quickApi(req: Request, env: Env, path: string): Promise<Response | undefined> {
   if (!path.startsWith('/api/budget/quick/')) return undefined;
@@ -173,18 +254,24 @@ export async function quickApi(req: Request, env: Env, path: string): Promise<Re
       if (!text) return json({ ok: false, message: t('server.budget.quick.noAmount'), needs: 'amount' }, 400);
       const { id, draft, categories } = await draftFrom(env, text, 'api');
       if (b.category != null && b.category !== '') {
-        draft.categoryId = findCategory(categories, b.category).id;
+        assignCategory(draft, findCategory(categories, b.category).id, true);
         await saveDraft(env, draft, id);
       }
       const d = await describe(env, draft, categories);
-      const cat = categories.find((c) => c.id === draft.categoryId);
+      const byId = new Map(categories.map((c) => [c.id, c]));
+      const items = draft.items.map((x) => {
+        const c = x.categoryId ? byId.get(x.categoryId) : undefined;
+        return { category: c?.name ?? null, amount: x.amount ?? null, currency: c?.currency ?? null, date: x.date, note: x.note };
+      });
       return json({
         ok: !d.needs,
         draft_id: id,
         message: d.message,
         ...(d.needs ? { needs: d.needs } : {}),
-        ...(d.needs === 'category' ? { categories: categories.filter((c) => !c.endMonth || c.endMonth >= monthOf(draft.date)).map((c) => c.name) } : {}),
-        draft: { category: cat?.name ?? null, amount: draft.amount ?? null, currency: cat?.currency ?? null, date: draft.date, note: draft.note },
+        ...(d.needs === 'category' ? { categories: openCategories(categories, draft).map((c) => c.name) } : {}),
+        items,
+        // 只有一笔时的旧字段，已搭好的快捷指令照常可用
+        draft: items[0],
       });
     }
     if (path === '/api/budget/quick/record') {
@@ -192,14 +279,18 @@ export async function quickApi(req: Request, env: Env, path: string): Promise<Re
       // 解析时没认出类别：确认时可以补上（快捷指令里从列表选一个）
       if (b.category != null && b.category !== '') {
         const d = await getDraft(env, id);
-        if (!d) throw new HttpError(404, t('server.budget.quick.draftGone'));
-        d.categoryId = findCategory(await loadCategories(env), b.category).id;
+        if (!d || d.done) throw new HttpError(404, t('server.budget.quick.draftGone'));
+        assignCategory(d, findCategory(await loadCategories(env), b.category).id, true);
         await saveDraft(env, d, id);
       }
-      const { entry, category } = await commit(env, id);
-      return json({ ok: true, id: entry.id, message: await savedMessage(env, entry, category) }, 201);
+      const { entries, categories } = await commit(env, id);
+      return json({ ok: true, id: entries[0].id, ids: entries.map((e) => e.id), message: await savedMessage(env, entries, categories) }, 201);
     }
     if (path === '/api/budget/quick/undo') {
+      if (typeof b.draft_id === 'string') {
+        if (!(await undoDraft(env, b.draft_id))) throw new HttpError(404, t('server.budget.noEntry'));
+        return json({ ok: true, message: t('server.budget.quick.undone') });
+      }
       const id = typeof b.id === 'string' ? b.id : '';
       const e = await getEntry(env, id);
       // 只撤销一句话记账记下的那几笔，网页和助手记的不经这里删
@@ -310,8 +401,7 @@ export async function handleTelegramUpdate(env: Env, channel: Channel, u: TgUpda
         await dropDraft(env, id);
         return void (await send(d.message));
       }
-      const open = categories.filter((c) => !c.endMonth || c.endMonth >= monthOf(draft.date));
-      await send(d.message, d.needs === 'category' ? categoryKeyboard(id, open) : confirmKeyboard(id));
+      await send(d.message, d.needs === 'category' ? categoryKeyboard(id, openCategories(categories, draft)) : confirmKeyboard(id));
     } catch (e) {
       await send(e instanceof Error ? e.message : String(e));
     }
@@ -331,21 +421,26 @@ export async function handleTelegramUpdate(env: Env, channel: Channel, u: TgUpda
   let note: string | undefined;
   try {
     if (action === 'ok') {
-      const { entry, category } = await commit(env, id);
-      await edit(await savedMessage(env, entry, category), [[{ text: t('server.budget.quick.tgUndo'), callback_data: `b:undo:${entry.id}` }]]);
+      const { entries, categories } = await commit(env, id);
+      await edit(await savedMessage(env, entries, categories), [[{ text: t('server.budget.quick.tgUndo'), callback_data: `b:undo:${id}` }]]);
     } else if (action === 'no') {
       await dropDraft(env, id);
       await edit(t('server.budget.quick.cancelled'));
     } else if (action === 'c') {
       const d = await getDraft(env, id);
-      if (!d) throw new Error(t('server.budget.quick.draftGone'));
+      if (!d || d.done) throw new Error(t('server.budget.quick.draftGone'));
       const categories = await loadCategories(env);
-      d.categoryId = findCategory(categories, extra).id;
+      assignCategory(d, findCategory(categories, extra).id, false);
       await saveDraft(env, d, id);
-      await edit((await describe(env, d, categories)).message, confirmKeyboard(id));
+      // 还有没定类别的就接着问下一笔
+      const next = await describe(env, d, categories);
+      await edit(next.message, next.needs === 'category' ? categoryKeyboard(id, openCategories(categories, d)) : confirmKeyboard(id));
     } else if (action === 'undo') {
-      const e = await getEntry(env, id);
-      if (e && e.source === 'telegram') await deleteEntry(env, id);
+      // 按钮里是草稿 id；升级前发出的按钮里是那一笔的 id
+      if (!(await undoDraft(env, id))) {
+        const e = await getEntry(env, id);
+        if (e && e.source === 'telegram') await deleteEntry(env, id);
+      }
       await edit(t('server.budget.quick.undone'));
     }
   } catch (e) {

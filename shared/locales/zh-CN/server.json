@@ -118,7 +118,12 @@
       "summaryRow": "{category}：本月剩 {left}，累计 {balance}",
       "tgSummaryWord": "预算",
       "tgHelp": "Calends 预算已连接。\n发一句「午饭 35」或「昨天 打车 28」，我会回复解析结果，你点「记下」才写入；退款写「退款 20」。\n发 /budget 或「预算」看本月还剩多少。",
-      "tgOff": "先在「预算」页面打开 Telegram 记账。"
+      "tgOff": "先在「预算」页面打开 Telegram 记账。",
+      "pickCategoryOf": "第 {index}/{count} 笔：{amount}（{note}）记到哪个类别？",
+      "previewHead": "{date} 共 {count} 笔：",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}：记完本月剩 {left}，累计 {balance}",
+      "savedMulti": "已记下 {count} 笔。"
     }
   }
 }

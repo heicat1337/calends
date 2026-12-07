@@ -127,7 +127,12 @@
       "summaryRow": "{category}: {left} left, {balance} saved",
       "tgSummaryWord": "budget",
       "tgHelp": "Calends budget is connected.\nSend an expense like \"lunch 35\" or \"yesterday taxi 28\"; I reply with what I understood and save it only after you tap Save. Add \"refund\" for refunds.\nSend /budget to see what is left this month.",
-      "tgOff": "Turn on Telegram recording on the Budget page first."
+      "tgOff": "Turn on Telegram recording on the Budget page first.",
+      "pickCategoryOf": "Item {index} of {count}: {amount} for \"{note}\". Which category?",
+      "previewHead": "{count} expenses on {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: {left} left this month, {balance} saved",
+      "savedMulti": "Saved {count} expenses."
     }
   }
 }

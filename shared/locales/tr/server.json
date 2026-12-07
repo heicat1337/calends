@@ -127,7 +127,12 @@
       "summaryRow": "{category}: {left} kaldı, biriken {balance}",
       "tgSummaryWord": "bütçe",
       "tgHelp": "Calends bütçesi bağlandı.\n\"öğle 35\" ya da \"yesterday taksi 28\" gibi bir harcama gönderin; anladığımı yanıtlarım ve yalnızca Kaydet’e bastığınızda kaydederim. İade için \"refund\" ekleyin.\n/budget bu ay kalanı gösterir.",
-      "tgOff": "Önce Bütçe sayfasında Telegram kaydını açın."
+      "tgOff": "Önce Bütçe sayfasında Telegram kaydını açın.",
+      "pickCategoryOf": "{count} harcamadan {index}. si: \"{note}\" için {amount}. Hangi kategori?",
+      "previewHead": "{date} tarihinde {count} harcama:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: bu ay {left} kalır, biriken {balance}",
+      "savedMulti": "{count} harcama kaydedildi."
     }
   }
 }

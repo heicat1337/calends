@@ -300,6 +300,8 @@ const transferStmt = (env: Env, x: BudgetTransfer) =>
 
 export const saveCategory = (env: Env, c: BudgetCategory) => categoryStmt(env, c).run();
 export const saveEntry = (env: Env, e: BudgetEntry) => entryStmt(env, e).run();
+/** 几笔一起写入（一个事务）：一条消息里的几笔要么都记下，要么都不记 */
+export const saveEntries = (env: Env, es: BudgetEntry[]) => env.DB.batch(es.map((e) => entryStmt(env, e)));
 export const saveTransfer = (env: Env, x: BudgetTransfer) => transferStmt(env, x).run();
 
 export async function getEntry(env: Env, id: string): Promise<BudgetEntry | undefined> {

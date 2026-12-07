@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { keywordList, parseQuick } from './budget-parse.ts';
+import { keywordList, parseQuick, parseQuickMany } from './budget-parse.ts';
 import type { BudgetCategory } from './budget.ts';
 
 const cat = (id: string, name: string, keywords = ''): BudgetCategory => ({
@@ -55,4 +55,28 @@ test('history and single-category fallbacks; unknown stays unresolved', () => {
 test('no number means no amount', () => {
   assert.equal(parseQuick('午饭', cats, [], today).amount, undefined);
   assert.deepEqual(keywordList(' a, b，c、d  e '), ['a', 'b', 'c', 'd', 'e']);
+});
+
+test('several expenses in one message', () => {
+  const many = (s: string) => parseQuickMany(s, cats, [], today).map((x) => [x.note, x.amount, x.categoryId ?? null, x.date]);
+  assert.deepEqual(many('瑞幸13 晚饭自助餐93'), [
+    ['瑞幸', 13, null, today],
+    ['晚饭自助餐', 93, 'food', today],
+  ]);
+  assert.deepEqual(many('昨天 午饭 35，外卖 28.5'), [
+    ['午饭', 35, 'food', '2026-12-06'],
+    ['外卖', 28.5, 'food', '2026-12-06'],
+  ]);
+  assert.deepEqual(many('乐高 99\n退款 奶茶 18'), [
+    ['乐高', 99, 'toys', today],
+    ['奶茶', -18, 'food', today],
+  ]);
+  // 数量和千分位不拆
+  assert.deepEqual(many('奶茶 3 杯 45元'), [['奶茶 3 杯', 45, 'food', today]]);
+  assert.deepEqual(many('3 杯奶茶 45'), [['3 杯奶茶', 45, 'food', today]]);
+  assert.deepEqual(many('外卖 ¥1,280'), [['外卖', 1280, 'food', today]]);
+  assert.deepEqual(many('35 午饭'), [['午饭', 35, 'food', today]]);
+  assert.deepEqual(many('午饭 - 35'), [['午饭', 35, 'food', today]]);
+  assert.deepEqual(many('午饭'), [['午饭', undefined, 'food', today]]);
+  assert.equal(parseQuickMany(Array.from({ length: 15 }, (_, i) => `x${i + 1}`).join(' '), cats, [], today).length, 10);
 });
