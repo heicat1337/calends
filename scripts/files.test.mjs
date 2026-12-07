@@ -154,7 +154,7 @@ test('备份（含文件）：ZIP 里有备份 JSON 与内容；恢复整表替�
   const zip = unzipSync(new Uint8Array(await res.arrayBuffer()));
   const jsonName = Object.keys(zip).find((n) => n.endsWith('.json'));
   const backup = JSON.parse(new TextDecoder().decode(zip[jsonName]));
-  assert.equal(backup.version, 4);
+  assert.equal(backup.version, 5);
   const entry = backup.files.find((x) => x.id === f.id);
   assert.match(entry.sha256, /^[a-f0-9]{64}$/);
   assert.equal(new TextDecoder().decode(zip[`files/${entry.sha256}`]), '%PDF-1.7\nbackup\n');

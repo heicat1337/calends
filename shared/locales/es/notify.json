@@ -123,5 +123,14 @@
     "endSub": "El contrato termina {when} ({date})",
     "headline": "El contrato de {name} se renueva {when}",
     "endHeadline": "El contrato de {name} termina {when}"
+  },
+  "budget": {
+    "subject": "Presupuesto de {month}",
+    "intro": "{month}: {total}",
+    "total": "gastado {spent}, quedan {left}",
+    "balanceStat": "Acumulado ({currency})",
+    "heading": "Categorías (acumulado)",
+    "row": "Gastado {spent} de {allotted}, quedan {left}",
+    "moved": "{amount} retirado"
   }
 }

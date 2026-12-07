@@ -120,5 +120,14 @@
     "endSub": "Hợp đồng kết thúc {when} ({date})",
     "headline": "Hợp đồng {name} gia hạn {when}",
     "endHeadline": "Hợp đồng {name} kết thúc {when}"
+  },
+  "budget": {
+    "subject": "Ngân sách {month}",
+    "intro": "{month}: {total}",
+    "total": "đã chi {spent}, còn {left}",
+    "balanceStat": "Tích lũy ({currency})",
+    "heading": "Danh mục (tích lũy)",
+    "row": "Đã chi {spent} / {allotted}, còn {left}",
+    "moved": "đã chuyển {amount}"
   }
 }

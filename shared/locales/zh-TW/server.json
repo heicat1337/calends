@@ -81,5 +81,24 @@
     "limited": "{host} 限流，請稍後再試",
     "rpcBlocked": "{host} 拒絕了請求（{status}）。官方公共節點不接受來自 Cloudflare Worker 的請求，請在 SOLANA_RPC_URL 設定自己的 Solana RPC 位址",
     "badInterval": "不支援的同步頻率"
+  },
+  "budget": {
+    "needCategory": "請選擇預算類別",
+    "noCategory": "沒有叫「{q}」的預算類別。現有類別：{list}",
+    "ambiguousCategory": "「{q}」對應多個類別：{list}",
+    "badAmount": "請填寫不為 0 的 {currency} 金額",
+    "badDate": "日期格式不對",
+    "needName": "請填寫類別名稱",
+    "badCurrency": "幣別無效",
+    "currencyLocked": "這個類別已經記過帳，不能再改幣別",
+    "badAmounts": "額度歷史格式不對",
+    "badMonth": "月份格式不對",
+    "needAmount": "請填寫每月額度",
+    "endBeforeStart": "最後一個月不能早於開始月份",
+    "noCategoryId": "找不到這個預算類別",
+    "categoryInUse": "這個類別已有流水或轉出，不能刪除；可以改為停止放額度。",
+    "noEntry": "找不到這筆花費",
+    "noTransfer": "找不到這筆轉出",
+    "badBackup": "備份裡的預算資料格式不對，沒有還原任何內容"
   }
 }

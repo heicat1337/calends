@@ -90,5 +90,24 @@
     "limited": "{host} drosselt Anfragen, bitte später erneut versuchen",
     "rpcBlocked": "{host} hat die Anfrage abgelehnt ({status}). Der offizielle öffentliche Endpunkt akzeptiert keine Anfragen von Cloudflare Workers; trage eine eigene Solana-RPC-URL in SOLANA_RPC_URL ein",
     "badInterval": "Nicht unterstützte Häufigkeit"
+  },
+  "budget": {
+    "needCategory": "Wähle eine Budgetkategorie",
+    "noCategory": "Keine Budgetkategorie passt zu „{q}“. Kategorien: {list}",
+    "ambiguousCategory": "„{q}“ passt zu mehreren Kategorien: {list}",
+    "badAmount": "Gib einen Betrag ungleich 0 in {currency} ein",
+    "badDate": "Ungültiges Datum",
+    "needName": "Gib einen Namen ein",
+    "badCurrency": "Ungültige Währung",
+    "currencyLocked": "Diese Kategorie hat bereits Ausgaben, die Währung lässt sich nicht ändern",
+    "badAmounts": "Ungültiger Budgetverlauf",
+    "badMonth": "Ungültiger Monat",
+    "needAmount": "Gib das Monatsbudget ein",
+    "endBeforeStart": "Der letzte Monat darf nicht vor dem Startmonat liegen",
+    "noCategoryId": "Budgetkategorie nicht gefunden",
+    "categoryInUse": "Diese Kategorie hat Buchungen. Beende stattdessen das Monatsbudget.",
+    "noEntry": "Ausgabe nicht gefunden",
+    "noTransfer": "Entnahme nicht gefunden",
+    "badBackup": "Der Budgetteil der Sicherung ist ungültig; nichts wurde wiederhergestellt"
   }
 }

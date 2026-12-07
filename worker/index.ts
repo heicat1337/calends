@@ -1,3 +1,4 @@
+import { budgetApi } from './budget.ts';
 import { cryptoApi, scheduledCrypto } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
 import { validateAvatar, validatePeopleAvatars } from '../shared/avatar.ts';
@@ -234,6 +235,11 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   // 链上收款：地址、流水、卖出记录只在登录后可读写，不进公开页和 MCP
   if (path === '/api/crypto' || path.startsWith('/api/crypto/')) {
     const res = await cryptoApi(req, env, path);
+    if (res) return res;
+  }
+  // 日常预算：只在登录后可读写，不进公开页；随 JSON 备份导出
+  if (path === '/api/budget' || path.startsWith('/api/budget/')) {
+    const res = await budgetApi(req, env, path);
     if (res) return res;
   }
   // 已登录：运行方式，设置页据此给出升级方法

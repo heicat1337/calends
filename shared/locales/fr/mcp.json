@@ -132,6 +132,12 @@
     "list_files": "Lister les fichiers",
     "get_file": "Lire un fichier",
     "upload_file": "Téléverser un fichier",
-    "update_file": "Modifier un fichier"
+    "update_file": "Modifier un fichier",
+    "get_budget": "Lire le budget",
+    "record_expense": "Enregistrer une dépense",
+    "record_budget_transfer": "Sortir l’épargne du budget"
+  },
+  "budget": {
+    "noCategories": "Aucune catégorie de budget. Créez-en une dans la page Budget."
   }
 }

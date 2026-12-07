@@ -243,6 +243,8 @@ export async function restoreLedger(
     fxDaily: Array<{ date: string; rates: Record<string, number>; source: string }>;
     /** 备份带文件元数据时整表替换；没有时现有文件保留 */
     files?: Parameters<typeof restoreFilesStmts>[1];
+    /** 同一事务里一起执行的其他整体替换（如日常预算） */
+    extra?: D1PreparedStatement[];
   },
 ): Promise<Revision> {
   validatePeopleAvatars(b.people);
@@ -258,6 +260,7 @@ export async function restoreLedger(
     ...(b.fx ? [putKvStmt(env, 'fx', b.fx)] : []),
     ...b.fxDaily.map((d) => putFxDayStmt(env, d.date, d.rates, d.source)),
     ...(b.files ? restoreFilesStmts(env, b.files) : []),
+    ...(b.extra ?? []),
   ]);
 }
 

@@ -123,5 +123,14 @@
     "endSub": "Sözleşme {when} sona erer ({date})",
     "headline": "{name} sözleşmesi {when} yenilenir",
     "endHeadline": "{name} sözleşmesi {when} sona erer"
+  },
+  "budget": {
+    "subject": "{month} bütçesi",
+    "intro": "{month}: {total}",
+    "total": "{spent} harcandı, {left} kaldı",
+    "balanceStat": "Biriken ({currency})",
+    "heading": "Kategoriler (biriken)",
+    "row": "{allotted} içinden {spent} harcandı, {left} kaldı",
+    "moved": "{amount} aktarıldı"
   }
 }

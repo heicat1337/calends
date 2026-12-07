@@ -123,5 +123,14 @@
     "endSub": "Vertrag endet {when} ({date})",
     "headline": "Vertrag von {name} verlängert sich {when}",
     "endHeadline": "Vertrag von {name} endet {when}"
+  },
+  "budget": {
+    "subject": "Budget {month}",
+    "intro": "{month}: {total}",
+    "total": "{spent} ausgegeben, {left} übrig",
+    "balanceStat": "Angespart ({currency})",
+    "heading": "Kategorien (angespart)",
+    "row": "{spent} von {allotted} ausgegeben, {left} übrig",
+    "moved": "{amount} entnommen"
   }
 }

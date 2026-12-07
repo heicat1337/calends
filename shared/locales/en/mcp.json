@@ -132,6 +132,12 @@
     "list_files": "List files",
     "get_file": "Read file",
     "upload_file": "Upload file",
-    "update_file": "Update file"
+    "update_file": "Update file",
+    "get_budget": "Read budget",
+    "record_expense": "Record expense",
+    "record_budget_transfer": "Move out budget savings"
+  },
+  "budget": {
+    "noCategories": "No budget categories yet. Create one in the Budget page first."
   }
 }

@@ -129,6 +129,12 @@
     "list_files": "文件列表",
     "get_file": "读取文件",
     "upload_file": "上传文件",
-    "update_file": "修改文件"
+    "update_file": "修改文件",
+    "get_budget": "查看预算",
+    "record_expense": "记一笔花费",
+    "record_budget_transfer": "转出预算结余"
+  },
+  "budget": {
+    "noCategories": "还没有预算类别，请先在「预算」页面建一个。"
   }
 }

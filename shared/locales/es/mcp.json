@@ -132,6 +132,12 @@
     "list_files": "Listar archivos",
     "get_file": "Leer archivo",
     "upload_file": "Subir archivo",
-    "update_file": "Editar archivo"
+    "update_file": "Editar archivo",
+    "get_budget": "Ver presupuesto",
+    "record_expense": "Registrar gasto",
+    "record_budget_transfer": "Retirar ahorro del presupuesto"
+  },
+  "budget": {
+    "noCategories": "Aún no hay categorías. Crea una en la página Presupuesto."
   }
 }

@@ -90,5 +90,24 @@
     "limited": "{host} is rate limiting, try again later",
     "rpcBlocked": "{host} refused the request ({status}). The official public endpoint does not accept requests from Cloudflare Workers; set your own Solana RPC URL in SOLANA_RPC_URL",
     "badInterval": "Unsupported sync frequency"
+  },
+  "budget": {
+    "needCategory": "Choose a budget category",
+    "noCategory": "No budget category matches \"{q}\". Categories: {list}",
+    "ambiguousCategory": "\"{q}\" matches several categories: {list}",
+    "badAmount": "Enter a non-zero amount in {currency}",
+    "badDate": "Invalid date",
+    "needName": "Enter a category name",
+    "badCurrency": "Invalid currency",
+    "currencyLocked": "This category already has expenses, so its currency can’t change",
+    "badAmounts": "Invalid budget history",
+    "badMonth": "Invalid month",
+    "needAmount": "Enter the monthly budget",
+    "endBeforeStart": "The last month can’t be before the start month",
+    "noCategoryId": "Budget category not found",
+    "categoryInUse": "This category has expenses or transfers. Stop its monthly budget instead of deleting it.",
+    "noEntry": "Expense not found",
+    "noTransfer": "Transfer not found",
+    "badBackup": "The budget section of this backup is invalid; nothing was restored"
   }
 }

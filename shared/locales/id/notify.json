@@ -120,5 +120,14 @@
     "endSub": "Kontrak berakhir {when} ({date})",
     "headline": "Kontrak {name} diperpanjang {when}",
     "endHeadline": "Kontrak {name} berakhir {when}"
+  },
+  "budget": {
+    "subject": "Anggaran {month}",
+    "intro": "{month}: {total}",
+    "total": "terpakai {spent}, sisa {left}",
+    "balanceStat": "Akumulasi ({currency})",
+    "heading": "Kategori (akumulasi)",
+    "row": "Terpakai {spent} dari {allotted}, sisa {left}",
+    "moved": "{amount} dipindahkan"
   }
 }

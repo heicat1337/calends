@@ -16,7 +16,8 @@
     "more": "Lainnya",
     "label": "Navigasi utama",
     "settings": "Pengaturan",
-    "crypto": "Kripto"
+    "crypto": "Kripto",
+    "budget": "Anggaran"
   },
   "navShort": {
     "overview": "Beranda",
@@ -33,7 +34,8 @@
     "new": "Baru",
     "theme": "Tema",
     "currency": "Valuta",
-    "crypto": "Kripto"
+    "crypto": "Kripto",
+    "budget": "Anggaran"
   },
   "login": {
     "username": "Akun",
