@@ -344,7 +344,8 @@ test('镜像：不再依赖 wrangler，探活不新起 Node，堆有上限', () 
   const file = readFileSync(new URL('../docker/Dockerfile', import.meta.url), 'utf8');
   assert.doesNotMatch(file, /wrangler|npm install/);
   assert.match(file, /--max-old-space-size=/);
-  assert.doesNotMatch(file, /CALENDS_RUNTIME/, 'Docker 的升级方式不止一种，只给文档不给命令');
+  // 本 fork 只用 compose 部署：镜像标记 docker，设置页给出 docker compose 的升级命令
+  assert.match(file, /CALENDS_RUNTIME=docker/, '设置页据此给出 docker compose 的升级命令');
   assert.match(file, /HEALTHCHECK .*CMD bash -c .*\/healthz/);
   assert.match(readFileSync(new URL('../docker/docker-compose.yml', import.meta.url), 'utf8'), /mem_limit:/);
 });

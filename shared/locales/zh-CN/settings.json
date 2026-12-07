@@ -478,7 +478,10 @@
     "howOther": "需要在部署的地方升级，这里不能直接更新。",
     "backup": "升级前先导出备份。",
     "fullNotes": "完整更新内容",
-    "allReleases": "所有版本"
+    "allReleases": "所有版本",
+    "howDocker": "在服务器上 docker-compose.yml 所在的目录运行下面的命令，会拉取新镜像并重建容器，数据卷保留。",
+    "pinnedTag": "如果 compose 里的镜像写的是固定版本号（比如 :1.88.0-heicat.1），先把它改成下面这行；改成 :latest 的话以后就不用再改：",
+    "copiedImage": "已复制镜像名"
   },
   "autobackup": {
     "title": "自动备份",

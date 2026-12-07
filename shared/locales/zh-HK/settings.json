@@ -478,7 +478,10 @@
     "howOther": "需要在部署的地方升級，這裡無法直接更新。",
     "backup": "升級前請先匯出備份。",
     "fullNotes": "完整更新內容",
-    "allReleases": "所有版本"
+    "allReleases": "所有版本",
+    "howDocker": "喺伺服器上 docker-compose.yml 所在嘅資料夾執行下面嘅指令，會拉取新映像並重建容器，資料卷保留。",
+    "pinnedTag": "如果 compose 入面嘅映像寫咗固定版本號（例如 :1.88.0-heicat.1），先改成下面呢行；改成 :latest 以後就唔使再改：",
+    "copiedImage": "已複製映像名稱"
   },
   "autobackup": {
     "title": "自動備份",

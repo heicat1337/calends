@@ -10,6 +10,11 @@ export const RELEASE_REPO = 'heicat1337/calends';
 /** 本 fork 的正式版号是「上游版本-heicat.N」：这种后缀是正式版，不当预发布 */
 export const FORK_SUFFIX = 'heicat';
 const isForkRelease = (pre: string[]) => pre.length === 2 && pre[0] === FORK_SUFFIX && /^\d+$/.test(pre[1]);
+/** 正式版：没有预发布后缀，或者是本 fork 的 -heicat.N；其他（-rc.1、开发构建）不是 */
+export function isStableVersion(input: string): boolean {
+  const v = parseVersion(input);
+  return !!v && (!v.pre.length || isForkRelease(v.pre));
+}
 export const LATEST_RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
 /** 全部版本列表：跨了几个版本升级时，中间版本的说明只能去这里看 */
 export const RELEASES_PAGE = `https://github.com/${RELEASE_REPO}/releases`;
@@ -236,7 +241,7 @@ export function parseRelease(json: unknown): ReleaseInfo | null {
   if (r.draft === true || r.prerelease === true) return null;
   if (typeof r.tag_name !== 'string' || typeof r.html_url !== 'string') return null;
   const v = parseVersion(r.tag_name);
-  if (!v || (v.pre.length && !isForkRelease(v.pre))) return null;
+  if (!v || !isStableVersion(r.tag_name)) return null;
   if (!r.html_url.startsWith(`https://github.com/${RELEASE_REPO}/releases/`)) return null;
   const info: ReleaseInfo = { version: plainVersion(r.tag_name).replace(/\+.*$/, ''), url: r.html_url };
   const notes = typeof r.body === 'string' ? releaseNotes(r.body) : [];

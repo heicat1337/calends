@@ -478,7 +478,10 @@
     "howOther": "Nâng cấp ở nơi đã triển khai Calends; không thể cập nhật từ đây.",
     "backup": "Hãy xuất bản sao lưu trước.",
     "fullNotes": "Ghi chú phát hành đầy đủ",
-    "allReleases": "Tất cả phiên bản"
+    "allReleases": "Tất cả phiên bản",
+    "howDocker": "Trên máy chủ, chạy lệnh dưới đây trong thư mục chứa docker-compose.yml. Lệnh sẽ tải image mới và tạo lại container; volume dữ liệu được giữ nguyên.",
+    "pinnedTag": "Nếu image trong compose ghi phiên bản cố định (như :1.88.0-heicat.1), hãy đổi thành dòng dưới trước; đổi thành :latest thì lần sau không cần sửa nữa:",
+    "copiedImage": "Đã sao chép tên image"
   },
   "autobackup": {
     "title": "Sao lưu tự động",

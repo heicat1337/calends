@@ -496,7 +496,10 @@
     "howOther": "Upgrade where Calends is deployed; it can't update itself from here.",
     "backup": "Export a backup first.",
     "fullNotes": "Full release notes",
-    "allReleases": "All releases"
+    "allReleases": "All releases",
+    "howDocker": "Run the command below on the server, in the folder that holds your docker-compose.yml. It pulls the new image and recreates the container; your data volume is kept.",
+    "pinnedTag": "If the image in your compose file has a fixed version (such as :1.88.0-heicat.1), change it to the line below first, or to :latest so you don’t have to edit it next time:",
+    "copiedImage": "Image name copied"
   },
   "autobackup": {
     "title": "Automatic backup",

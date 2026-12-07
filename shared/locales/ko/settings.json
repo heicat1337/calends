@@ -478,7 +478,10 @@
     "howOther": "Calends를 배포한 곳에서 업그레이드하세요. 여기서는 바로 업데이트할 수 없습니다.",
     "backup": "먼저 백업을 내보내세요.",
     "fullNotes": "전체 릴리스 노트",
-    "allReleases": "모든 릴리스"
+    "allReleases": "모든 릴리스",
+    "howDocker": "서버에서 docker-compose.yml이 있는 폴더에서 아래 명령을 실행하세요. 새 이미지를 받아 컨테이너를 다시 만들며 데이터 볼륨은 유지됩니다.",
+    "pinnedTag": "compose의 이미지가 고정 버전(예: :1.88.0-heicat.1)이면 먼저 아래 줄로 바꾸세요. :latest로 바꾸면 다음부터는 수정할 필요가 없습니다:",
+    "copiedImage": "이미지 이름을 복사했습니다"
   },
   "autobackup": {
     "title": "자동 백업",

@@ -2,11 +2,11 @@ import { useSyncExternalStore } from 'react';
 import {
   autoCheckDue,
   isNewer,
+  isStableVersion,
   LATEST_RELEASE_API,
   nextUpdateCache,
   parseRelease,
   parseUpdateCache,
-  parseVersion,
   type UpdateCache,
   UPDATE_CHECK_INTERVAL,
 } from '../../shared/version.ts';
@@ -83,8 +83,8 @@ export const checkUpdateNow = () => check(true);
  */
 export function autoCheckUpdate(interval = UPDATE_CHECK_INTERVAL, now = Date.now()) {
   if (import.meta.env.DEV) return;
-  const v = parseVersion(APP_VERSION);
-  if (!v || v.pre.length) return;
+  // 预发布和开发构建不自动检查；本 fork 的 -heicat.N 是正式版，照常检查
+  if (!isStableVersion(APP_VERSION)) return;
   // 其他标签页可能刚查过：先读本机存储里更新的结果，免得每个长开的标签各请求一次
   const stored = parseUpdateCache(readStored(KEY));
   if (stored && (!state.cache || stored.checkedAt > state.cache.checkedAt)) set({ cache: stored });
