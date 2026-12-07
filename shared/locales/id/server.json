@@ -122,7 +122,12 @@
       "summaryRow": "{category}: sisa {left}, akumulasi {balance}",
       "tgSummaryWord": "anggaran",
       "tgHelp": "Anggaran Calends terhubung.\nKirim pengeluaran seperti \"makan siang 35\" atau \"yesterday taksi 28\"; saya balas hasilnya dan baru menyimpan setelah Anda menekan Simpan. Untuk pengembalian dana, tambahkan \"refund\".\nKirim /budget untuk melihat sisa bulan ini.",
-      "tgOff": "Aktifkan dulu pencatatan Telegram di halaman Anggaran."
+      "tgOff": "Aktifkan dulu pencatatan Telegram di halaman Anggaran.",
+      "pickCategoryOf": "Pengeluaran {index} dari {count}: {amount} untuk \"{note}\". Kategori apa?",
+      "previewHead": "{count} pengeluaran pada {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: sisa {left} bulan ini, akumulasi {balance}",
+      "savedMulti": "{count} pengeluaran tersimpan."
     }
   }
 }

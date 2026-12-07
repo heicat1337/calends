@@ -127,7 +127,12 @@
       "summaryRow": "{category} : reste {left}, cumul {balance}",
       "tgSummaryWord": "budget",
       "tgHelp": "Le budget Calends est connecté.\nEnvoyez une dépense comme « déjeuner 35 » ou « yesterday taxi 28 » ; je réponds avec ce que j’ai compris et n’enregistre qu’après « Enregistrer ». Pour un remboursement, ajoutez « refund ».\n/budget affiche ce qui reste ce mois.",
-      "tgOff": "Activez d’abord la saisie Telegram dans la page Budget."
+      "tgOff": "Activez d’abord la saisie Telegram dans la page Budget.",
+      "pickCategoryOf": "Dépense {index} sur {count} : {amount} pour « {note} ». Quelle catégorie ?",
+      "previewHead": "{count} dépenses le {date} :",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category} : reste {left} ce mois, cumul {balance}",
+      "savedMulti": "{count} dépenses enregistrées."
     }
   }
 }

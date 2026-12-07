@@ -127,7 +127,12 @@
       "summaryRow": "{category}: quedan {left}, acumulado {balance}",
       "tgSummaryWord": "presupuesto",
       "tgHelp": "El presupuesto de Calends está conectado.\nEnvía un gasto como «almuerzo 35» o «yesterday taxi 28»; respondo con lo que entendí y guardo solo al pulsar Guardar. Para reembolsos añade «refund».\nEnvía /budget para ver lo que queda este mes.",
-      "tgOff": "Activa primero el registro por Telegram en Presupuesto."
+      "tgOff": "Activa primero el registro por Telegram en Presupuesto.",
+      "pickCategoryOf": "Gasto {index} de {count}: {amount} por «{note}». ¿Qué categoría?",
+      "previewHead": "{count} gastos el {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: quedan {left} este mes, acumulado {balance}",
+      "savedMulti": "Se guardaron {count} gastos."
     }
   }
 }

@@ -122,7 +122,12 @@
       "summaryRow": "{category}: {left} 남음, 누적 {balance}",
       "tgSummaryWord": "예산",
       "tgHelp": "Calends 예산에 연결되었습니다.\n“점심 35”, “yesterday 택시 28”처럼 보내면 해석 결과를 답하고 “기록”을 눌러야 저장합니다. 환불은 refund를 붙이세요.\n/budget으로 이번 달 남은 금액을 봅니다.",
-      "tgOff": "먼저 예산 페이지에서 Telegram 기록을 켜세요."
+      "tgOff": "먼저 예산 페이지에서 Telegram 기록을 켜세요.",
+      "pickCategoryOf": "{count}건 중 {index}번째: {amount}({note}) 어느 카테고리인가요?",
+      "previewHead": "{date} {count}건:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: 기록 후 {left} 남음, 누적 {balance}",
+      "savedMulti": "{count}건을 기록했습니다."
     }
   }
 }

@@ -203,3 +203,93 @@ test('Cloudflare 上标记为不支持；关键词随备份往返', async () => 
   assert.equal(backup.budget.categories.find((c) => c.name === '吃饭').keywords, '午饭, 外卖');
   assert.deepEqual(backup.budget.settings.telegram, { channelId: 'tg1', enabled: true });
 });
+
+test('一条消息几笔：快捷指令补类别后一起记下，按草稿一次撤销', async () => {
+  const { token } = (await post('/api/budget/tokens', { name: '多笔' })).body;
+  const auth = { authorization: `Bearer ${token}` };
+  const anon = { DB: env.DB, RUNTIME: 'node' };
+  const n = await count();
+  const parsed = await post('/api/budget/quick/parse', { text: '瑞幸13 午饭93' }, auth, anon);
+  assert.equal(parsed.body.needs, 'category');
+  assert.deepEqual(
+    parsed.body.items.map((x) => [x.note, x.amount, x.category]),
+    [
+      ['瑞幸', 13, null],
+      ['午饭', 93, '吃饭'],
+    ],
+  );
+  assert.equal(await count(), n);
+  const saved = await post('/api/budget/quick/record', { draft_id: parsed.body.draft_id, category: '吃饭' }, auth, anon);
+  assert.equal(saved.status, 201);
+  assert.equal(saved.body.ids.length, 2);
+  assert.match(saved.body.message, /已记下 2 笔/);
+  assert.equal(await count(), n + 2);
+  // 已确认的草稿不能再确认，也不能再改类别
+  assert.equal((await post('/api/budget/quick/record', { draft_id: parsed.body.draft_id }, auth, anon)).status, 404);
+  assert.equal((await post('/api/budget/quick/record', { draft_id: parsed.body.draft_id, category: '吃饭' }, auth, anon)).status, 404);
+  assert.equal((await post('/api/budget/quick/undo', { draft_id: parsed.body.draft_id }, auth, anon)).status, 200);
+  assert.equal(await count(), n);
+  assert.equal((await post('/api/budget/quick/undo', { draft_id: parsed.body.draft_id }, auth, anon)).status, 404);
+  // 有一笔不合法（小数位超过币种精度）：一笔都不记，草稿放回去
+  const bad = await post('/api/budget/quick/parse', { text: '午饭 12 外卖 3.456' }, auth, anon);
+  assert.equal((await post('/api/budget/quick/record', { draft_id: bad.body.draft_id }, auth, anon)).status, 400);
+  assert.equal(await count(), n);
+});
+
+test('Telegram 一条消息几笔：逐笔问类别，记下后一键撤销整批', async () => {
+  const sent = [];
+  let queue = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const method = String(input).split('/').at(-1);
+    const body = JSON.parse(init.body);
+    if (method === 'getUpdates') {
+      const out = queue;
+      queue = [];
+      return Response.json({ ok: true, result: out });
+    }
+    sent.push({ method, body });
+    return Response.json({ ok: true, result: {} });
+  };
+  const chat = { id: Number(CHAT) };
+  let uid = 100;
+  const press = async (data) => {
+    sent.length = 0;
+    queue = [{ update_id: uid++, callback_query: { id: `q${uid}`, data, message: { message_id: 9, chat } } }];
+    await pollTelegramOnce(env, { timeout: 0 });
+    return sent.find((s) => s.method === 'editMessageText')?.body;
+  };
+  try {
+    const n = await count();
+    sent.length = 0;
+    queue = [{ update_id: uid++, message: { message_id: 8, chat, text: '瑞幸13 扭扭车20 午饭42' } }];
+    await pollTelegramOnce(env, { timeout: 0 });
+    assert.match(sent[0].body.text, /第 1\/3 笔/);
+    const pick = (body, name) => body.reply_markup.inline_keyboard.flat().find((b) => b.text.includes(name)).callback_data;
+    // 第 1 笔选吃饭；第 2 笔接着问；第 3 笔有关键词，不问
+    let msg = await press(pick(sent[0].body, '吃饭'));
+    assert.match(msg.text, /第 2\/3 笔/);
+    msg = await press(pick(msg, '小玩具'));
+    assert.match(msg.text, /共 3 笔/);
+    assert.equal(await count(), n);
+    const ok = msg.reply_markup.inline_keyboard[0][0].callback_data;
+    msg = await press(ok);
+    assert.match(msg.text, /已记下 3 笔/);
+    assert.equal(await count(), n + 3);
+    const rows = (await env.DB.prepare("SELECT note, amount FROM budget_entries WHERE source = 'telegram' ORDER BY amount").all()).results;
+    assert.deepEqual(
+      rows.map((r) => [r.note, r.amount]),
+      [
+        ['瑞幸', 13],
+        ['扭扭车', 20],
+        ['午饭', 42],
+      ],
+    );
+    await press(ok);
+    assert.equal(await count(), n + 3, '再按一次不会多记');
+    await press(msg.reply_markup.inline_keyboard[0][0].callback_data);
+    assert.equal(await count(), n);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

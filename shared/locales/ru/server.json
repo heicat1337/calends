@@ -133,7 +133,12 @@
       "summaryRow": "{category}: осталось {left}, накоплено {balance}",
       "tgSummaryWord": "бюджет",
       "tgHelp": "Бюджет Calends подключён.\nОтправьте расход вроде «обед 35» или «yesterday такси 28» — я отвечу, что понял, и сохраню только после «Записать». Для возврата добавьте refund.\n/budget покажет, сколько осталось в месяце.",
-      "tgOff": "Сначала включите запись через Telegram на странице «Бюджет»."
+      "tgOff": "Сначала включите запись через Telegram на странице «Бюджет».",
+      "pickCategoryOf": "Расход {index} из {count}: {amount} за «{note}». Какая категория?",
+      "previewHead": "{count} расх. за {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: осталось {left}, накоплено {balance}",
+      "savedMulti": "Записано расходов: {count}."
     }
   }
 }

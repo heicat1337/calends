@@ -122,7 +122,12 @@
       "summaryRow": "{category}: còn {left}, tích lũy {balance}",
       "tgSummaryWord": "ngân sách",
       "tgHelp": "Đã kết nối ngân sách Calends.\nGửi khoản chi như \"bữa trưa 35\" hoặc \"yesterday taxi 28\"; tôi trả lời nội dung hiểu được và chỉ lưu khi bạn bấm Lưu. Hoàn tiền thì thêm \"refund\".\nGửi /budget để xem tháng này còn bao nhiêu.",
-      "tgOff": "Hãy bật ghi qua Telegram trên trang Ngân sách trước."
+      "tgOff": "Hãy bật ghi qua Telegram trên trang Ngân sách trước.",
+      "pickCategoryOf": "Khoản {index}/{count}: {amount} cho \"{note}\". Danh mục nào?",
+      "previewHead": "{count} khoản ngày {date}:",
+      "previewLine": "{index}. {category} {amount} / {note}",
+      "previewAfter": "{category}: còn {left} tháng này, tích lũy {balance}",
+      "savedMulti": "Đã ghi {count} khoản."
     }
   }
 }

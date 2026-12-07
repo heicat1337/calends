@@ -67,7 +67,12 @@ export function parseQuick(text: string, categories: BudgetCategory[], hints: No
     rest = rest.slice(0, pick.index) + ' ' + rest.slice(pick.index! + pick[0].length);
   }
 
-  let note = rest.replace(/[\s,，。.!！:：;；/]+/g, ' ').trim();
+  // 孤立的 + - 号（「午饭 - 35」）不进备注
+  let note = rest
+    .replace(/[\s,，。.!！:：;；/]+/g, ' ')
+    .replace(/(^|\s)[-+](?=\s|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   let categoryId: string | undefined;
   let via: CategoryVia | undefined;
   // 1. 写了类别名：取最长的那个，并从备注里去掉
@@ -104,4 +109,59 @@ export function parseQuick(text: string, categories: BudgetCategory[], hints: No
     via = 'only';
   }
   return { ...(amount !== undefined ? { amount } : {}), date, note, ...(categoryId ? { categoryId, via } : {}) };
+}
+
+/** 只是数量、不算一笔的词：「奶茶 3 杯 45元」里的「杯」 */
+const QUANTITY = /^(杯|个|份|次|件|瓶|盒|包|张|斤|位|人|只|碗|串|根|支|条|双|箱|袋|顿)+$/;
+/** 一条消息最多拆成几笔 */
+export const MAX_ITEMS = 10;
+
+/**
+ * 一条消息里记几笔：「瑞幸13 晚饭自助餐93」是两笔。按空白和标点切开，每遇到带数字的一段就结束一笔；
+ * 文字只有数量词（或没有文字）的一段并回相邻那笔，所以「奶茶 3 杯 45元」「3 杯奶茶 45」仍是一笔。
+ * 「昨天」这类日期词对整条消息的每一笔都生效。
+ */
+export function parseQuickMany(text: string, categories: BudgetCategory[], hints: NoteHint[], today: string): QuickParse[] {
+  let rest = half(text).trim();
+  let date = today;
+  for (const [re, offset] of DAY_WORDS) {
+    if (re.test(rest)) {
+      date = addDays(today, offset);
+      rest = rest.replace(re, ' ');
+      break;
+    }
+  }
+  // 千分位的英文逗号（1,280）不是分隔符
+  const chunks = rest.split(/(?:[\s，、;；]|,(?!\d{3}))+/).filter(Boolean);
+  const items: string[][] = [];
+  let open: string[] = [];
+  for (const c of chunks) {
+    open.push(c);
+    if (/\d/.test(c)) {
+      items.push(open);
+      open = [];
+    }
+  }
+  // 最后一个数字后面的文字归到最后一笔（「35 午饭」）
+  if (open.length) {
+    if (items.length) items[items.length - 1].push(...open);
+    else items.push(open);
+  }
+  const words = (parts: string[]) =>
+    parts
+      .join('')
+      .replace(/[-+]?[¥￥$€£]?\d[\d,.]*(元|块钱?|rmb|cny|usd)?/gi, '')
+      .replace(/退款|退钱|退了|refund(ed)?/gi, '')
+      .replace(/[.。!！:：/-]/g, '');
+  for (let i = 0; i < items.length;) {
+    const w = words(items[i]);
+    if (items.length > 1 && (!w || QUANTITY.test(w))) {
+      // 没有文字或只有数量词：并回前一笔，没有前一笔就并到后一笔
+      if (i > 0) items[i - 1].push(...items.splice(i, 1)[0]);
+      else items[1].unshift(...items.splice(0, 1)[0]);
+      continue;
+    }
+    i++;
+  }
+  return items.slice(0, MAX_ITEMS).map((parts) => ({ ...parseQuick(parts.join(' '), categories, hints, today), date }));
 }
