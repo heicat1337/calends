@@ -132,6 +132,8 @@
     "balanceStat": "Angespart ({currency})",
     "heading": "Kategorien (angespart)",
     "row": "{spent} von {allotted} ausgegeben, {left} übrig",
-    "moved": "{amount} entnommen"
+    "moved": "{amount} entnommen",
+    "overSubject": "{category} hat das Monatsbudget überschritten",
+    "overIntro": "{category}: {spent} von {allotted} ausgegeben, {over} drüber. Angespart: {balance}."
   }
 }

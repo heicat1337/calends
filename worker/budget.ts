@@ -13,7 +13,11 @@ import {
   validCurrency,
   validDay,
   validMonth,
+  validFixed,
+  fixedDue,
+  summarizeCategory,
   type BudgetAmount,
+  type BudgetFixed,
   type BudgetCategory,
   type BudgetEntry,
   type BudgetFlow,
@@ -31,7 +35,7 @@ import { getKv, getSettings, putKv } from './store.ts';
 
 const json = (data: unknown, status = 200) => Response.json(data, { status });
 const SETTINGS_KEY = 'budget';
-const SOURCES: BudgetSource[] = ['web', 'assistant', 'mcp', 'api', 'telegram'];
+const SOURCES: BudgetSource[] = ['web', 'assistant', 'mcp', 'api', 'telegram', 'auto'];
 const MAX_NOTE = 200;
 
 interface CategoryRow {
@@ -43,6 +47,7 @@ interface CategoryRow {
   icon: string;
   sort: number;
   keywords: string;
+  fixed: string | null;
 }
 interface EntryRow {
   id: string;
@@ -70,6 +75,7 @@ const toCategory = (r: CategoryRow): BudgetCategory => ({
   icon: r.icon,
   sort: r.sort,
   ...(r.keywords ? { keywords: r.keywords } : {}),
+  ...(r.fixed ? { fixed: JSON.parse(r.fixed) as BudgetFixed } : {}),
 });
 const toEntry = (r: EntryRow): BudgetEntry => ({
   id: r.id,
@@ -82,7 +88,7 @@ const toEntry = (r: EntryRow): BudgetEntry => ({
 const toTransfer = (r: TransferRow): BudgetTransfer => ({ id: r.id, categoryId: r.category_id, date: r.date, amount: r.amount, dest: r.dest, note: r.note });
 
 export async function loadCategories(env: Env): Promise<BudgetCategory[]> {
-  const rows = await env.DB.prepare('SELECT id, name, currency, amounts, end_month, icon, sort, keywords FROM budget_categories').all<CategoryRow>();
+  const rows = await env.DB.prepare('SELECT id, name, currency, amounts, end_month, icon, sort, keywords, fixed FROM budget_categories').all<CategoryRow>();
   return sortCategories(rows.results.map(toCategory));
 }
 
@@ -184,6 +190,8 @@ export interface CategoryInput {
   currency?: unknown;
   icon?: unknown;
   keywords?: unknown;
+  /** 固定支出：{ amount, day, note }，null 表示取消 */
+  fixed?: unknown;
   sort?: unknown;
   amounts?: unknown;
   /** 便捷写法：自 from（缺省本月）起每月 amount */
@@ -224,6 +232,25 @@ export function categoryFrom(
   }
   if (endMonth && endMonth < amounts[0].from) throw bad('endBeforeStart');
   const keywords = 'keywords' in b ? text(b.keywords, 200) : (prev?.keywords ?? '');
+  let fixed = prev?.fixed;
+  if ('fixed' in b) {
+    if (b.fixed == null) fixed = undefined;
+    else {
+      const f = b.fixed as Record<string, unknown>;
+      const amount = typeof f.amount === 'string' ? Number(f.amount) : f.amount;
+      const day = typeof f.day === 'string' ? Number(f.day) : f.day;
+      // 新开的从本月起记；改金额、日子时保留起始月和已记到的月份，不重记、不补记
+      const next = {
+        amount,
+        day,
+        note: text(f.note, MAX_NOTE),
+        since: prev?.fixed?.since ?? opts.month,
+        ...(prev?.fixed?.through ? { through: prev.fixed.through } : {}),
+      };
+      if (!validFixed(next, currency)) throw bad('badFixed', { currency });
+      fixed = next as BudgetFixed;
+    }
+  }
   const sort = typeof b.sort === 'number' && Number.isInteger(b.sort) ? b.sort : (prev?.sort ?? opts.sort);
   return {
     id: opts.id,
@@ -234,6 +261,7 @@ export function categoryFrom(
     icon: 'icon' in b ? text(b.icon, 16) : (prev?.icon ?? ''),
     sort,
     ...(keywords ? { keywords } : {}),
+    ...(fixed ? { fixed } : {}),
   };
 }
 
@@ -284,9 +312,9 @@ export function transferFrom(b: TransferInput, categories: BudgetCategory[], opt
 
 const categoryStmt = (env: Env, c: BudgetCategory) =>
   env.DB.prepare(
-    `INSERT INTO budget_categories (id, name, currency, amounts, end_month, icon, sort, keywords) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
-     ON CONFLICT(id) DO UPDATE SET name = excluded.name, currency = excluded.currency, amounts = excluded.amounts, end_month = excluded.end_month, icon = excluded.icon, sort = excluded.sort, keywords = excluded.keywords`,
-  ).bind(c.id, c.name, c.currency, JSON.stringify(c.amounts), c.endMonth ?? null, c.icon, c.sort, c.keywords ?? '');
+    `INSERT INTO budget_categories (id, name, currency, amounts, end_month, icon, sort, keywords, fixed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+     ON CONFLICT(id) DO UPDATE SET name = excluded.name, currency = excluded.currency, amounts = excluded.amounts, end_month = excluded.end_month, icon = excluded.icon, sort = excluded.sort, keywords = excluded.keywords, fixed = excluded.fixed`,
+  ).bind(c.id, c.name, c.currency, JSON.stringify(c.amounts), c.endMonth ?? null, c.icon, c.sort, c.keywords ?? '', c.fixed ? JSON.stringify(c.fixed) : null);
 const entryStmt = (env: Env, e: BudgetEntry) =>
   env.DB.prepare(
     `INSERT INTO budget_entries (id, category_id, date, amount, note, source) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
@@ -348,6 +376,8 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
     const b = await readJson<Partial<BudgetSettings>>(req);
     const next: BudgetSettings = { ...(await getBudgetSettings(env)) };
     if (typeof b.monthlyDigest === 'boolean') next.monthlyDigest = b.monthlyDigest;
+    if (typeof b.aiParse === 'boolean') next.aiParse = b.aiParse;
+    if (typeof b.overspendAlert === 'boolean') next.overspendAlert = b.overspendAlert;
     if (b.telegram === null) delete next.telegram;
     else if (b.telegram && typeof b.telegram.channelId === 'string' && typeof b.telegram.enabled === 'boolean')
       next.telegram = { channelId: b.telegram.channelId.slice(0, 40), enabled: b.telegram.enabled };
@@ -361,6 +391,8 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
     const month = monthOf(await todayOf(env));
     const c = categoryFrom(b, undefined, { id: uid(), month, used: false, sort: cats.reduce((n, x) => Math.max(n, x.sort + 1), 0) });
     await saveCategory(env, c);
+    // 设了固定支出且今天已过那一天：马上记上本月这笔
+    if (c.fixed) await runFixed(env);
     return json(c, 201);
   }
   const cm = path.match(/^\/api\/budget\/categories\/([\w-]+)$/);
@@ -371,6 +403,7 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
       const b = await readJson<CategoryInput>(req);
       const c = categoryFrom(b, prev, { id: prev.id, month: monthOf(await todayOf(env)), used: await categoryUsed(env, prev.id), sort: prev.sort });
       await saveCategory(env, c);
+      if (c.fixed) await runFixed(env);
       return json(c);
     }
     if (method === 'DELETE') {
@@ -385,6 +418,7 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
     const b = await readJson<EntryInput>(req);
     const e = entryFrom(b, await loadCategories(env), { id: uid(), today: await todayOf(env), source: 'web' });
     await saveEntry(env, e);
+    await checkOverspend(env, [e]);
     return json(e, 201);
   }
   const em = path.match(/^\/api\/budget\/entries\/([\w-]+)$/);
@@ -394,6 +428,7 @@ export async function budgetApi(req: Request, env: Env, path: string): Promise<R
     if (method === 'PATCH') {
       const e = entryFrom(await readJson<EntryInput>(req), await loadCategories(env), { id: prev.id, today: await todayOf(env), source: prev.source, prev });
       await saveEntry(env, e);
+      await checkOverspend(env, [e]);
       return json(e);
     }
     if (method === 'DELETE') {
@@ -464,6 +499,7 @@ export function parseBudgetBackup(raw: unknown): BudgetBackup {
     )
       throw fail();
     if (c.endMonth != null && !validMonth(c.endMonth)) throw fail();
+    if (c.fixed != null && !validFixed(c.fixed, c.currency)) throw fail();
     ids.add(c.id);
     return {
       id: c.id,
@@ -473,6 +509,7 @@ export function parseBudgetBackup(raw: unknown): BudgetBackup {
       ...(c.endMonth ? { endMonth: c.endMonth } : {}),
       icon: typeof c.icon === 'string' ? c.icon.slice(0, 16) : '',
       ...(typeof c.keywords === 'string' && c.keywords ? { keywords: c.keywords.slice(0, 200) } : {}),
+      ...(c.fixed ? { fixed: { ...c.fixed, note: c.fixed.note.slice(0, MAX_NOTE) } } : {}),
       sort: Number.isInteger(c.sort) ? c.sort : 0,
     };
   });
@@ -511,6 +548,8 @@ export function parseBudgetBackup(raw: unknown): BudgetBackup {
     ...DEFAULT_BUDGET_SETTINGS,
     ...(typeof b.settings?.monthlyDigest === 'boolean' ? { monthlyDigest: b.settings.monthlyDigest } : {}),
     ...(tg && typeof tg.channelId === 'string' && typeof tg.enabled === 'boolean' ? { telegram: { channelId: tg.channelId, enabled: tg.enabled } } : {}),
+    ...(typeof b.settings?.aiParse === 'boolean' ? { aiParse: b.settings.aiParse } : {}),
+    ...(typeof b.settings?.overspendAlert === 'boolean' ? { overspendAlert: b.settings.overspendAlert } : {}),
   };
   return { categories, entries, transfers, settings };
 }
@@ -568,4 +607,70 @@ export async function buildBudgetDigest(env: Env, today: string): Promise<Digest
       },
     ],
   };
+}
+
+// ---- 固定支出与超支提醒 ----
+
+/**
+ * 把到日子的固定支出记上（如每月 1 号的房租）。每个类别一个事务：记下这几笔并把「已记到的月份」往后挪，
+ * 所以重复运行不会多记，用户删掉的那笔也不会被补回来。返回记下的笔数。
+ */
+export async function runFixed(env: Env, today?: string): Promise<BudgetEntry[]> {
+  const day = today ?? (await todayOf(env));
+  const created: BudgetEntry[] = [];
+  for (const c of await loadCategories(env)) {
+    const due = fixedDue(c, day);
+    if (!due.length) continue;
+    const entries = due.map((d): BudgetEntry => ({
+      id: uid(),
+      categoryId: c.id,
+      date: d.date,
+      amount: c.fixed!.amount,
+      note: c.fixed!.note || c.name,
+      source: 'auto',
+    }));
+    const next = { ...c, fixed: { ...c.fixed!, through: due[due.length - 1].month } };
+    await env.DB.batch([...entries.map((e) => entryStmt(env, e)), categoryStmt(env, next)]);
+    created.push(...entries);
+  }
+  if (created.length) await checkOverspend(env, created);
+  return created;
+}
+
+/**
+ * 记账之后看一眼：本月花超了的类别马上通过已开启的通知渠道提醒，每个类别每月只提醒一次（去重键 budget-over:类别:月份）。
+ * 只看本月；补记以前月份的流水不提醒。提醒失败不影响记账。
+ */
+export async function checkOverspend(env: Env, entries: Array<Pick<BudgetEntry, 'categoryId' | 'date'>>): Promise<void> {
+  try {
+    const settings = await getBudgetSettings(env);
+    if (settings.overspendAlert === false) return;
+    const month = monthOf(await todayOf(env));
+    const ids = new Set(entries.filter((e) => monthOf(e.date) === month).map((e) => e.categoryId));
+    if (!ids.size) return;
+    const [categories, flows] = await Promise.all([loadCategories(env), loadFlows(env)]);
+    const { sendDigest } = await import('./notify.ts');
+    const app = { settings: await getSettings(env) } as Parameters<typeof sendDigest>[1];
+    for (const c of categories) {
+      if (!ids.has(c.id)) continue;
+      const s = summarizeCategory(c, flows, month);
+      if (s.allotted <= 0 || s.monthLeft >= 0) continue;
+      const p = {
+        category: [c.icon, c.name].filter(Boolean).join(' '),
+        spent: money(s.spent, c.currency),
+        allotted: money(s.allotted, c.currency),
+        over: money(-s.monthLeft, c.currency),
+        balance: money(s.balance, c.currency),
+      };
+      await sendDigest(env, app, {
+        key: `budget-over:${c.id}:${month}`,
+        kind: 'daily',
+        subject: t('notify.budget.overSubject', p),
+        intro: t('notify.budget.overIntro', p),
+        sections: [],
+      });
+    }
+  } catch (e) {
+    console.error('[budget overspend]', e instanceof Error ? e.message : e);
+  }
 }

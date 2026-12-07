@@ -132,7 +132,10 @@
       "previewHead": "{count} Ausgaben am {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: danach {left} übrig, {balance} angespart",
-      "savedMulti": "{count} Ausgaben gespeichert."
-    }
+      "savedMulti": "{count} Ausgaben gespeichert.",
+      "byAi": "(per KI ausgewertet, vor dem Speichern prüfen)",
+      "previewHeadDays": "{count} Ausgaben:"
+    },
+    "badFixed": "Feste Ausgabe: Betrag über 0 in {currency} und Tag 1–31 angeben"
   }
 }

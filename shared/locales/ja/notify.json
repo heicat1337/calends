@@ -129,6 +129,8 @@
     "balanceStat": "積立残高（{currency}）",
     "heading": "カテゴリ別（積立残高）",
     "row": "{allotted} のうち {spent} 支出、残り {left}",
-    "moved": "{amount} 移動"
+    "moved": "{amount} 移動",
+    "overSubject": "{category}が今月の予算を超えました",
+    "overIntro": "{category}：今月 {allotted} のうち {spent} を支出、{over} 超過。現在の積立残高は {balance}。"
   }
 }

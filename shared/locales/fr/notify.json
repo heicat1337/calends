@@ -132,6 +132,8 @@
     "balanceStat": "Cumul ({currency})",
     "heading": "Catégories (cumul)",
     "row": "{spent} sur {allotted}, reste {left}",
-    "moved": "{amount} sortis"
+    "moved": "{amount} sortis",
+    "overSubject": "{category} a dépassé le budget du mois",
+    "overIntro": "{category} : {spent} dépensés sur {allotted} ce mois, {over} de trop. Cumul actuel : {balance}."
   }
 }

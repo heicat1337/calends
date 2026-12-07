@@ -23,7 +23,8 @@
     "assistant": "qua trợ lý",
     "mcp": "qua MCP",
     "api": "qua API",
-    "telegram": "qua Telegram"
+    "telegram": "qua Telegram",
+    "auto": "cố định, tự động"
   },
   "transfers": "Đã chuyển ({count})",
   "transfersFoot": "Tiền lấy ra từ phần tích lũy của danh mục, ví dụ gửi tiết kiệm hay đầu tư. Làm giảm số dư danh mục đó.",
@@ -110,5 +111,16 @@
     "done": "Xong",
     "stepsTitle": "Cách tạo phím tắt",
     "steps": "1. Trong Phím tắt, thêm \"Yêu cầu đầu vào\" (văn bản).\n2. \"Lấy nội dung URL\": địa chỉ phân tích, phương thức POST, header Authorization = Bearer <mã>, thân JSON có trường text = Đầu vào được cung cấp.\n3. \"Lấy giá trị từ điển\" cho message, rồi \"Chọn từ menu\" với lời nhắc là message, lựa chọn Lưu và Hủy.\n4. Dưới Lưu, thêm \"Lấy nội dung URL\": địa chỉ lưu, cùng header, trường JSON draft_id = draft_id ở bước 2.\n5. Hiện message ở bước 4 dưới dạng thông báo. Đưa ra màn hình chính hoặc gọi bằng Siri.\nNếu không nhận ra danh mục, hãy thêm từ khóa cho danh mục đó."
-  }
+  },
+  "overspend": "Báo khi chi vượt",
+  "overspendFoot": "Khi một danh mục chi vượt hạn mức tháng, bạn nhận một thông báo qua các kênh đang bật, mỗi danh mục tối đa một lần mỗi tháng.",
+  "aiParse": "Dùng AI đọc tin nhắn",
+  "aiParseFoot": "Khi đã cài trợ lý AI, tin nhắn từ Telegram và Phím tắt được AI đọc trước (viết tự do, số chữ Hán, ngày tháng); nếu lỗi sẽ dùng quy tắc có sẵn. Bạn vẫn xác nhận trước khi lưu. Nội dung tin nhắn và tên danh mục được gửi tới nhà cung cấp AI bạn đã cài.",
+  "fixed": "Chi cố định hằng tháng",
+  "fixedAmount": "Số tiền mỗi tháng ({currency})",
+  "fixedDay": "Ghi vào ngày",
+  "dayOf": "Ngày {day}",
+  "fixedNotePh": "ví dụ: Tiền nhà",
+  "fixedFoot": "Tự động ghi vào ngày đó mỗi tháng, bắt đầu từ tháng này (tháng ngắn thì ghi ngày cuối). Khoản đã xóa sẽ không ghi lại.",
+  "fixedFootDone": "Đã ghi đến {month}. Tự động ghi vào ngày đó mỗi tháng; khoản đã xóa không ghi lại."
 }

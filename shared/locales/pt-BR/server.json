@@ -132,7 +132,10 @@
       "previewHead": "{count} gastos em {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: restam {left} no mês, acumulado {balance}",
-      "savedMulti": "{count} gastos salvos."
-    }
+      "savedMulti": "{count} gastos salvos.",
+      "byAi": "(lido por IA; confira antes de salvar)",
+      "previewHeadDays": "{count} gastos:"
+    },
+    "badFixed": "Gasto fixo: informe um valor acima de 0 em {currency} e um dia de 1 a 31"
   }
 }

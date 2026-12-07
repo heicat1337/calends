@@ -127,7 +127,10 @@
       "previewHead": "{date} の {count} 件：",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}：記録後の残り {left}、積立 {balance}",
-      "savedMulti": "{count} 件を記録しました。"
-    }
+      "savedMulti": "{count} 件を記録しました。",
+      "byAi": "（AI による解析。保存前に確認してください）",
+      "previewHeadDays": "{count} 件："
+    },
+    "badFixed": "固定支出：0 より大きい {currency} の金額と 1〜31 日を入力してください"
   }
 }

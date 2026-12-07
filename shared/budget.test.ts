@@ -12,6 +12,8 @@ import {
   summarizeCategory,
   validAmount,
   validAmounts,
+  dayInMonth,
+  fixedDue,
   type BudgetCategory,
 } from './budget.ts';
 
@@ -133,4 +135,22 @@ test('category lookup: id, exact name, then a unique partial match', () => {
   assert.equal(matchCategory(cats, 'fast').found?.id, 'fastfood');
   assert.equal(matchCategory(cats, 'o').found, undefined);
   assert.equal(matchCategory(cats, '').candidates.length, 0);
+});
+
+test('fixed monthly expenses: due months up to today, month-end clamp, resume after the last recorded month', () => {
+  const rent: BudgetCategory = { ...food, id: 'rent', fixed: { amount: 4000, day: 1, note: '房租', since: '2026-10' } };
+  assert.deepEqual(fixedDue(rent, '2026-12-07'), [
+    { month: '2026-10', date: '2026-10-01' },
+    { month: '2026-11', date: '2026-11-01' },
+    { month: '2026-12', date: '2026-12-01' },
+  ]);
+  // 记过 11 月：只剩 12 月；12 月的日子还没到就不记
+  assert.deepEqual(fixedDue({ ...rent, fixed: { ...rent.fixed!, through: '2026-11' } }, '2026-12-07'), [{ month: '2026-12', date: '2026-12-01' }]);
+  assert.deepEqual(fixedDue({ ...rent, fixed: { ...rent.fixed!, day: 15, through: '2026-11' } }, '2026-12-07'), []);
+  // 31 号在小月记在月底
+  assert.equal(dayInMonth('2027-02', 31), '2027-02-28');
+  assert.equal(dayInMonth('2028-02', 31), '2028-02-29');
+  // 类别停用后不再记
+  assert.deepEqual(fixedDue({ ...rent, endMonth: '2026-10' }, '2026-12-07'), [{ month: '2026-10', date: '2026-10-01' }]);
+  assert.deepEqual(fixedDue(food, '2026-12-07'), []);
 });

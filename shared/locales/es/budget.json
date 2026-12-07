@@ -23,7 +23,8 @@
     "assistant": "vía asistente",
     "mcp": "vía MCP",
     "api": "vía API",
-    "telegram": "vía Telegram"
+    "telegram": "vía Telegram",
+    "auto": "fijo, automático"
   },
   "transfers": "Retiros ({count})",
   "transfersFoot": "Dinero que sacaste de lo acumulado de una categoría, p. ej. a un ahorro o inversión. Reduce su saldo.",
@@ -110,5 +111,16 @@
     "done": "Listo",
     "stepsTitle": "Configurar el atajo",
     "steps": "1. En Atajos, añade «Solicitar entrada» (texto).\n2. «Obtener contenido de URL»: URL de análisis, método POST, cabecera Authorization = Bearer <token>, cuerpo JSON con text = Entrada proporcionada.\n3. «Obtener valor del diccionario» para message y luego «Elegir del menú» con message como texto y las opciones Guardar y Cancelar.\n4. En Guardar, otro «Obtener contenido de URL»: URL de guardado, misma cabecera, campo JSON draft_id = draft_id del paso 2.\n5. Muestra el message del paso 4 como notificación. Ponlo en la pantalla de inicio o ejecútalo con Siri.\nSi no reconoce la categoría, añádele palabras clave."
-  }
+  },
+  "overspend": "Avisar al pasarse",
+  "overspendFoot": "Si una categoría gasta más que su presupuesto del mes, recibes un aviso por tus canales activos, como mucho una vez por categoría y mes.",
+  "aiParse": "Usar IA para leer mensajes",
+  "aiParseFoot": "Con el asistente de IA configurado, la IA lee primero los mensajes de Telegram y Atajos (redacción libre, números chinos, fechas); si falla, se usan las reglas integradas. Sigues confirmando antes de guardar. El mensaje y los nombres de categoría se envían a tu proveedor de IA.",
+  "fixed": "Gasto fijo mensual",
+  "fixedAmount": "Importe mensual ({currency})",
+  "fixedDay": "Registrar el día",
+  "dayOf": "Día {day}",
+  "fixedNotePh": "p. ej. Alquiler",
+  "fixedFoot": "Se registra solo ese día cada mes desde este mes (el último día en meses más cortos). Si borras uno, no vuelve.",
+  "fixedFootDone": "Registrado hasta {month}. Se registra solo ese día cada mes; lo borrado no vuelve."
 }

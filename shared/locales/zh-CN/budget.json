@@ -23,7 +23,8 @@
     "assistant": "助手记的",
     "mcp": "MCP 记的",
     "api": "接口记的",
-    "telegram": "Telegram 记的"
+    "telegram": "Telegram 记的",
+    "auto": "固定支出自动记的"
   },
   "transfers": "转出记录（{count}）",
   "transfersFoot": "从类别结余里拿走的钱，比如存进小荷包或拿去投资。转出会减少该类别的累计结余。",
@@ -110,5 +111,16 @@
     "done": "完成",
     "stepsTitle": "快捷指令怎么搭",
     "steps": "1. 在「快捷指令」里新建，先加「要求输入」（文本）。\n2. 加「获取 URL 内容」：地址填解析地址，方法 POST，头部加 Authorization = Bearer 令牌，请求体选 JSON，加文本字段 text = 提供的输入。\n3. 加「获取词典值」取 message，再加「从菜单中选取」，提示用 message，选项为「记下」「取消」。\n4. 在「记下」下面再加「获取 URL 内容」：地址填确认地址，头部相同，JSON 字段 draft_id = 第 2 步结果里的 draft_id。\n5. 最后「显示通知」第 4 步结果里的 message。可以把快捷指令放到主屏幕，或者用 Siri 叫它。\n没认出类别时，给那个类别加上关键词就行。"
-  }
+  },
+  "overspend": "超支提醒",
+  "overspendFoot": "某个类别本月花超了，马上通过已开启的通知渠道提醒一次；每个类别每月最多提醒一次。",
+  "aiParse": "用 AI 解析一句话记账",
+  "aiParseFoot": "配置了 AI 助手时，Telegram 和快捷指令发来的消息先交给 AI 解析（随便怎么写、中文数字、日期都能认），AI 出错再按内置规则解析；照样要你确认才记账。消息内容和类别名会发给你配置的 AI 服务商。",
+  "fixed": "固定支出",
+  "fixedAmount": "每月金额（{currency}）",
+  "fixedDay": "每月几号记",
+  "dayOf": "{day} 号",
+  "fixedNotePh": "比如：房租",
+  "fixedFoot": "从本月起每月到这一天自动记一笔（小月没有这一天就记在月底）。删掉某个月那笔不会被补回来。",
+  "fixedFootDone": "已记到 {month}。每月到这一天自动记一笔，删掉某个月那笔不会被补回来。"
 }

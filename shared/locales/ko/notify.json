@@ -129,6 +129,8 @@
     "balanceStat": "누적 잔액 ({currency})",
     "heading": "카테고리별 (누적 잔액)",
     "row": "{allotted} 중 {spent} 지출, {left} 남음",
-    "moved": "{amount} 옮김"
+    "moved": "{amount} 옮김",
+    "overSubject": "{category} 이번 달 예산 초과",
+    "overIntro": "{category}: 이번 달 {allotted} 중 {spent} 지출, {over} 초과. 현재 누적 잔액 {balance}."
   }
 }

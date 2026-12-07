@@ -129,6 +129,8 @@
     "balanceStat": "Akumulasi ({currency})",
     "heading": "Kategori (akumulasi)",
     "row": "Terpakai {spent} dari {allotted}, sisa {left}",
-    "moved": "{amount} dipindahkan"
+    "moved": "{amount} dipindahkan",
+    "overSubject": "{category} melebihi anggaran bulan ini",
+    "overIntro": "{category}: terpakai {spent} dari {allotted} bulan ini, lebih {over}. Akumulasi sekarang: {balance}."
   }
 }

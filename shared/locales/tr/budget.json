@@ -23,7 +23,8 @@
     "assistant": "asistan ile",
     "mcp": "MCP ile",
     "api": "API ile",
-    "telegram": "Telegram ile"
+    "telegram": "Telegram ile",
+    "auto": "sabit, otomatik"
   },
   "transfers": "Aktarımlar ({count})",
   "transfersFoot": "Bir kategorinin birikiminden çektiğin para, örn. kumbaraya ya da yatırıma. O kategorinin bakiyesini düşürür.",
@@ -110,5 +111,16 @@
     "done": "Tamam",
     "stepsTitle": "Kestirmeyi kurma",
     "steps": "1. Kestirmeler’de \"Girdi İste\" (metin) ekleyin.\n2. \"URL İçeriğini Al\": çözümleme adresi, yöntem POST, başlık Authorization = Bearer <anahtar>, JSON gövdesinde text = Sağlanan Girdi.\n3. message için \"Sözlük Değerini Al\", ardından istem olarak message ve seçenekler Kaydet ile İptal olan \"Menüden Seç\".\n4. Kaydet altında yine \"URL İçeriğini Al\": kaydetme adresi, aynı başlık, JSON alanı draft_id = 2. adımdaki draft_id.\n5. 4. adımdaki message’ı bildirim olarak gösterin. Ana ekrana ekleyin ya da Siri ile çalıştırın.\nKategori tanınmazsa o kategoriye anahtar kelime ekleyin."
-  }
+  },
+  "overspend": "Aşımda bildir",
+  "overspendFoot": "Bir kategori bu ayın bütçesini aşınca açık bildirim kanallarına hemen bir mesaj gider; kategori başına ayda en fazla bir kez.",
+  "aiParse": "Mesajları yapay zekâyla çözümle",
+  "aiParseFoot": "Yapay zekâ asistanı kuruluysa Telegram ve Kestirmeler mesajlarını önce yapay zekâ çözümler (serbest yazım, Çince rakamlar, tarihler); başarısız olursa yerleşik kurallar kullanılır. Kaydetmeden önce yine onaylarsınız. Mesaj ve kategori adları ayarladığınız yapay zekâ sağlayıcısına gönderilir.",
+  "fixed": "Sabit aylık gider",
+  "fixedAmount": "Aylık tutar ({currency})",
+  "fixedDay": "Kayıt günü",
+  "dayOf": "{day}. gün",
+  "fixedNotePh": "örn. Kira",
+  "fixedFoot": "Bu aydan itibaren her ay o gün otomatik kaydedilir (kısa aylarda son gün). Silinen kayıt geri gelmez.",
+  "fixedFootDone": "{month} ayına kadar kaydedildi. Her ay o gün otomatik kaydedilir; silinen geri gelmez."
 }

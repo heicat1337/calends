@@ -5,6 +5,7 @@ import { uid } from '../../shared/billing.ts';
 import { t } from '../../shared/i18n.ts';
 import { drySchema, objectSchema as obj } from '../../shared/tool-schema.ts';
 import {
+  checkOverspend,
   deleteEntry,
   deleteTransfer,
   entryFrom,
@@ -130,6 +131,7 @@ export const record_expense: Tool = {
     };
     if (a.dry_run) return { dry_run: true, ...out };
     await saveEntry(env, e);
+    await checkOverspend(env, [e]);
     return out;
   },
 };

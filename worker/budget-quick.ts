@@ -9,7 +9,19 @@ import { cnDate, money } from '../shared/format.ts';
 import { t } from '../shared/i18n.ts';
 import { channelsOf, type Channel } from '../shared/types.ts';
 import { randomToken, sha256 } from './auth.ts';
-import { deleteEntry, entryFrom, findCategory, getBudgetSettings, getEntry, loadCategories, loadFlows, saveEntries, todayOf } from './budget.ts';
+import { aiParse } from './budget-ai.ts';
+import {
+  checkOverspend,
+  deleteEntry,
+  entryFrom,
+  findCategory,
+  getBudgetSettings,
+  getEntry,
+  loadCategories,
+  loadFlows,
+  saveEntries,
+  todayOf,
+} from './budget.ts';
 import type { Env } from './env.ts';
 import { HttpError, readJson } from './http.ts';
 import { applyLocale, settingsLocale, withLocaleScope } from './i18n.ts';
@@ -25,6 +37,8 @@ export interface Draft {
   text: string;
   source: 'api' | 'telegram';
   items: QuickParse[];
+  /** 这份草稿是 AI 解析的（预览里注明） */
+  ai?: boolean;
   done?: string[];
 }
 
@@ -72,7 +86,10 @@ async function loadHints(env: Env): Promise<NoteHint[]> {
 export async function draftFrom(env: Env, text: string, source: Draft['source']): Promise<{ id: string; draft: Draft; categories: BudgetCategory[] }> {
   const [categories, hints, today] = await Promise.all([loadCategories(env), loadHints(env), todayOf(env)]);
   if (!categories.length) throw new HttpError(409, t('server.budget.quick.noCategories'));
-  const draft: Draft = { items: parseQuickMany(text.slice(0, 300), categories, hints, today), text: text.slice(0, 300), source };
+  const msg = text.slice(0, 300);
+  // 先用 AI（配置了且没关时）；AI 不可用或结果不合格就按规则解析
+  const ai = await aiParse(env, msg, categories, hints, today);
+  const draft: Draft = { items: ai ?? parseQuickMany(msg, categories, hints, today), text: msg, source, ...(ai ? { ai: true } : {}) };
   return { id: await saveDraft(env, draft), draft, categories };
 }
 
@@ -105,28 +122,34 @@ async function describe(env: Env, d: Draft, categories: BudgetCategory[]): Promi
   const flows = await loadFlows(env);
   const added = d.items.map((x) => ({ categoryId: x.categoryId!, month: monthOf(x.date), spent: x.amount!, transferred: 0 }));
   const after = (c: BudgetCategory, month: string) => summarizeCategory(c, [...flows, ...added], month);
+  const byAi = d.ai ? `\n${t('server.budget.quick.byAi')}` : '';
   if (n === 1) {
     const [x] = d.items;
     const c = byId.get(x.categoryId!)!;
     const s = after(c, monthOf(x.date));
     return {
-      message: t('server.budget.quick.preview', {
-        category: label(c),
-        amount: money(x.amount!, c.currency),
-        date: cnDate(x.date, true),
-        note: x.note || '—',
-        left: money(s.monthLeft, c.currency),
-        balance: money(s.balance, c.currency),
-      }),
+      message:
+        t('server.budget.quick.preview', {
+          category: label(c),
+          amount: money(x.amount!, c.currency),
+          date: cnDate(x.date, true),
+          note: x.note || '—',
+          left: money(s.monthLeft, c.currency),
+          balance: money(s.balance, c.currency),
+        }) + byAi,
     };
   }
   const lines = d.items.map((x, i) => {
     const c = byId.get(x.categoryId!)!;
     return t('server.budget.quick.previewLine', { index: i + 1, category: label(c), amount: money(x.amount!, c.currency), note: x.note || '—' });
   });
-  return {
-    message: [t('server.budget.quick.previewHead', { count: n, date: cnDate(d.items[0].date, true) }), ...lines, ...afterLines(d, byId, after)].join('\n'),
-  };
+  // 几笔日期不同时，每行写自己的日期，标题不写日期
+  const sameDay = d.items.every((x) => x.date === d.items[0].date);
+  const head = sameDay
+    ? t('server.budget.quick.previewHead', { count: n, date: cnDate(d.items[0].date, true) })
+    : t('server.budget.quick.previewHeadDays', { count: n });
+  const body = sameDay ? lines : lines.map((l, i) => `${l} (${cnDate(d.items[i].date)})`);
+  return { message: [head, ...body, ...afterLines(d, byId, after)].join('\n') + byAi };
 }
 
 /** 每个涉及的类别一行：记完后本月剩多少、累计多少 */
@@ -158,6 +181,7 @@ async function commit(env: Env, id: string): Promise<{ entries: BudgetEntry[]; c
       entryFrom({ category: x.categoryId, amount: x.amount, date: x.date, note: x.note }, categories, { id: uid(), today, source: d.source }),
     );
     await saveEntries(env, entries);
+    await checkOverspend(env, entries);
     await saveDraft(env, { ...d, done: entries.map((e) => e.id) }, id);
     return { entries, categories };
   } catch (e) {

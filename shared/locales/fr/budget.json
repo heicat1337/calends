@@ -23,7 +23,8 @@
     "assistant": "via l’assistant",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "fixe, automatique"
   },
   "transfers": "Sorties ({count})",
   "transfersFoot": "Argent sorti du cumul d’une catégorie, vers une épargne ou un placement. Il réduit son solde.",
@@ -110,5 +111,16 @@
     "done": "Terminé",
     "stepsTitle": "Créer le raccourci",
     "steps": "1. Dans Raccourcis, ajoutez « Demander une entrée » (texte).\n2. « Obtenir le contenu de l’URL » : URL d’analyse, méthode POST, en-tête Authorization = Bearer <jeton>, corps JSON avec text = Entrée fournie.\n3. « Obtenir la valeur du dictionnaire » pour message, puis « Choisir dans le menu » avec message comme invite et les options Enregistrer et Annuler.\n4. Sous Enregistrer, un autre « Obtenir le contenu de l’URL » : URL d’enregistrement, même en-tête, champ JSON draft_id = draft_id de l’étape 2.\n5. Affichez le message de l’étape 4 en notification. Placez-le sur l’écran d’accueil ou lancez-le avec Siri.\nSi la catégorie n’est pas reconnue, ajoutez-lui des mots-clés."
-  }
+  },
+  "overspend": "Alerter en cas de dépassement",
+  "overspendFoot": "Quand une catégorie dépasse le budget du mois, vous recevez un message sur vos canaux actifs, au plus une fois par catégorie et par mois.",
+  "aiParse": "Analyser les messages avec l’IA",
+  "aiParseFoot": "Si l’assistant IA est configuré, l’IA lit d’abord les messages de Telegram et des Raccourcis (formulation libre, chiffres chinois, dates) ; en cas d’échec, les règles intégrées prennent le relais. Vous confirmez toujours avant l’enregistrement. Le message et les noms de catégories sont envoyés à votre fournisseur d’IA.",
+  "fixed": "Dépense fixe mensuelle",
+  "fixedAmount": "Montant mensuel ({currency})",
+  "fixedDay": "Enregistrer le",
+  "dayOf": "Le {day}",
+  "fixedNotePh": "p. ex. Loyer",
+  "fixedFoot": "Enregistrée automatiquement ce jour-là chaque mois à partir de ce mois (le dernier jour dans les mois plus courts). Une suppression n’est pas refaite.",
+  "fixedFootDone": "Enregistrée jusqu’à {month}. Enregistrée automatiquement ce jour-là chaque mois ; une suppression n’est pas refaite."
 }

@@ -132,6 +132,8 @@
     "balanceStat": "Saved up ({currency})",
     "heading": "Categories (saved up)",
     "row": "Spent {spent} of {allotted}, {left} left",
-    "moved": "{amount} moved out"
+    "moved": "{amount} moved out",
+    "overSubject": "{category} is over budget this month",
+    "overIntro": "{category}: spent {spent} of {allotted} this month, {over} over. Saved up now: {balance}."
   }
 }

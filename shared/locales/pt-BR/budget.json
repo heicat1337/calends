@@ -23,7 +23,8 @@
     "assistant": "via assistente",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "fixo, automático"
   },
   "transfers": "Retiradas ({count})",
   "transfersFoot": "Dinheiro retirado do acumulado de uma categoria, ex.: para poupança ou investimento. Reduz o saldo dela.",
@@ -110,5 +111,16 @@
     "done": "Concluído",
     "stepsTitle": "Montar o atalho",
     "steps": "1. Em Atalhos, adicione \"Pedir Entrada\" (texto).\n2. \"Obter Conteúdo da URL\": URL de análise, método POST, cabeçalho Authorization = Bearer <token>, corpo JSON com text = Entrada Fornecida.\n3. \"Obter Valor do Dicionário\" para message e depois \"Escolher do Menu\" com message como aviso e as opções Salvar e Cancelar.\n4. Em Salvar, outro \"Obter Conteúdo da URL\": URL de gravação, mesmo cabeçalho, campo JSON draft_id = draft_id do passo 2.\n5. Mostre o message do passo 4 como notificação. Coloque na Tela de Início ou rode com a Siri.\nSe a categoria não for reconhecida, adicione palavras-chave a ela."
-  }
+  },
+  "overspend": "Avisar ao estourar",
+  "overspendFoot": "Quando uma categoria passa do orçamento do mês, você recebe um aviso pelos canais ativos, no máximo uma vez por categoria por mês.",
+  "aiParse": "Usar IA para ler mensagens",
+  "aiParseFoot": "Com o assistente de IA configurado, a IA lê primeiro as mensagens do Telegram e dos Atalhos (texto livre, números chineses, datas); se falhar, usam-se as regras internas. Você continua confirmando antes de salvar. A mensagem e os nomes das categorias vão para o provedor de IA configurado.",
+  "fixed": "Gasto fixo mensal",
+  "fixedAmount": "Valor mensal ({currency})",
+  "fixedDay": "Registrar no dia",
+  "dayOf": "Dia {day}",
+  "fixedNotePh": "ex.: Aluguel",
+  "fixedFoot": "Registrado sozinho nesse dia todo mês a partir deste (no último dia em meses mais curtos). Um registro apagado não volta.",
+  "fixedFootDone": "Registrado até {month}. Registrado sozinho nesse dia todo mês; o que for apagado não volta."
 }
