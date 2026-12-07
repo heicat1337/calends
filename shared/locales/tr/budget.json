@@ -110,5 +110,11 @@
     "done": "Tamam",
     "stepsTitle": "Kestirmeyi kurma",
     "steps": "1. Kestirmeler’de \"Girdi İste\" (metin) ekleyin.\n2. \"URL İçeriğini Al\": çözümleme adresi, yöntem POST, başlık Authorization = Bearer <anahtar>, JSON gövdesinde text = Sağlanan Girdi.\n3. message için \"Sözlük Değerini Al\", ardından istem olarak message ve seçenekler Kaydet ile İptal olan \"Menüden Seç\".\n4. Kaydet altında yine \"URL İçeriğini Al\": kaydetme adresi, aynı başlık, JSON alanı draft_id = 2. adımdaki draft_id.\n5. 4. adımdaki message’ı bildirim olarak gösterin. Ana ekrana ekleyin ya da Siri ile çalıştırın.\nKategori tanınmazsa o kategoriye anahtar kelime ekleyin."
+  },
+  "brief": {
+    "title": "Bu ayın harcamaları",
+    "all": "Tümünü gör",
+    "empty": "Önce kategorileri oluşturun, örn. Yemek ayda 1500",
+    "recent": "Son kayıtlar"
   }
 }

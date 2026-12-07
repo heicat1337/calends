@@ -135,6 +135,6 @@
     "record_budget_transfer": "转出预算结余"
   },
   "budget": {
-    "noCategories": "还没有预算类别，请先在「预算」页面建一个。"
+    "noCategories": "还没有预算类别，请先在「记账」页面建一个。"
   }
 }

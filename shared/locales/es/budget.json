@@ -110,5 +110,11 @@
     "done": "Listo",
     "stepsTitle": "Configurar el atajo",
     "steps": "1. En Atajos, añade «Solicitar entrada» (texto).\n2. «Obtener contenido de URL»: URL de análisis, método POST, cabecera Authorization = Bearer <token>, cuerpo JSON con text = Entrada proporcionada.\n3. «Obtener valor del diccionario» para message y luego «Elegir del menú» con message como texto y las opciones Guardar y Cancelar.\n4. En Guardar, otro «Obtener contenido de URL»: URL de guardado, misma cabecera, campo JSON draft_id = draft_id del paso 2.\n5. Muestra el message del paso 4 como notificación. Ponlo en la pantalla de inicio o ejecútalo con Siri.\nSi no reconoce la categoría, añádele palabras clave."
+  },
+  "brief": {
+    "title": "Gastos del mes",
+    "all": "Ver todo",
+    "empty": "Crea tus categorías, p. ej. Comida 1500 al mes",
+    "recent": "Últimos"
   }
 }

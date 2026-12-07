@@ -101,7 +101,7 @@
     "noTransfer": "搵唔到呢筆轉出",
     "badBackup": "備份入面嘅預算資料格式唔啱，冇還原任何內容",
     "quick": {
-      "noCategories": "未有預算類別，先喺「預算」頁面建一個。",
+      "noCategories": "未有預算類別，先喺「記帳」頁面建一個。",
       "noAmount": "睇唔到金額，試吓咁寫：「午餐 35」。",
       "pickCategory": "{amount}（{note}）記入邊個類別？",
       "preview": "{category} {amount}\n{date} / {note}\n記完本月剩 {left}，累積結餘 {balance}",
@@ -118,7 +118,7 @@
       "summaryRow": "{category}：本月剩 {left}，累積 {balance}",
       "tgSummaryWord": "預算",
       "tgHelp": "Calends 預算已連線。\n發一句「午餐 35」或者「昨天 的士 28」，我會回覆解析結果，你撳「記低」先寫入；退款寫「退款 20」。\n發 /budget 或「預算」睇本月仲剩幾多。",
-      "tgOff": "先喺「預算」頁面開啟 Telegram 記帳。",
+      "tgOff": "先喺「記帳」頁面開啟 Telegram 記帳。",
       "pickCategoryOf": "第 {index}/{count} 筆：{amount}（{note}）記入邊個類別？",
       "previewHead": "{date} 共 {count} 筆：",
       "previewLine": "{index}. {category} {amount} / {note}",

@@ -110,5 +110,11 @@
     "done": "Selesai",
     "stepsTitle": "Menyiapkan pintasan",
     "steps": "1. Di Pintasan, tambahkan \"Minta Input\" (teks).\n2. \"Dapatkan Konten URL\": URL penguraian, metode POST, header Authorization = Bearer <token>, isi JSON dengan text = Input yang Diberikan.\n3. \"Dapatkan Nilai Kamus\" untuk message, lalu \"Pilih dari Menu\" dengan message sebagai petunjuk dan pilihan Simpan serta Batal.\n4. Di bawah Simpan, tambahkan \"Dapatkan Konten URL\": URL penyimpanan, header sama, kolom JSON draft_id = draft_id dari langkah 2.\n5. Tampilkan message dari langkah 4 sebagai notifikasi. Taruh di Layar Utama atau jalankan dengan Siri.\nJika kategori tidak dikenali, tambahkan kata kunci ke kategori itu."
+  },
+  "brief": {
+    "title": "Pengeluaran bulan ini",
+    "all": "Lihat semua",
+    "empty": "Buat kategori dulu, mis. Makan 1500 per bulan",
+    "recent": "Terbaru"
   }
 }

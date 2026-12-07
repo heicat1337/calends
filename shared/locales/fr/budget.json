@@ -110,5 +110,11 @@
     "done": "Terminé",
     "stepsTitle": "Créer le raccourci",
     "steps": "1. Dans Raccourcis, ajoutez « Demander une entrée » (texte).\n2. « Obtenir le contenu de l’URL » : URL d’analyse, méthode POST, en-tête Authorization = Bearer <jeton>, corps JSON avec text = Entrée fournie.\n3. « Obtenir la valeur du dictionnaire » pour message, puis « Choisir dans le menu » avec message comme invite et les options Enregistrer et Annuler.\n4. Sous Enregistrer, un autre « Obtenir le contenu de l’URL » : URL d’enregistrement, même en-tête, champ JSON draft_id = draft_id de l’étape 2.\n5. Affichez le message de l’étape 4 en notification. Placez-le sur l’écran d’accueil ou lancez-le avec Siri.\nSi la catégorie n’est pas reconnue, ajoutez-lui des mots-clés."
+  },
+  "brief": {
+    "title": "Dépenses du mois",
+    "all": "Tout voir",
+    "empty": "Créez vos catégories, p. ex. Repas 1500 par mois",
+    "recent": "Récents"
   }
 }

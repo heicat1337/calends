@@ -25,6 +25,7 @@ import { allCharges, catColor, sortValue, sumBaseOrNaN, firstStart } from '../de
 import { useMoneyPair } from '../components/MoneyPair.tsx';
 import { ChartColumnStacked, Layers, Waves } from '../components/ui-icons.tsx';
 import { usePref } from '../prefs.ts';
+import { BudgetBrief } from './BudgetBrief.tsx';
 
 type Scale = 'month' | 'year';
 const PROJ = '__proj';
@@ -41,11 +42,14 @@ export function Overview({ state, today, onOpen, onAdd }: { state: AppState; tod
         )}
       </Toolbar>
       {empty ? (
-        <div className="page fade-in">
+        <div className="page fade-in stack" style={{ gap: 20 }}>
+          {/* 以记账为主：没有订阅也先显示本月记账 */}
+          {!state.readonly && <BudgetBrief today={today} />}
           <EmptyState kind="overview" size="hero" title={t('overview.spending.empty')} />
         </div>
       ) : (
         <div className="page fade-in stack" style={{ gap: 20 }}>
+          {!state.readonly && <BudgetBrief today={today} />}
           <Statement state={state} today={today} onOpen={onOpen} />
           <ChargeTimeline state={state} today={today} onOpen={onOpen} />
           <Spending state={state} today={today} onOpen={onOpen} />

@@ -110,5 +110,11 @@
     "done": "Fertig",
     "stepsTitle": "Kurzbefehl einrichten",
     "steps": "1. In Kurzbefehle „Nach Eingabe fragen“ (Text) hinzufügen.\n2. „Inhalte von URL abrufen“: Auswerte-URL, Methode POST, Header Authorization = Bearer <Token>, JSON-Feld text = Eingabe.\n3. „Wörterbuchwert abrufen“ für message, dann „Aus Menü auswählen“ mit message als Hinweis und den Optionen Speichern und Abbrechen.\n4. Unter Speichern erneut „Inhalte von URL abrufen“: Speicher-URL, gleicher Header, JSON-Feld draft_id = draft_id aus Schritt 2.\n5. message aus Schritt 4 als Mitteilung zeigen. Auf den Home-Bildschirm legen oder per Siri starten.\nWird die Kategorie nicht erkannt, gib ihr Stichwörter."
+  },
+  "brief": {
+    "title": "Ausgaben diesen Monat",
+    "all": "Öffnen",
+    "empty": "Lege zuerst Kategorien an, z. B. Essen 1500 im Monat",
+    "recent": "Zuletzt"
   }
 }

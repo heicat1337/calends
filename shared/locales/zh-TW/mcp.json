@@ -135,6 +135,6 @@
     "record_budget_transfer": "轉出預算結餘"
   },
   "budget": {
-    "noCategories": "還沒有預算類別，請先在「預算」頁面建立。"
+    "noCategories": "還沒有預算類別，請先在「記帳」頁面建立。"
   }
 }
