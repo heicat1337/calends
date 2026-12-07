@@ -23,7 +23,8 @@
     "assistant": "어시스턴트",
     "mcp": "MCP",
     "api": "API",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "auto": "고정 지출 자동"
   },
   "transfers": "옮긴 기록 ({count})",
   "transfersFoot": "카테고리 잔액에서 꺼낸 돈(저축, 투자 등). 해당 카테고리의 누적 잔액이 줄어듭니다.",
@@ -116,5 +117,16 @@
     "all": "전체 보기",
     "empty": "먼저 가계부 카테고리를 만드세요(예: 식비 월 1500)",
     "recent": "최근 기록"
-  }
+  },
+  "overspend": "초과 지출 알림",
+  "overspendFoot": "카테고리가 이번 달 한도를 넘으면 켜 둔 알림 채널로 바로 한 번 알립니다. 카테고리별로 한 달에 한 번까지입니다.",
+  "aiParse": "AI로 메시지 해석",
+  "aiParseFoot": "AI 어시스턴트를 설정했다면 Telegram과 단축어 메시지를 먼저 AI가 해석합니다(자유로운 표현, 한자 숫자, 날짜). 실패하면 기본 규칙을 씁니다. 저장 전 확인은 그대로입니다. 메시지와 카테고리 이름이 설정한 AI 제공자에게 전송됩니다.",
+  "fixed": "고정 지출",
+  "fixedAmount": "매월 금액({currency})",
+  "fixedDay": "기록일",
+  "dayOf": "{day}일",
+  "fixedNotePh": "예: 월세",
+  "fixedFoot": "이번 달부터 매달 그날 자동으로 기록합니다(그날이 없는 달은 말일). 삭제한 건은 다시 기록되지 않습니다.",
+  "fixedFootDone": "{month}까지 기록됨. 매달 그날 자동으로 기록하며 삭제한 건은 다시 기록하지 않습니다."
 }

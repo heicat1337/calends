@@ -212,15 +212,17 @@ export function Budget({ today, baseCurrency, channels }: { today: string; baseC
 
             <Group foot={t('budget.digestFoot')}>
               <Cell label={t('budget.digest')}>
-                <Toggle
-                  checked={shown.settings.monthlyDigest}
-                  onChange={(v) =>
-                    void run(async () => {
-                      await api('/api/budget/settings', { method: 'PUT', body: JSON.stringify({ monthlyDigest: v }) });
-                      await load();
-                    })
-                  }
-                />
+                <SettingToggle settings={shown.settings} name="monthlyDigest" onSaved={load} />
+              </Cell>
+            </Group>
+            <Group foot={t('budget.overspendFoot')}>
+              <Cell label={t('budget.overspend')}>
+                <SettingToggle settings={shown.settings} name="overspendAlert" onSaved={load} />
+              </Cell>
+            </Group>
+            <Group foot={t('budget.aiParseFoot')}>
+              <Cell label={t('budget.aiParse')}>
+                <SettingToggle settings={shown.settings} name="aiParse" onSaved={load} />
               </Cell>
             </Group>
 
@@ -266,6 +268,29 @@ const totalParams = (x: { currency: string; spent: number; monthLeft: number; ba
   left: money(x.monthLeft, x.currency),
   balance: money(x.balance, x.currency),
 });
+
+/** 预算设置里的一个开关；没存过的按开处理（提醒、AI 解析缺省都开） */
+function SettingToggle({
+  settings,
+  name,
+  onSaved,
+}: {
+  settings: BudgetSettings;
+  name: 'monthlyDigest' | 'overspendAlert' | 'aiParse';
+  onSaved: () => Promise<void>;
+}) {
+  return (
+    <Toggle
+      checked={settings[name] !== false}
+      onChange={(v) =>
+        void run(async () => {
+          await api('/api/budget/settings', { method: 'PUT', body: JSON.stringify({ [name]: v }) });
+          await onSaved();
+        })
+      }
+    />
+  );
+}
 
 export function CategoryRow({ r, onClick }: { r: CategorySummary; onClick: () => void }) {
   const ccy = r.category.currency;
@@ -513,15 +538,30 @@ function CategorySheet({
   const [currency, setCurrency] = useState(category?.currency ?? baseCurrency);
   const [amount, setAmount] = useState(category ? String(allotment(category, month) || category.amounts.at(-1)!.amount) : '');
   const [from, setFrom] = useState(month);
+  const [fixedOn, setFixedOn] = useState(!!category?.fixed);
+  const [fixedAmount, setFixedAmount] = useState(category?.fixed ? String(category.fixed.amount) : '');
+  const [fixedDay, setFixedDay] = useState(category?.fixed?.day ?? 1);
+  const [fixedNote, setFixedNote] = useState(category?.fixed?.note ?? '');
+  const fixedN = parse(fixedAmount);
+  const fixedOk = !fixedOn || (fixedN != null && fixedN > 0 && roundTo(fixedN, currency) === fixedN);
   const [ended, setEnded] = useState(!!category?.endMonth);
   const [endMonth, setEndMonth] = useState(category?.endMonth ?? addMonth(month, -1));
   const n = parse(amount);
-  const ok = !!name.trim() && n != null && n >= 0 && roundTo(n, currency) === n;
+  const ok = !!name.trim() && n != null && n >= 0 && roundTo(n, currency) === n && fixedOk;
   const start = category ? startMonth(category)! : from;
   const save = () =>
     run(
       async () => {
-        const body = JSON.stringify({ name, icon, keywords, currency, amount: n, from, endMonth: ended ? endMonth : null });
+        const body = JSON.stringify({
+          name,
+          icon,
+          keywords,
+          currency,
+          amount: n,
+          from,
+          endMonth: ended ? endMonth : null,
+          fixed: fixedOn ? { amount: fixedN, day: fixedDay, note: fixedNote } : null,
+        });
         await api(category ? `/api/budget/categories/${category.id}` : '/api/budget/categories', { method: category ? 'PATCH' : 'POST', body });
         await onSaved();
         onClose();
@@ -581,6 +621,38 @@ function CategorySheet({
           <Cell label={category ? t('budget.effectiveFrom') : t('budget.startFrom')}>
             <Picker value={from} onChange={setFrom} ariaLabel={t('budget.effectiveFrom')} options={monthOptions(month, from)} search={false} />
           </Cell>
+        </Group>
+        <Group
+          foot={category?.fixed?.through ? t('budget.fixedFootDone', { month: monthLabel(category.fixed.through, { long: true }) }) : t('budget.fixedFoot')}
+        >
+          <Cell label={t('budget.fixed')}>
+            <Toggle checked={fixedOn} onChange={setFixedOn} />
+          </Cell>
+          {fixedOn && (
+            <>
+              <Cell label={t('budget.fixedAmount', { currency })}>
+                <MoneyInput
+                  ccy={currency}
+                  className="num"
+                  value={fixedAmount}
+                  placeholder="0"
+                  onChange={(e) => setFixedAmount((e.target as HTMLInputElement).value)}
+                />
+              </Cell>
+              <Cell label={t('budget.fixedDay')}>
+                <Picker
+                  value={fixedDay}
+                  onChange={setFixedDay}
+                  ariaLabel={t('budget.fixedDay')}
+                  search={false}
+                  options={Array.from({ length: 31 }, (_, i) => ({ value: i + 1, label: t('budget.dayOf', { day: i + 1 }) }))}
+                />
+              </Cell>
+              <Cell label={t('budget.note')}>
+                <input value={fixedNote} maxLength={200} placeholder={t('budget.fixedNotePh')} onChange={(e) => setFixedNote(e.target.value)} />
+              </Cell>
+            </>
+          )}
         </Group>
         {category && category.amounts.length > 1 && (
           <Group title={t('budget.history')}>

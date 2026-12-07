@@ -23,7 +23,8 @@
     "assistant": "via asisten",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "tetap, otomatis"
   },
   "transfers": "Pemindahan ({count})",
   "transfersFoot": "Uang yang diambil dari akumulasi kategori, mis. ke tabungan atau investasi. Mengurangi saldonya.",
@@ -116,5 +117,16 @@
     "all": "Lihat semua",
     "empty": "Buat kategori dulu, mis. Makan 1500 per bulan",
     "recent": "Terbaru"
-  }
+  },
+  "overspend": "Beri tahu saat melebihi",
+  "overspendFoot": "Saat kategori melebihi anggaran bulan ini, Anda menerima satu pesan lewat kanal aktif, maksimal sekali per kategori per bulan.",
+  "aiParse": "Pakai AI untuk membaca pesan",
+  "aiParseFoot": "Jika asisten AI sudah diatur, pesan dari Telegram dan Pintasan dibaca AI lebih dulu (bebas, angka Tionghoa, tanggal); jika gagal, aturan bawaan dipakai. Anda tetap mengonfirmasi sebelum disimpan. Pesan dan nama kategori dikirim ke penyedia AI Anda.",
+  "fixed": "Pengeluaran tetap bulanan",
+  "fixedAmount": "Jumlah per bulan ({currency})",
+  "fixedDay": "Catat pada",
+  "dayOf": "Tanggal {day}",
+  "fixedNotePh": "mis. Sewa",
+  "fixedFoot": "Dicatat otomatis pada hari itu setiap bulan mulai bulan ini (hari terakhir di bulan yang lebih pendek). Yang dihapus tidak dicatat ulang.",
+  "fixedFootDone": "Tercatat sampai {month}. Dicatat otomatis pada hari itu tiap bulan; yang dihapus tidak dicatat ulang."
 }

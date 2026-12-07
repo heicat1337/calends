@@ -138,6 +138,8 @@
     "balanceStat": "Накоплено ({currency})",
     "heading": "Категории (накоплено)",
     "row": "Потрачено {spent} из {allotted}, осталось {left}",
-    "moved": "выведено {amount}"
+    "moved": "выведено {amount}",
+    "overSubject": "{category}: перерасход в этом месяце",
+    "overIntro": "{category}: потрачено {spent} из {allotted}, перерасход {over}. Накоплено сейчас: {balance}."
   }
 }

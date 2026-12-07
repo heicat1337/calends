@@ -1,4 +1,4 @@
-import { budgetApi } from './budget.ts';
+import { budgetApi, runFixed } from './budget.ts';
 import { quickAdminApi, quickApi } from './budget-quick.ts';
 import { cryptoApi, scheduledCrypto } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
@@ -739,8 +739,21 @@ async function runCryptoSync(env: Env, now: number): Promise<void> {
   if (log.length) console.log('[crypto]', log.join('; '));
 }
 
+/** 到日子的固定支出；提醒文案按设置里的语言。失败只记日志，不挡后面的提醒和备份 */
+async function scheduledBudgetFixed(env: Env): Promise<void> {
+  try {
+    applyLocale(settingsLocale(await getSettings(env)));
+    const made = await runFixed(env);
+    if (made.length) console.log('[budget] fixed expenses recorded:', made.length);
+  } catch (e) {
+    console.error('[budget fixed]', e instanceof Error ? e.message : e);
+  }
+}
+
 async function handleScheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
   await ensureMigrated(env);
+  // 固定支出（如房租）先记上，随后的月度提醒和超支提醒才算得到它
+  await scheduledBudgetFixed(env);
   // 通知每刻钟检查；原有的每日维护仍只在 UTC 整点执行。
   if (new Date(controller.scheduledTime).getUTCMinutes() >= 15) {
     await scheduledNotifications(env, controller.scheduledTime);

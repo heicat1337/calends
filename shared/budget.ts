@@ -25,9 +25,23 @@ export interface BudgetCategory {
   sort: number;
   /** 一句话记账时认这个类别的词，逗号或空格分隔（如「午饭, 外卖, 奶茶」） */
   keywords?: string;
+  /** 固定支出：每月几号自动记一笔（如房租） */
+  fixed?: BudgetFixed;
 }
 
-export type BudgetSource = 'web' | 'assistant' | 'mcp' | 'api' | 'telegram';
+export interface BudgetFixed {
+  /** 每月记的金额（类别币种） */
+  amount: number;
+  /** 每月几号；那个月没有这一天（如 31 号）就记在月底 */
+  day: number;
+  note: string;
+  /** 从哪个月开始记（YYYY-MM） */
+  since: string;
+  /** 已经记过的最后一个月；之后的月份到日子才记，删掉的那笔不会被补回来 */
+  through?: string;
+}
+
+export type BudgetSource = 'web' | 'assistant' | 'mcp' | 'api' | 'telegram' | 'auto';
 
 export interface BudgetEntry {
   id: string;
@@ -56,6 +70,10 @@ export interface BudgetSettings {
   monthlyDigest: boolean;
   /** Telegram 记账：用哪个 Telegram 通知渠道的机器人收消息 */
   telegram?: { channelId: string; enabled: boolean };
+  /** 一句话记账先用 AI 解析（配置了 AI 助手时）；缺省开 */
+  aiParse?: boolean;
+  /** 某类别本月花超了就马上提醒；缺省开 */
+  overspendAlert?: boolean;
 }
 export const DEFAULT_BUDGET_SETTINGS: BudgetSettings = { monthlyDigest: true };
 
@@ -254,4 +272,42 @@ export function matchCategory(categories: BudgetCategory[], ref: string): { foun
   if (exact.length === 1) return { found: exact[0], candidates: exact };
   const fuzzy = exact.length ? exact : categories.filter((c) => c.name.toLowerCase().includes(k) || k.includes(c.name.toLowerCase()));
   return fuzzy.length === 1 ? { found: fuzzy[0], candidates: fuzzy } : { candidates: fuzzy };
+}
+
+/** 某月的第 day 天；那个月没有这一天就取月底 */
+export function dayInMonth(month: string, day: number): string {
+  const [y, m] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${month}-${String(Math.min(day, last)).padStart(2, '0')}`;
+}
+
+export function validFixed(f: unknown, ccy: string): f is BudgetFixed {
+  const x = f as BudgetFixed;
+  return (
+    !!x &&
+    typeof x === 'object' &&
+    validAmount(x.amount, ccy) &&
+    x.amount > 0 &&
+    Number.isInteger(x.day) &&
+    x.day >= 1 &&
+    x.day <= 31 &&
+    typeof x.note === 'string' &&
+    validMonth(x.since) &&
+    (x.through === undefined || validMonth(x.through))
+  );
+}
+
+/** 到今天为止该自动记、还没记的那几个月（含日期）。类别停用后的月份不记 */
+export function fixedDue(c: BudgetCategory, today: string): Array<{ month: string; date: string }> {
+  const f = c.fixed;
+  if (!f) return [];
+  const out: Array<{ month: string; date: string }> = [];
+  const current = monthOf(today);
+  for (let m = f.through ? addMonth(f.through, 1) : f.since; m <= current; m = addMonth(m, 1)) {
+    if (c.endMonth && m > c.endMonth) break;
+    const date = dayInMonth(m, f.day);
+    if (date > today) break;
+    out.push({ month: m, date });
+  }
+  return out;
 }

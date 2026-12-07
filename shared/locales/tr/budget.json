@@ -23,7 +23,8 @@
     "assistant": "asistan ile",
     "mcp": "MCP ile",
     "api": "API ile",
-    "telegram": "Telegram ile"
+    "telegram": "Telegram ile",
+    "auto": "sabit, otomatik"
   },
   "transfers": "Aktarımlar ({count})",
   "transfersFoot": "Bir kategorinin birikiminden çektiğin para, örn. kumbaraya ya da yatırıma. O kategorinin bakiyesini düşürür.",
@@ -116,5 +117,16 @@
     "all": "Tümünü gör",
     "empty": "Önce kategorileri oluşturun, örn. Yemek ayda 1500",
     "recent": "Son kayıtlar"
-  }
+  },
+  "overspend": "Aşımda bildir",
+  "overspendFoot": "Bir kategori bu ayın bütçesini aşınca açık bildirim kanallarına hemen bir mesaj gider; kategori başına ayda en fazla bir kez.",
+  "aiParse": "Mesajları yapay zekâyla çözümle",
+  "aiParseFoot": "Yapay zekâ asistanı kuruluysa Telegram ve Kestirmeler mesajlarını önce yapay zekâ çözümler (serbest yazım, Çince rakamlar, tarihler); başarısız olursa yerleşik kurallar kullanılır. Kaydetmeden önce yine onaylarsınız. Mesaj ve kategori adları ayarladığınız yapay zekâ sağlayıcısına gönderilir.",
+  "fixed": "Sabit aylık gider",
+  "fixedAmount": "Aylık tutar ({currency})",
+  "fixedDay": "Kayıt günü",
+  "dayOf": "{day}. gün",
+  "fixedNotePh": "örn. Kira",
+  "fixedFoot": "Bu aydan itibaren her ay o gün otomatik kaydedilir (kısa aylarda son gün). Silinen kayıt geri gelmez.",
+  "fixedFootDone": "{month} ayına kadar kaydedildi. Her ay o gün otomatik kaydedilir; silinen geri gelmez."
 }

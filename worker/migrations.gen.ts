@@ -122,5 +122,11 @@ export const MIGRATIONS: Array<{ name: string; statements: string[] }> = [
       "-- 一句话记账：类别关键词，以及等待确认的草稿（来自 Telegram 或快捷指令，确认后才写入 budget_entries）\nALTER TABLE budget_categories ADD COLUMN keywords TEXT NOT NULL DEFAULT ''",
       "CREATE TABLE budget_drafts (\n  id TEXT PRIMARY KEY,\n  data TEXT NOT NULL,\n  created_at INTEGER NOT NULL\n)"
     ]
+  },
+  {
+    "name": "0015_budget_fixed.sql",
+    "statements": [
+      "-- 固定支出：类别每月几号自动记一笔（如房租）。JSON：{ amount, day, note, since, through }，through 是已经记过的最后一个月\nALTER TABLE budget_categories ADD COLUMN fixed TEXT;\n"
+    ]
   }
 ];

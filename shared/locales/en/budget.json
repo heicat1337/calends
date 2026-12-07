@@ -23,7 +23,8 @@
     "assistant": "via assistant",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "fixed, automatic"
   },
   "transfers": "Moved out ({count})",
   "transfersFoot": "Money you took out of a category’s savings, e.g. into a savings pot or an investment. It lowers that category’s balance.",
@@ -116,5 +117,16 @@
     "all": "Open",
     "empty": "Set up your spending categories, e.g. Food 1500 a month",
     "recent": "Latest"
-  }
+  },
+  "overspend": "Alert when a category goes over",
+  "overspendFoot": "When a category spends more than this month’s budget, you get one message through your enabled notification channels, at most once per category per month.",
+  "aiParse": "Use AI to read messages",
+  "aiParseFoot": "When the AI assistant is set up, messages from Telegram and Shortcuts are read by AI first (free wording, Chinese numerals, dates); if it fails, the built-in rules are used. You still confirm before anything is saved. The message and your category names are sent to the AI provider you configured.",
+  "fixed": "Fixed monthly expense",
+  "fixedAmount": "Amount each month ({currency})",
+  "fixedDay": "Record on",
+  "dayOf": "Day {day}",
+  "fixedNotePh": "e.g. Rent",
+  "fixedFoot": "Recorded automatically on that day each month, starting this month (on the last day in shorter months). Deleting one doesn’t bring it back.",
+  "fixedFootDone": "Recorded through {month}. It is recorded automatically on that day each month; deleting one doesn’t bring it back."
 }

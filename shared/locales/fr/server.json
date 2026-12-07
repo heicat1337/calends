@@ -132,7 +132,10 @@
       "previewHead": "{count} dépenses le {date} :",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category} : reste {left} ce mois, cumul {balance}",
-      "savedMulti": "{count} dépenses enregistrées."
-    }
+      "savedMulti": "{count} dépenses enregistrées.",
+      "byAi": "(analysé par l’IA ; vérifiez avant d’enregistrer)",
+      "previewHeadDays": "{count} dépenses :"
+    },
+    "badFixed": "Dépense fixe : saisissez un montant supérieur à 0 en {currency} et un jour de 1 à 31"
   }
 }

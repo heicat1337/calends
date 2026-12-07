@@ -80,3 +80,22 @@ test('several expenses in one message', () => {
   assert.deepEqual(many('午饭'), [['午饭', undefined, 'food', today]]);
   assert.equal(parseQuickMany(Array.from({ length: 15 }, (_, i) => `x${i + 1}`).join(' '), cats, [], today).length, 10);
 });
+
+test('day-of-month dates apply to the items that follow', () => {
+  const many = (s: string) => parseQuickMany(s, cats, [], today).map((x) => [x.note, x.amount, x.date]);
+  assert.deepEqual(many('7号瑞幸13 晚饭自助餐93，8号宵夜 20'), [
+    ['瑞幸', 13, '2026-12-07'],
+    ['晚饭自助餐', 93, '2026-12-07'],
+    ['宵夜', 20, '2026-11-08'],
+  ]);
+  // 今天是 12 月 7 日：8 号还没到，是上个月的 8 号
+  assert.deepEqual(many('8号宵夜 20'), [['宵夜', 20, '2026-11-08']]);
+  assert.deepEqual(many('12月1日 午饭 30'), [['午饭', 30, '2026-12-01']]);
+  // 写了月份但在今天之后：去年
+  assert.deepEqual(many('12月25日 礼物 99'), [['礼物', 99, '2025-12-25']]);
+  assert.deepEqual(many('午饭 昨天 35'), [['午饭', 35, '2026-12-06']]);
+  // 不存在的日子不当日期
+  assert.equal(parseQuickMany('2月30号 午饭 30', cats, [], today)[0].date, today);
+  // 日用品里的「日」不是日期
+  assert.deepEqual(many('日用品 45'), [['日用品', 45, today]]);
+});

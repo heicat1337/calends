@@ -123,7 +123,10 @@
       "previewHead": "{date} 共 {count} 笔：",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}：记完本月剩 {left}，累计 {balance}",
-      "savedMulti": "已记下 {count} 笔。"
-    }
+      "savedMulti": "已记下 {count} 笔。",
+      "byAi": "（AI 解析，记下前请核对）",
+      "previewHeadDays": "共 {count} 笔："
+    },
+    "badFixed": "固定支出：请填写大于 0 的 {currency} 金额，日期为 1 到 31 号"
   }
 }

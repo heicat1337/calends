@@ -129,6 +129,8 @@
     "balanceStat": "Tích lũy ({currency})",
     "heading": "Danh mục (tích lũy)",
     "row": "Đã chi {spent} / {allotted}, còn {left}",
-    "moved": "đã chuyển {amount}"
+    "moved": "đã chuyển {amount}",
+    "overSubject": "{category} đã chi vượt tháng này",
+    "overIntro": "{category}: tháng này đã chi {spent} / {allotted}, vượt {over}. Tích lũy hiện tại: {balance}."
   }
 }

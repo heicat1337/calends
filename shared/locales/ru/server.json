@@ -138,7 +138,10 @@
       "previewHead": "{count} расх. за {date}:",
       "previewLine": "{index}. {category} {amount} / {note}",
       "previewAfter": "{category}: осталось {left}, накоплено {balance}",
-      "savedMulti": "Записано расходов: {count}."
-    }
+      "savedMulti": "Записано расходов: {count}.",
+      "byAi": "(разобрано ИИ, проверьте перед записью)",
+      "previewHeadDays": "Расходов: {count}:"
+    },
+    "badFixed": "Фиксированный расход: укажите сумму больше 0 в {currency} и день от 1 до 31"
   }
 }

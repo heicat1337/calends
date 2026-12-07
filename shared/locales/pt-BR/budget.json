@@ -23,7 +23,8 @@
     "assistant": "via assistente",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "fixo, automático"
   },
   "transfers": "Retiradas ({count})",
   "transfersFoot": "Dinheiro retirado do acumulado de uma categoria, ex.: para poupança ou investimento. Reduz o saldo dela.",
@@ -116,5 +117,16 @@
     "all": "Ver tudo",
     "empty": "Crie suas categorias, ex.: Comida 1500 por mês",
     "recent": "Últimos"
-  }
+  },
+  "overspend": "Avisar ao estourar",
+  "overspendFoot": "Quando uma categoria passa do orçamento do mês, você recebe um aviso pelos canais ativos, no máximo uma vez por categoria por mês.",
+  "aiParse": "Usar IA para ler mensagens",
+  "aiParseFoot": "Com o assistente de IA configurado, a IA lê primeiro as mensagens do Telegram e dos Atalhos (texto livre, números chineses, datas); se falhar, usam-se as regras internas. Você continua confirmando antes de salvar. A mensagem e os nomes das categorias vão para o provedor de IA configurado.",
+  "fixed": "Gasto fixo mensal",
+  "fixedAmount": "Valor mensal ({currency})",
+  "fixedDay": "Registrar no dia",
+  "dayOf": "Dia {day}",
+  "fixedNotePh": "ex.: Aluguel",
+  "fixedFoot": "Registrado sozinho nesse dia todo mês a partir deste (no último dia em meses mais curtos). Um registro apagado não volta.",
+  "fixedFootDone": "Registrado até {month}. Registrado sozinho nesse dia todo mês; o que for apagado não volta."
 }

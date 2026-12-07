@@ -23,7 +23,8 @@
     "assistant": "via l’assistant",
     "mcp": "via MCP",
     "api": "via API",
-    "telegram": "via Telegram"
+    "telegram": "via Telegram",
+    "auto": "fixe, automatique"
   },
   "transfers": "Sorties ({count})",
   "transfersFoot": "Argent sorti du cumul d’une catégorie, vers une épargne ou un placement. Il réduit son solde.",
@@ -116,5 +117,16 @@
     "all": "Tout voir",
     "empty": "Créez vos catégories, p. ex. Repas 1500 par mois",
     "recent": "Récents"
-  }
+  },
+  "overspend": "Alerter en cas de dépassement",
+  "overspendFoot": "Quand une catégorie dépasse le budget du mois, vous recevez un message sur vos canaux actifs, au plus une fois par catégorie et par mois.",
+  "aiParse": "Analyser les messages avec l’IA",
+  "aiParseFoot": "Si l’assistant IA est configuré, l’IA lit d’abord les messages de Telegram et des Raccourcis (formulation libre, chiffres chinois, dates) ; en cas d’échec, les règles intégrées prennent le relais. Vous confirmez toujours avant l’enregistrement. Le message et les noms de catégories sont envoyés à votre fournisseur d’IA.",
+  "fixed": "Dépense fixe mensuelle",
+  "fixedAmount": "Montant mensuel ({currency})",
+  "fixedDay": "Enregistrer le",
+  "dayOf": "Le {day}",
+  "fixedNotePh": "p. ex. Loyer",
+  "fixedFoot": "Enregistrée automatiquement ce jour-là chaque mois à partir de ce mois (le dernier jour dans les mois plus courts). Une suppression n’est pas refaite.",
+  "fixedFootDone": "Enregistrée jusqu’à {month}. Enregistrée automatiquement ce jour-là chaque mois ; une suppression n’est pas refaite."
 }
