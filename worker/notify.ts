@@ -32,6 +32,7 @@ import { channelsOf, type AppState, type PaymentMethod, type Subscription } from
 import type { Env } from './env.ts';
 import { proxyLedger } from '../shared/proxy.ts';
 import { sendTo } from './channels.ts';
+import { buildBudgetDigest } from './budget.ts';
 
 export interface Row {
   title: string;
@@ -473,7 +474,12 @@ export async function runScheduled(env: Env, state: AppState, now = Date.now()):
   const today = todayIn(state.settings.timezone, now);
   // 每 15 分钟运行：当地整点到达后的首轮发出；延迟任务允许当天补发，去重键保证每日一次。
   if (localHour(state.settings.timezone, now) < state.settings.notifyHour) return log;
-  for (const d of [buildMonthly(state, today), buildDaily(state, today)]) {
+  // 预算月报读的是预算表，读失败只记日志，不影响订阅提醒
+  const budget = await buildBudgetDigest(env, today).catch((e) => {
+    log.push(`budget: ${e instanceof Error ? e.message : String(e)}`);
+    return undefined;
+  });
+  for (const d of [buildMonthly(state, today), buildDaily(state, today), budget]) {
     if (!d) continue;
     const r = await sendDigest(env, state, d, { now });
     log.push(`${d.key}: ${r.sent ? 'sent' : r.reason}`);

@@ -129,6 +129,12 @@
     "list_files": "Daftar file",
     "get_file": "Baca file",
     "upload_file": "Unggah file",
-    "update_file": "Ubah file"
+    "update_file": "Ubah file",
+    "get_budget": "Lihat anggaran",
+    "record_expense": "Catat pengeluaran",
+    "record_budget_transfer": "Pindahkan sisa anggaran"
+  },
+  "budget": {
+    "noCategories": "Belum ada kategori anggaran. Buat dulu di halaman Anggaran."
   }
 }

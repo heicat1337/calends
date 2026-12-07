@@ -129,6 +129,12 @@
     "list_files": "Dosyaları listele",
     "get_file": "Dosyayı oku",
     "upload_file": "Dosya yükle",
-    "update_file": "Dosyayı düzenle"
+    "update_file": "Dosyayı düzenle",
+    "get_budget": "Bütçeyi oku",
+    "record_expense": "Harcama kaydet",
+    "record_budget_transfer": "Bütçe birikimini aktar"
+  },
+  "budget": {
+    "noCategories": "Henüz bütçe kategorisi yok. Önce Bütçe sayfasında oluştur."
   }
 }

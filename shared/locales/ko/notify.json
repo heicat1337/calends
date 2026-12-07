@@ -120,5 +120,14 @@
     "endSub": "계약이 {when} 만료됩니다 ({date})",
     "headline": "{name} 계약이 {when} 갱신됩니다",
     "endHeadline": "{name} 계약이 {when} 만료됩니다"
+  },
+  "budget": {
+    "subject": "{month} 예산",
+    "intro": "{month}: {total}",
+    "total": "지출 {spent}, 남음 {left}",
+    "balanceStat": "누적 잔액 ({currency})",
+    "heading": "카테고리별 (누적 잔액)",
+    "row": "{allotted} 중 {spent} 지출, {left} 남음",
+    "moved": "{amount} 옮김"
   }
 }

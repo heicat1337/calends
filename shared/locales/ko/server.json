@@ -84,5 +84,24 @@
     "txUnrelated": "이 트랜잭션은 이 주소의 잔액을 바꾸지 않습니다",
     "limited": "{host}에서 요청을 제한하고 있습니다. 잠시 후 다시 시도하세요",
     "rpcBlocked": "{host}이(가) 요청을 거부했습니다({status}). 공식 공개 엔드포인트는 Cloudflare Workers의 요청을 받지 않습니다. SOLANA_RPC_URL에 자체 Solana RPC 주소를 설정하세요"
+  },
+  "budget": {
+    "needCategory": "예산 카테고리를 선택하세요",
+    "noCategory": "\"{q}\"와 일치하는 예산 카테고리가 없습니다. 카테고리: {list}",
+    "ambiguousCategory": "\"{q}\"가 여러 카테고리와 일치합니다: {list}",
+    "badAmount": "0이 아닌 {currency} 금액을 입력하세요",
+    "badDate": "날짜가 올바르지 않습니다",
+    "needName": "카테고리 이름을 입력하세요",
+    "badCurrency": "통화가 올바르지 않습니다",
+    "currencyLocked": "지출이 있는 카테고리는 통화를 바꿀 수 없습니다",
+    "badAmounts": "한도 기록이 올바르지 않습니다",
+    "badMonth": "월이 올바르지 않습니다",
+    "needAmount": "월 한도를 입력하세요",
+    "endBeforeStart": "마지막 달은 시작 월보다 앞설 수 없습니다",
+    "noCategoryId": "예산 카테고리를 찾을 수 없습니다",
+    "categoryInUse": "지출이나 옮김 기록이 있어 삭제할 수 없습니다. 월 한도를 중지하세요.",
+    "noEntry": "지출을 찾을 수 없습니다",
+    "noTransfer": "기록을 찾을 수 없습니다",
+    "badBackup": "백업의 예산 데이터가 올바르지 않아 아무것도 복원하지 않았습니다"
   }
 }

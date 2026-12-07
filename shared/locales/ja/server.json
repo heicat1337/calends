@@ -84,5 +84,24 @@
     "txUnrelated": "このトランザクションはこのアドレスの残高を変えていません",
     "limited": "{host} がレート制限中です。しばらくしてから再試行してください",
     "rpcBlocked": "{host} がリクエストを拒否しました（{status}）。公式の公開エンドポイントは Cloudflare Workers からのリクエストを受け付けません。SOLANA_RPC_URL に独自の Solana RPC URL を設定してください"
+  },
+  "budget": {
+    "needCategory": "予算カテゴリを選んでください",
+    "noCategory": "「{q}」に一致する予算カテゴリがありません。カテゴリ：{list}",
+    "ambiguousCategory": "「{q}」は複数のカテゴリに一致します：{list}",
+    "badAmount": "0 以外の {currency} の金額を入力してください",
+    "badDate": "日付が正しくありません",
+    "needName": "カテゴリ名を入力してください",
+    "badCurrency": "通貨が正しくありません",
+    "currencyLocked": "このカテゴリには支出があるため通貨を変更できません",
+    "badAmounts": "予算の履歴が正しくありません",
+    "badMonth": "月が正しくありません",
+    "needAmount": "毎月の予算を入力してください",
+    "endBeforeStart": "最後の月は開始月より前にできません",
+    "noCategoryId": "予算カテゴリが見つかりません",
+    "categoryInUse": "このカテゴリには支出または移動があるため削除できません。毎月の予算を止めてください。",
+    "noEntry": "支出が見つかりません",
+    "noTransfer": "移動が見つかりません",
+    "badBackup": "バックアップの予算データが正しくないため、何も復元していません"
   }
 }

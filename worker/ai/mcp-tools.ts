@@ -36,6 +36,7 @@ import {
   delete_subscription,
 } from './subscription-tools.ts';
 import { fileTools } from './file-tools.ts';
+import { budgetTools } from './budget-tools.ts';
 import { get_carpool, set_share, save_share_member, remove_share_member, record_receivable } from './share-tools.ts';
 
 export const toolTitle = (name: string) => t(`mcp.tool.${name}`);
@@ -108,6 +109,7 @@ export const CATALOGUE: Tool[] = [
   record_receivable,
   paymentMethodTool,
   ...fileTools,
+  ...budgetTools,
 ];
 
 export const TOOLS: Tool[] = CATALOGUE.map((tool) => ({

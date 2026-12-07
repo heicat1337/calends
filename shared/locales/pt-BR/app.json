@@ -16,7 +16,8 @@
     "more": "Mais",
     "label": "Navegação principal",
     "settings": "Ajustes",
-    "crypto": "Cripto"
+    "crypto": "Cripto",
+    "budget": "Orçamento"
   },
   "navShort": {
     "overview": "Início",
@@ -33,7 +34,8 @@
     "new": "Nova",
     "theme": "Tema",
     "currency": "Moeda",
-    "crypto": "Cripto"
+    "crypto": "Cripto",
+    "budget": "Orçamento"
   },
   "login": {
     "username": "Conta",

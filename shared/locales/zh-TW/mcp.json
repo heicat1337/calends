@@ -129,6 +129,12 @@
     "list_files": "檔案列表",
     "get_file": "讀取檔案",
     "upload_file": "上傳檔案",
-    "update_file": "修改檔案"
+    "update_file": "修改檔案",
+    "get_budget": "查看預算",
+    "record_expense": "記一筆花費",
+    "record_budget_transfer": "轉出預算結餘"
+  },
+  "budget": {
+    "noCategories": "還沒有預算類別，請先在「預算」頁面建立。"
   }
 }

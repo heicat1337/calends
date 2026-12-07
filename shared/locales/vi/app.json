@@ -16,7 +16,8 @@
     "more": "Thêm",
     "label": "Điều hướng chính",
     "settings": "Cài đặt",
-    "crypto": "Tiền mã hóa"
+    "crypto": "Tiền mã hóa",
+    "budget": "Ngân sách"
   },
   "navShort": {
     "overview": "Tóm tắt",
@@ -33,7 +34,8 @@
     "new": "Mới",
     "theme": "Chủ đề",
     "currency": "Tiền tệ",
-    "crypto": "Crypto"
+    "crypto": "Crypto",
+    "budget": "Ngân sách"
   },
   "login": {
     "username": "Tài khoản",

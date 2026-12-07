@@ -132,6 +132,12 @@
     "list_files": "Dateien auflisten",
     "get_file": "Datei lesen",
     "upload_file": "Datei hochladen",
-    "update_file": "Datei bearbeiten"
+    "update_file": "Datei bearbeiten",
+    "get_budget": "Budget lesen",
+    "record_expense": "Ausgabe erfassen",
+    "record_budget_transfer": "Budget-Ersparnis entnehmen"
+  },
+  "budget": {
+    "noCategories": "Noch keine Budgetkategorien. Lege zuerst eine auf der Budgetseite an."
   }
 }

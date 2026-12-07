@@ -84,5 +84,24 @@
     "txUnrelated": "Giao dịch này không làm thay đổi số dư của địa chỉ này",
     "limited": "{host} đang giới hạn yêu cầu, hãy thử lại sau",
     "rpcBlocked": "{host} đã từ chối yêu cầu ({status}). Endpoint công khai chính thức không nhận yêu cầu từ Cloudflare Workers; hãy đặt URL RPC Solana của riêng bạn trong SOLANA_RPC_URL"
+  },
+  "budget": {
+    "needCategory": "Hãy chọn danh mục ngân sách",
+    "noCategory": "Không có danh mục khớp \"{q}\". Danh mục: {list}",
+    "ambiguousCategory": "\"{q}\" khớp nhiều danh mục: {list}",
+    "badAmount": "Nhập số tiền khác 0 bằng {currency}",
+    "badDate": "Ngày không hợp lệ",
+    "needName": "Nhập tên danh mục",
+    "badCurrency": "Tiền tệ không hợp lệ",
+    "currencyLocked": "Danh mục đã có khoản chi nên không đổi được tiền tệ",
+    "badAmounts": "Lịch sử hạn mức không hợp lệ",
+    "badMonth": "Tháng không hợp lệ",
+    "needAmount": "Nhập hạn mức tháng",
+    "endBeforeStart": "Tháng cuối không thể trước tháng bắt đầu",
+    "noCategoryId": "Không tìm thấy danh mục",
+    "categoryInUse": "Danh mục đã có giao dịch. Hãy dừng hạn mức thay vì xóa.",
+    "noEntry": "Không tìm thấy khoản chi",
+    "noTransfer": "Không tìm thấy lần chuyển",
+    "badBackup": "Phần ngân sách trong bản sao lưu không hợp lệ; chưa khôi phục gì"
   }
 }

@@ -129,6 +129,12 @@
     "list_files": "ファイル一覧",
     "get_file": "ファイルを読む",
     "upload_file": "ファイルをアップロード",
-    "update_file": "ファイルを編集"
+    "update_file": "ファイルを編集",
+    "get_budget": "予算を見る",
+    "record_expense": "支出を記録",
+    "record_budget_transfer": "予算残高を移す"
+  },
+  "budget": {
+    "noCategories": "予算カテゴリがありません。先に予算ページで作成してください。"
   }
 }

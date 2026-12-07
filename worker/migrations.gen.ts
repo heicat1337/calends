@@ -104,5 +104,16 @@ export const MIGRATIONS: Array<{ name: string; statements: string[] }> = [
       "CREATE INDEX crypto_txs_ts ON crypto_txs (chain, ts)",
       "CREATE TABLE crypto_sales (\n  id TEXT PRIMARY KEY,\n  chain TEXT NOT NULL,\n  ts INTEGER NOT NULL,\n  amount TEXT NOT NULL,\n  price TEXT NOT NULL,\n  fee TEXT NOT NULL DEFAULT '0',\n  note TEXT NOT NULL DEFAULT ''\n)"
     ]
+  },
+  {
+    "name": "0013_budget.sql",
+    "statements": [
+      "-- 日常预算：按类别每月放一笔额度，花费从里面扣，没花完的累计下来，攒下的钱用转出记录拿走。\n-- amounts 是额度历史 JSON：[{ \"from\": \"YYYY-MM\", \"amount\": 1500 }]，第一项的月份就是开始月份。\nCREATE TABLE budget_categories (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL,\n  currency TEXT NOT NULL,\n  amounts TEXT NOT NULL,\n  end_month TEXT,\n  icon TEXT NOT NULL DEFAULT '',\n  sort INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)",
+      "-- 花费：金额为类别币种，退款为负\nCREATE TABLE budget_entries (\n  id TEXT PRIMARY KEY,\n  category_id TEXT NOT NULL,\n  date TEXT NOT NULL,\n  amount REAL NOT NULL,\n  note TEXT NOT NULL DEFAULT '',\n  source TEXT NOT NULL DEFAULT 'web',\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)",
+      "CREATE INDEX budget_entries_cat_date ON budget_entries (category_id, date)",
+      "CREATE INDEX budget_entries_date ON budget_entries (date)",
+      "-- 转出：把信封里攒下的钱拿去小荷包、投资等；金额为类别币种，转回为负\nCREATE TABLE budget_transfers (\n  id TEXT PRIMARY KEY,\n  category_id TEXT NOT NULL,\n  date TEXT NOT NULL,\n  amount REAL NOT NULL,\n  dest TEXT NOT NULL DEFAULT '',\n  note TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)",
+      "CREATE INDEX budget_transfers_cat_date ON budget_transfers (category_id, date)"
+    ]
   }
 ];

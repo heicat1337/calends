@@ -84,5 +84,24 @@
     "txUnrelated": "Transaksi ini tidak mengubah saldo alamat ini",
     "limited": "{host} membatasi permintaan, coba lagi nanti",
     "rpcBlocked": "{host} menolak permintaan ({status}). Endpoint publik resmi tidak menerima permintaan dari Cloudflare Workers; atur URL RPC Solana Anda sendiri di SOLANA_RPC_URL"
+  },
+  "budget": {
+    "needCategory": "Pilih kategori anggaran",
+    "noCategory": "Tidak ada kategori yang cocok dengan \"{q}\". Kategori: {list}",
+    "ambiguousCategory": "\"{q}\" cocok dengan beberapa kategori: {list}",
+    "badAmount": "Masukkan jumlah bukan nol dalam {currency}",
+    "badDate": "Tanggal tidak valid",
+    "needName": "Masukkan nama kategori",
+    "badCurrency": "Mata uang tidak valid",
+    "currencyLocked": "Kategori ini sudah punya pengeluaran, mata uang tidak bisa diubah",
+    "badAmounts": "Riwayat anggaran tidak valid",
+    "badMonth": "Bulan tidak valid",
+    "needAmount": "Masukkan anggaran bulanan",
+    "endBeforeStart": "Bulan terakhir tidak boleh sebelum bulan mulai",
+    "noCategoryId": "Kategori tidak ditemukan",
+    "categoryInUse": "Kategori ini punya catatan. Hentikan anggarannya alih-alih menghapus.",
+    "noEntry": "Pengeluaran tidak ditemukan",
+    "noTransfer": "Pemindahan tidak ditemukan",
+    "badBackup": "Bagian anggaran pada cadangan tidak valid; tidak ada yang dipulihkan"
   }
 }

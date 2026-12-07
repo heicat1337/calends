@@ -129,6 +129,12 @@
     "list_files": "Danh sách tệp",
     "get_file": "Đọc tệp",
     "upload_file": "Tải tệp lên",
-    "update_file": "Sửa tệp"
+    "update_file": "Sửa tệp",
+    "get_budget": "Xem ngân sách",
+    "record_expense": "Ghi khoản chi",
+    "record_budget_transfer": "Chuyển phần dư ngân sách"
+  },
+  "budget": {
+    "noCategories": "Chưa có danh mục ngân sách. Hãy tạo trên trang Ngân sách trước."
   }
 }

@@ -123,5 +123,14 @@
     "endSub": "Contract ends {when} ({date})",
     "headline": "{name} contract renews {when}",
     "endHeadline": "{name} contract ends {when}"
+  },
+  "budget": {
+    "subject": "{month} budget",
+    "intro": "{month}: {total}",
+    "total": "spent {spent}, {left} left",
+    "balanceStat": "Saved up ({currency})",
+    "heading": "Categories (saved up)",
+    "row": "Spent {spent} of {allotted}, {left} left",
+    "moved": "{amount} moved out"
   }
 }

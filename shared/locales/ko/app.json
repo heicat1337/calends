@@ -16,7 +16,8 @@
     "more": "더보기",
     "label": "주 탐색",
     "settings": "설정",
-    "crypto": "암호화폐"
+    "crypto": "암호화폐",
+    "budget": "예산"
   },
   "navShort": {
     "overview": "개요",
@@ -33,7 +34,8 @@
     "new": "추가",
     "theme": "테마",
     "currency": "통화",
-    "crypto": "암호화폐"
+    "crypto": "암호화폐",
+    "budget": "예산"
   },
   "login": {
     "username": "계정",

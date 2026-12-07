@@ -89,5 +89,24 @@
     "txUnrelated": "Esta transação não altera o saldo deste endereço",
     "limited": "{host} está limitando as requisições, tente mais tarde",
     "rpcBlocked": "{host} recusou a requisição ({status}). O endpoint público oficial não aceita requisições de Cloudflare Workers; configure sua própria URL de RPC Solana em SOLANA_RPC_URL"
+  },
+  "budget": {
+    "needCategory": "Escolha uma categoria",
+    "noCategory": "Nenhuma categoria corresponde a \"{q}\". Categorias: {list}",
+    "ambiguousCategory": "\"{q}\" corresponde a várias categorias: {list}",
+    "badAmount": "Informe um valor diferente de 0 em {currency}",
+    "badDate": "Data inválida",
+    "needName": "Informe um nome",
+    "badCurrency": "Moeda inválida",
+    "currencyLocked": "Esta categoria já tem gastos; a moeda não pode mudar",
+    "badAmounts": "Histórico inválido",
+    "badMonth": "Mês inválido",
+    "needAmount": "Informe o orçamento mensal",
+    "endBeforeStart": "O último mês não pode ser antes do inicial",
+    "noCategoryId": "Categoria não encontrada",
+    "categoryInUse": "A categoria tem movimentos. Encerre o orçamento em vez de excluí-la.",
+    "noEntry": "Gasto não encontrado",
+    "noTransfer": "Retirada não encontrada",
+    "badBackup": "A parte de orçamento do backup é inválida; nada foi restaurado"
   }
 }

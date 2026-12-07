@@ -89,5 +89,24 @@
     "txUnrelated": "Bu işlem bu adresin bakiyesini değiştirmiyor",
     "limited": "{host} istekleri sınırlıyor, daha sonra tekrar deneyin",
     "rpcBlocked": "{host} isteği reddetti ({status}). Resmî genel uç nokta Cloudflare Workers isteklerini kabul etmiyor; SOLANA_RPC_URL içinde kendi Solana RPC adresinizi ayarlayın"
+  },
+  "budget": {
+    "needCategory": "Bir bütçe kategorisi seç",
+    "noCategory": "\"{q}\" ile eşleşen kategori yok. Kategoriler: {list}",
+    "ambiguousCategory": "\"{q}\" birden çok kategoriyle eşleşiyor: {list}",
+    "badAmount": "{currency} cinsinden sıfır olmayan bir tutar gir",
+    "badDate": "Geçersiz tarih",
+    "needName": "Bir ad gir",
+    "badCurrency": "Geçersiz para birimi",
+    "currencyLocked": "Bu kategoride harcama var, para birimi değiştirilemez",
+    "badAmounts": "Geçersiz bütçe geçmişi",
+    "badMonth": "Geçersiz ay",
+    "needAmount": "Aylık bütçeyi gir",
+    "endBeforeStart": "Son ay başlangıçtan önce olamaz",
+    "noCategoryId": "Kategori bulunamadı",
+    "categoryInUse": "Bu kategoride kayıt var. Silmek yerine aylık bütçeyi durdur.",
+    "noEntry": "Harcama bulunamadı",
+    "noTransfer": "Aktarım bulunamadı",
+    "badBackup": "Yedeğin bütçe bölümü geçersiz; hiçbir şey geri yüklenmedi"
   }
 }

@@ -16,7 +16,8 @@
     "more": "その他",
     "label": "メインナビゲーション",
     "settings": "設定",
-    "crypto": "暗号資産"
+    "crypto": "暗号資産",
+    "budget": "予算"
   },
   "navShort": {
     "overview": "概要",
@@ -33,7 +34,8 @@
     "new": "新規",
     "theme": "テーマ",
     "currency": "通貨",
-    "crypto": "暗号資産"
+    "crypto": "暗号資産",
+    "budget": "予算"
   },
   "login": {
     "username": "アカウント",

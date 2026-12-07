@@ -16,7 +16,8 @@
     "more": "更多",
     "label": "主导航",
     "settings": "设置",
-    "crypto": "链上收款"
+    "crypto": "链上收款",
+    "budget": "预算"
   },
   "navShort": {
     "overview": "概览",
@@ -33,7 +34,8 @@
     "new": "新建",
     "theme": "主题",
     "currency": "货币",
-    "crypto": "链上"
+    "crypto": "链上",
+    "budget": "预算"
   },
   "login": {
     "username": "账号",

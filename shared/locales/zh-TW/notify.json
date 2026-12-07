@@ -114,5 +114,14 @@
     "endSub": "合約{when}到期（{date}）",
     "headline": "{name} 合約{when}續約",
     "endHeadline": "{name} 合約{when}到期"
+  },
+  "budget": {
+    "subject": "{month}預算結餘",
+    "intro": "{month}：{total}",
+    "total": "花了 {spent}，剩 {left}",
+    "balanceStat": "累計結餘（{currency}）",
+    "heading": "各類別（累計結餘）",
+    "row": "花了 {spent} / {allotted}，剩 {left}",
+    "moved": "轉出 {amount}"
   }
 }

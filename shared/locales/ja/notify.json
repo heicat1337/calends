@@ -120,5 +120,14 @@
     "endSub": "契約は{when}（{date}）に満了",
     "headline": "{name}の契約が{when}に更新",
     "endHeadline": "{name}の契約が{when}に満了"
+  },
+  "budget": {
+    "subject": "{month}の予算",
+    "intro": "{month}：{total}",
+    "total": "支出 {spent}、残り {left}",
+    "balanceStat": "積立残高（{currency}）",
+    "heading": "カテゴリ別（積立残高）",
+    "row": "{allotted} のうち {spent} 支出、残り {left}",
+    "moved": "{amount} 移動"
   }
 }

@@ -16,7 +16,8 @@
     "more": "Ещё",
     "label": "Основная навигация",
     "settings": "Настройки",
-    "crypto": "Крипто"
+    "crypto": "Крипто",
+    "budget": "Бюджет"
   },
   "navShort": {
     "overview": "Обзор",
@@ -33,7 +34,8 @@
     "new": "Создать",
     "theme": "Тема",
     "currency": "Валюта",
-    "crypto": "Крипто"
+    "crypto": "Крипто",
+    "budget": "Бюджет"
   },
   "login": {
     "username": "Аккаунт",

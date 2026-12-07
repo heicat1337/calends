@@ -16,7 +16,8 @@
     "more": "Daha fazla",
     "label": "Ana gezinme",
     "settings": "Ayarlar",
-    "crypto": "Kripto"
+    "crypto": "Kripto",
+    "budget": "Bütçe"
   },
   "navShort": {
     "overview": "Özet",
@@ -33,7 +34,8 @@
     "new": "Yeni",
     "theme": "Tema",
     "currency": "Döviz",
-    "crypto": "Kripto"
+    "crypto": "Kripto",
+    "budget": "Bütçe"
   },
   "login": {
     "username": "Hesap",

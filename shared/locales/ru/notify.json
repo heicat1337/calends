@@ -129,5 +129,14 @@
     "endSub": "Договор заканчивается {when} ({date})",
     "headline": "Договор {name} продлевается {when}",
     "endHeadline": "Договор {name} заканчивается {when}"
+  },
+  "budget": {
+    "subject": "Бюджет за {month}",
+    "intro": "{month}: {total}",
+    "total": "потрачено {spent}, осталось {left}",
+    "balanceStat": "Накоплено ({currency})",
+    "heading": "Категории (накоплено)",
+    "row": "Потрачено {spent} из {allotted}, осталось {left}",
+    "moved": "выведено {amount}"
   }
 }

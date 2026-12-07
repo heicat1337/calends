@@ -123,5 +123,14 @@
     "endSub": "Le contrat prend fin {when} ({date})",
     "headline": "Le contrat {name} est reconduit {when}",
     "endHeadline": "Le contrat {name} prend fin {when}"
+  },
+  "budget": {
+    "subject": "Budget de {month}",
+    "intro": "{month} : {total}",
+    "total": "{spent} dépensés, reste {left}",
+    "balanceStat": "Cumul ({currency})",
+    "heading": "Catégories (cumul)",
+    "row": "{spent} sur {allotted}, reste {left}",
+    "moved": "{amount} sortis"
   }
 }

@@ -80,5 +80,24 @@
     "txUnrelated": "这笔交易没有改变该地址的余额",
     "limited": "{host} 限流，请稍后再试",
     "rpcBlocked": "{host} 拒绝了请求（{status}）。官方公共节点不接受来自 Cloudflare Worker 的请求，请在 SOLANA_RPC_URL 配置自己的 Solana RPC 地址"
+  },
+  "budget": {
+    "needCategory": "请选择预算类别",
+    "noCategory": "没有叫「{q}」的预算类别。现有类别：{list}",
+    "ambiguousCategory": "「{q}」对应多个类别：{list}",
+    "badAmount": "请填写不为 0 的 {currency} 金额",
+    "badDate": "日期格式不对",
+    "needName": "请填写类别名称",
+    "badCurrency": "币种无效",
+    "currencyLocked": "这个类别已经记过账，不能再改币种",
+    "badAmounts": "额度历史格式不对",
+    "badMonth": "月份格式不对",
+    "needAmount": "请填写每月额度",
+    "endBeforeStart": "最后一个月不能早于开始月份",
+    "noCategoryId": "找不到这个预算类别",
+    "categoryInUse": "这个类别已有流水或转出，不能删除；可以改为停止放额度。",
+    "noEntry": "找不到这笔花费",
+    "noTransfer": "找不到这条转出",
+    "badBackup": "备份里的预算数据格式不对，没有恢复任何内容"
   }
 }
