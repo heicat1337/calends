@@ -75,7 +75,8 @@
     "add": "記一筆（退款、補差、扣款失敗、卡上實扣…）",
     "head": {
       "service": "服務期",
-      "paid": "繳費日"
+      "paid": "繳費日",
+      "original": "原幣金額"
     },
     "to": "至 {date}"
   },
@@ -240,6 +241,7 @@
     "since": "自 {date}"
   },
   "settlement": {
+    "allocationPending": "{date} 的付款中有 {amount} 超出自動排程範圍，暫待分配。",
     "due": "待繳",
     "overdue": "逾期",
     "partial": "部分已繳",

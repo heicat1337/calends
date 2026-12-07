@@ -78,7 +78,8 @@
     "add": "Add a record (refund, adjustment, failed charge, card amount…)",
     "head": {
       "service": "Service period",
-      "paid": "Paid on"
+      "paid": "Paid on",
+      "original": "Original charge"
     },
     "to": "Until {date}"
   },
@@ -264,6 +265,7 @@
     "since": "Since {date}"
   },
   "settlement": {
+    "allocationPending": "{amount} of the payment on {date} is awaiting allocation because it exceeds the billing schedule’s calculation range.",
     "due": "Due",
     "overdue": "Overdue",
     "partial": "Partly paid",
