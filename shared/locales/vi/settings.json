@@ -509,5 +509,28 @@
     "remove": "Gỡ bỏ",
     "removed": "Đã gỡ sao lưu tự động",
     "done": "Đã sao lưu"
+  },
+  "toki": {
+    "title": "Nhắc việc Toki",
+    "foot": "Gia hạn và hết hạn dùng thử trong 3 ngày tới được gửi một lần thành việc cần làm trong Toki. Bạn đăng nhập Toki một lần trên trình duyệt; Calends giữ kết nối trên máy chủ.",
+    "connect": "Kết nối Toki",
+    "connected": "Đã kết nối Toki",
+    "connectFailed": "Không kết nối được Toki, lý do ở bên dưới",
+    "enable": "Gửi tới Toki",
+    "syncNow": "Gửi ngay",
+    "synced": "Đã gửi {count}",
+    "syncFailed": "{count} lỗi, xem bên dưới",
+    "reloadTools": "Đọc lại công cụ của Toki",
+    "noTool": "Đã kết nối nhưng không nhận ra công cụ tạo việc cần làm nên sẽ không gửi. Công cụ của Toki: {tools}",
+    "error": "Lỗi lúc {at}: {error}",
+    "ok": "Đã kết nối; việc cần làm được tạo bằng công cụ {tool} của Toki. Gia hạn và hết hạn dùng thử trong 3 ngày tới được gửi mỗi việc một lần.",
+    "sent": "Đã gửi",
+    "failed": "Lỗi ({count} lần thử)",
+    "disconnect": "Ngắt kết nối",
+    "disconnectHint": "Dừng gửi và xóa quyền Toki đã lưu; việc cần làm đã có trong Toki vẫn giữ",
+    "kind": {
+      "renew": "{name} gia hạn {date}",
+      "trial": "{name} hết hạn dùng thử {date}"
+    }
   }
 }

@@ -509,5 +509,28 @@
     "remove": "移除",
     "removed": "已移除自动备份",
     "done": "已备份"
+  },
+  "toki": {
+    "title": "Toki 提醒",
+    "foot": "3 天内要续费和试用到期的订阅会推成 Toki 里的待办，每件事只推一次。在浏览器里登录 Toki 授权一次，之后由 Calends 在服务器上保持连接。",
+    "connect": "连接 Toki",
+    "connected": "已连接 Toki",
+    "connectFailed": "连接 Toki 失败，原因见下方",
+    "enable": "推送到 Toki",
+    "syncNow": "立即推送",
+    "synced": "推送了 {count} 件",
+    "syncFailed": "{count} 件推送失败，见下方",
+    "reloadTools": "重新读取 Toki 的工具",
+    "noTool": "已连接，但没认出 Toki 里创建待办的工具，所以不会推送。Toki 提供的工具：{tools}",
+    "error": "{at} 出错：{error}",
+    "ok": "已连接，用 Toki 的 {tool} 工具建待办。3 天内的续费和试用到期每件推一次。",
+    "sent": "已推送",
+    "failed": "失败（试了 {count} 次）",
+    "disconnect": "断开",
+    "disconnectHint": "停止推送并删除保存的 Toki 授权；已经推到 Toki 的待办不受影响",
+    "kind": {
+      "renew": "{name} {date} 续费",
+      "trial": "{name} {date} 试用到期"
+    }
   }
 }

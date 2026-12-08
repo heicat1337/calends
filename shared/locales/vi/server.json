@@ -132,5 +132,16 @@
       "previewHeadDays": "{count} khoản:"
     },
     "badFixed": "Chi cố định: nhập số tiền lớn hơn 0 bằng {currency} và ngày từ 1 đến 31"
+  },
+  "toki": {
+    "noSite": "Không biết địa chỉ trang này; hãy mở Calends bằng địa chỉ công khai rồi thử lại",
+    "badState": "Đăng nhập Toki đã hết hạn hoặc không khớp; hãy kết nối lại",
+    "notConnected": "Chưa kết nối Toki",
+    "expired": "Quyền Toki đã hết hạn; hãy ngắt rồi kết nối lại",
+    "noTodoTool": "Không nhận ra công cụ tạo việc cần làm trong Toki",
+    "renewTitle": "{name} gia hạn {date}: {amount}",
+    "trialTitle": "{name} hết dùng thử {date}, sau đó {amount}",
+    "notes": "Từ Calends: {url}",
+    "someFailed": "Chưa tạo được {count} việc; sẽ thử lại ở lần chạy sau"
   }
 }

@@ -132,5 +132,16 @@
       "previewHeadDays": "{count} pengeluaran:"
     },
     "badFixed": "Pengeluaran tetap: isi jumlah di atas 0 dalam {currency} dan tanggal 1–31"
+  },
+  "toki": {
+    "noSite": "Alamat situs tidak diketahui; buka Calends lewat alamat publiknya lalu coba lagi",
+    "badState": "Masuk Toki kedaluwarsa atau tidak cocok; hubungkan lagi",
+    "notConnected": "Toki belum terhubung",
+    "expired": "Akses Toki kedaluwarsa; putuskan lalu hubungkan lagi",
+    "noTodoTool": "Alat pembuat tugas di Toki tidak dikenali",
+    "renewTitle": "{name} diperpanjang {date}: {amount}",
+    "trialTitle": "Uji coba {name} berakhir {date}, lalu {amount}",
+    "notes": "Dari Calends: {url}",
+    "someFailed": "{count} tugas gagal dibuat; dicoba lagi di putaran berikutnya"
   }
 }

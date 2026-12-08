@@ -128,5 +128,16 @@
       "previewHeadDays": "共 {count} 筆："
     },
     "badFixed": "固定支出：請填寫大於 0 的 {currency} 金額，日期為 1 到 31 號"
+  },
+  "toki": {
+    "noSite": "不知道本站的存取網址，請用對外的網址開啟 Calends 後再試",
+    "badState": "Toki 授權已過期或對不上，請重新連接",
+    "notConnected": "還沒有連接 Toki",
+    "expired": "Toki 授權已失效，請中斷後重新連接",
+    "noTodoTool": "沒認出 Toki 裡建立待辦的工具",
+    "renewTitle": "{name} {date} 續費 {amount}",
+    "trialTitle": "{name} 試用 {date} 到期，之後 {amount}",
+    "notes": "來自 Calends：{url}",
+    "someFailed": "{count} 件待辦沒建成，下一輪會再試"
   }
 }

@@ -137,5 +137,16 @@
       "previewHeadDays": "{count} gastos:"
     },
     "badFixed": "Gasto fijo: indica un importe mayor que 0 en {currency} y un día del 1 al 31"
+  },
+  "toki": {
+    "noSite": "No se sabe la dirección de este sitio; abre Calends en su dirección pública y vuelve a intentarlo",
+    "badState": "El inicio de sesión de Toki caducó o no coincide; vuelve a conectar",
+    "notConnected": "Toki no está conectado",
+    "expired": "El acceso a Toki caducó; desconecta y vuelve a conectar",
+    "noTodoTool": "No se reconoció una herramienta de Toki para crear tareas",
+    "renewTitle": "{name} se renueva el {date}: {amount}",
+    "trialTitle": "{name}: la prueba termina el {date}, luego {amount}",
+    "notes": "Desde Calends: {url}",
+    "someFailed": "No se pudieron crear {count} tareas; se reintentará en la próxima ejecución"
   }
 }

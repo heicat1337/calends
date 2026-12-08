@@ -137,5 +137,16 @@
       "previewHeadDays": "{count} Ausgaben:"
     },
     "badFixed": "Feste Ausgabe: Betrag über 0 in {currency} und Tag 1–31 angeben"
+  },
+  "toki": {
+    "noSite": "Die Adresse dieser Seite ist unbekannt; öffne Calends unter der öffentlichen Adresse und versuch es erneut",
+    "badState": "Die Toki-Anmeldung ist abgelaufen oder passt nicht; verbinde erneut",
+    "notConnected": "Toki ist nicht verbunden",
+    "expired": "Der Toki-Zugriff ist abgelaufen; trennen und neu verbinden",
+    "noTodoTool": "Kein Werkzeug zum Anlegen von Aufgaben in Toki erkannt",
+    "renewTitle": "{name} verlängert am {date}: {amount}",
+    "trialTitle": "{name}: Testende {date}, danach {amount}",
+    "notes": "Von Calends: {url}",
+    "someFailed": "{count} Aufgaben konnten nicht angelegt werden; nächster Lauf versucht es erneut"
   }
 }

@@ -528,5 +528,28 @@
     "remove": "Kaldır",
     "removed": "Otomatik yedekleme kaldırıldı",
     "done": "Yedeklendi"
+  },
+  "toki": {
+    "title": "Toki hatırlatmaları",
+    "foot": "Önümüzdeki 3 gündeki yenilemeler ve deneme bitişleri Toki’ye birer kez görev olarak gönderilir. Toki’ye tarayıcıda bir kez giriş yaparsınız; erişimi Calends sunucuda tutar.",
+    "connect": "Toki’yi bağla",
+    "connected": "Toki bağlandı",
+    "connectFailed": "Toki bağlanamadı; neden aşağıda",
+    "enable": "Toki’ye gönder",
+    "syncNow": "Şimdi gönder",
+    "synced": "{count} gönderildi",
+    "syncFailed": "{count} başarısız; aşağıya bakın",
+    "reloadTools": "Toki araçlarını yeniden oku",
+    "noTool": "Bağlandı ama görev oluşturan araç tanınmadı, bu yüzden hiçbir şey gönderilmiyor. Toki araçları: {tools}",
+    "error": "{at} hata: {error}",
+    "ok": "Bağlandı; görevler Toki’nin {tool} aracıyla oluşturulur. Önümüzdeki 3 günün yenilemeleri ve deneme bitişleri birer kez gönderilir.",
+    "sent": "Gönderildi",
+    "failed": "Başarısız ({count} deneme)",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectHint": "Göndermeyi durdurur ve kayıtlı Toki erişimini siler; Toki’deki görevler kalır",
+    "kind": {
+      "renew": "{name} {date} yenileniyor",
+      "trial": "{name} denemesi {date} bitiyor"
+    }
   }
 }
