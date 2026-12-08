@@ -528,5 +528,28 @@
     "remove": "Entfernen",
     "removed": "Automatische Sicherung entfernt",
     "done": "Gesichert"
+  },
+  "toki": {
+    "title": "Toki-Erinnerungen",
+    "foot": "Verlängerungen und Testende in den nächsten 3 Tagen werden einmalig zu Aufgaben in Toki. Du meldest dich einmal im Browser bei Toki an; Calends hält den Zugriff auf dem Server.",
+    "connect": "Toki verbinden",
+    "connected": "Toki verbunden",
+    "connectFailed": "Toki-Verbindung fehlgeschlagen, Grund siehe unten",
+    "enable": "An Toki senden",
+    "syncNow": "Jetzt senden",
+    "synced": "{count} gesendet",
+    "syncFailed": "{count} fehlgeschlagen, siehe unten",
+    "reloadTools": "Toki-Werkzeuge neu lesen",
+    "noTool": "Verbunden, aber kein Werkzeug zum Anlegen von Aufgaben erkannt – es wird nichts gesendet. Toki-Werkzeuge: {tools}",
+    "error": "Fehler um {at}: {error}",
+    "ok": "Verbunden; Aufgaben entstehen mit Tokis Werkzeug {tool}. Verlängerungen und Testende der nächsten 3 Tage werden je einmal gesendet.",
+    "sent": "Gesendet",
+    "failed": "Fehlgeschlagen ({count} Versuche)",
+    "disconnect": "Trennen",
+    "disconnectHint": "Beendet das Senden und löscht den gespeicherten Toki-Zugriff; Aufgaben in Toki bleiben",
+    "kind": {
+      "renew": "{name} verlängert am {date}",
+      "trial": "{name}: Testende {date}"
+    }
   }
 }

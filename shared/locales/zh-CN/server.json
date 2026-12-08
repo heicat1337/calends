@@ -128,5 +128,16 @@
       "previewHeadDays": "共 {count} 笔："
     },
     "badFixed": "固定支出：请填写大于 0 的 {currency} 金额，日期为 1 到 31 号"
+  },
+  "toki": {
+    "noSite": "不知道本站的访问地址，请用对外的地址打开 Calends 后再试",
+    "badState": "Toki 授权已过期或对不上，请重新连接",
+    "notConnected": "还没有连接 Toki",
+    "expired": "Toki 授权已失效，请断开后重新连接",
+    "noTodoTool": "没认出 Toki 里创建待办的工具",
+    "renewTitle": "{name} {date} 续费 {amount}",
+    "trialTitle": "{name} 试用 {date} 到期，之后 {amount}",
+    "notes": "来自 Calends：{url}",
+    "someFailed": "{count} 件待办没建成，下一轮会再试"
   }
 }

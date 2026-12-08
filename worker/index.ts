@@ -1,4 +1,5 @@
 import { budgetApi, runFixed } from './budget.ts';
+import { scheduledToki, tokiApi } from './toki.ts';
 import { quickAdminApi, quickApi } from './budget-quick.ts';
 import { cryptoApi, scheduledCrypto } from './crypto.ts';
 import { bundleChildrenError, prepareSubWrite, validSub } from '../shared/sub-write.ts';
@@ -251,6 +252,11 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
     if (res) return res;
   }
   // 日常预算：只在登录后可读写，不进公开页；随 JSON 备份导出
+  // Toki：把快续费、快结束试用的订阅推成待办；令牌只在服务端
+  if (path === '/api/toki' || path.startsWith('/api/toki/')) {
+    const res = await tokiApi(req, env, path);
+    if (res) return res;
+  }
   if (path === '/api/budget' || path.startsWith('/api/budget/')) {
     const res = (await quickAdminApi(req, env, path)) ?? (await budgetApi(req, env, path));
     if (res) return res;
@@ -795,6 +801,7 @@ async function handleScheduled(controller: ScheduledController, env: Env, ctx: E
     await scheduledNotifications(env, controller.scheduledTime);
     await scheduledAutoBackup(env, controller.scheduledTime);
     await runCryptoSync(env, controller.scheduledTime);
+    await scheduledToki(env);
     return;
   }
   const fx = await getFx(env);
@@ -805,5 +812,6 @@ async function handleScheduled(controller: ScheduledController, env: Env, ctx: E
   await scheduledAutoBackup(env, controller.scheduledTime);
   await sweepFiles(env).catch((e) => console.error('[files]', e));
   await runCryptoSync(env, controller.scheduledTime);
+  await scheduledToki(env);
   await reportTelemetry(env).catch((e) => console.error('[telemetry]', e));
 }

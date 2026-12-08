@@ -509,5 +509,28 @@
     "remove": "Hapus",
     "removed": "Cadangan otomatis dihapus",
     "done": "Dicadangkan"
+  },
+  "toki": {
+    "title": "Pengingat Toki",
+    "foot": "Perpanjangan dan akhir uji coba dalam 3 hari ke depan dikirim sekali sebagai tugas di Toki. Anda masuk ke Toki sekali di peramban; Calends menjaga aksesnya di server.",
+    "connect": "Hubungkan Toki",
+    "connected": "Toki terhubung",
+    "connectFailed": "Gagal menghubungkan Toki; alasannya di bawah",
+    "enable": "Kirim ke Toki",
+    "syncNow": "Kirim sekarang",
+    "synced": "{count} terkirim",
+    "syncFailed": "{count} gagal; lihat di bawah",
+    "reloadTools": "Baca ulang alat Toki",
+    "noTool": "Terhubung, tetapi alat untuk membuat tugas tidak dikenali, jadi tidak ada yang dikirim. Alat Toki: {tools}",
+    "error": "Masalah pada {at}: {error}",
+    "ok": "Terhubung; tugas dibuat dengan alat {tool} milik Toki. Perpanjangan dan akhir uji coba 3 hari ke depan dikirim sekali.",
+    "sent": "Terkirim",
+    "failed": "Gagal ({count} percobaan)",
+    "disconnect": "Putuskan",
+    "disconnectHint": "Berhenti mengirim dan menghapus akses Toki yang tersimpan; tugas di Toki tetap ada",
+    "kind": {
+      "renew": "{name} diperpanjang {date}",
+      "trial": "Uji coba {name} berakhir {date}"
+    }
   }
 }

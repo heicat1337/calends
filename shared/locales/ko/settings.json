@@ -509,5 +509,28 @@
     "remove": "제거",
     "removed": "자동 백업을 제거했습니다",
     "done": "백업했습니다"
+  },
+  "toki": {
+    "title": "Toki 알림",
+    "foot": "3일 안에 갱신하거나 체험이 끝나는 구독을 Toki 할 일로 한 번씩 보냅니다. 브라우저에서 Toki에 한 번 로그인해 허용하면 이후 Calends가 서버에서 연결을 유지합니다.",
+    "connect": "Toki 연결",
+    "connected": "Toki가 연결되었습니다",
+    "connectFailed": "Toki 연결에 실패했습니다. 이유는 아래에 있습니다",
+    "enable": "Toki로 보내기",
+    "syncNow": "지금 보내기",
+    "synced": "{count}건 보냈습니다",
+    "syncFailed": "{count}건 실패, 아래를 확인하세요",
+    "reloadTools": "Toki 도구 다시 읽기",
+    "noTool": "연결되었지만 할 일을 만드는 도구를 찾지 못해 보내지 않습니다. Toki 도구: {tools}",
+    "error": "{at} 오류: {error}",
+    "ok": "연결됨. Toki의 {tool} 도구로 할 일을 만듭니다. 3일 안의 갱신과 체험 종료를 한 번씩 보냅니다.",
+    "sent": "보냄",
+    "failed": "실패({count}회 시도)",
+    "disconnect": "연결 해제",
+    "disconnectHint": "보내기를 멈추고 저장된 Toki 권한을 삭제합니다. Toki의 할 일은 남습니다",
+    "kind": {
+      "renew": "{name} {date} 갱신",
+      "trial": "{name} {date} 체험 종료"
+    }
   }
 }

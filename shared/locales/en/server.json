@@ -137,5 +137,16 @@
       "previewHeadDays": "{count} expenses:"
     },
     "badFixed": "Fixed expense: enter an amount above 0 in {currency} and a day from 1 to 31"
+  },
+  "toki": {
+    "noSite": "Couldn’t tell this site’s address; open Calends at its public address and try again",
+    "badState": "The Toki sign-in expired or didn’t match; start connecting again",
+    "notConnected": "Toki isn’t connected",
+    "expired": "The Toki access expired; disconnect and connect again",
+    "noTodoTool": "No tool for creating to-dos was recognized in Toki",
+    "renewTitle": "{name} renews {date}: {amount}",
+    "trialTitle": "{name} trial ends {date}, then {amount}",
+    "notes": "From Calends: {url}",
+    "someFailed": "{count} to-dos couldn’t be created; they are retried at the next run"
   }
 }

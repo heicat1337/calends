@@ -528,5 +528,28 @@
     "remove": "Supprimer",
     "removed": "Sauvegarde automatique supprimée",
     "done": "Sauvegardé"
+  },
+  "toki": {
+    "title": "Rappels Toki",
+    "foot": "Les renouvellements et fins d’essai des 3 prochains jours deviennent une fois des tâches dans Toki. Vous vous connectez une fois à Toki dans le navigateur ; Calends garde l’accès sur le serveur.",
+    "connect": "Connecter Toki",
+    "connected": "Toki connecté",
+    "connectFailed": "Connexion à Toki impossible ; la raison est ci-dessous",
+    "enable": "Envoyer à Toki",
+    "syncNow": "Envoyer maintenant",
+    "synced": "{count} envoyés",
+    "syncFailed": "{count} en échec ; voir ci-dessous",
+    "reloadTools": "Relire les outils de Toki",
+    "noTool": "Connecté, mais aucun outil de création de tâche reconnu : rien n’est envoyé. Outils de Toki : {tools}",
+    "error": "Erreur le {at} : {error}",
+    "ok": "Connecté ; les tâches sont créées avec l’outil {tool} de Toki. Renouvellements et fins d’essai des 3 prochains jours envoyés une fois chacun.",
+    "sent": "Envoyé",
+    "failed": "Échec ({count} essais)",
+    "disconnect": "Déconnecter",
+    "disconnectHint": "Arrête l’envoi et supprime l’accès Toki enregistré ; les tâches déjà dans Toki restent",
+    "kind": {
+      "renew": "{name} se renouvelle le {date}",
+      "trial": "{name} : fin d’essai le {date}"
+    }
   }
 }

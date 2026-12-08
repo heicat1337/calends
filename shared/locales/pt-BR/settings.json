@@ -528,5 +528,28 @@
     "remove": "Remover",
     "removed": "Backup automático removido",
     "done": "Backup feito"
+  },
+  "toki": {
+    "title": "Lembretes do Toki",
+    "foot": "Renovações e fins de teste nos próximos 3 dias viram tarefas no Toki, uma vez cada. Você entra no Toki uma vez no navegador; o Calends mantém o acesso no servidor.",
+    "connect": "Conectar Toki",
+    "connected": "Toki conectado",
+    "connectFailed": "Não foi possível conectar o Toki; o motivo está abaixo",
+    "enable": "Enviar ao Toki",
+    "syncNow": "Enviar agora",
+    "synced": "{count} enviados",
+    "syncFailed": "{count} falharam; veja abaixo",
+    "reloadTools": "Ler as ferramentas do Toki de novo",
+    "noTool": "Conectado, mas nenhuma ferramenta de criar tarefa foi reconhecida, então nada é enviado. Ferramentas do Toki: {tools}",
+    "error": "Erro em {at}: {error}",
+    "ok": "Conectado; as tarefas são criadas com a ferramenta {tool} do Toki. Renovações e fins de teste dos próximos 3 dias vão uma vez cada.",
+    "sent": "Enviado",
+    "failed": "Falhou ({count} tentativas)",
+    "disconnect": "Desconectar",
+    "disconnectHint": "Para de enviar e apaga o acesso salvo ao Toki; as tarefas já no Toki ficam",
+    "kind": {
+      "renew": "{name} renova em {date}",
+      "trial": "{name}: teste termina em {date}"
+    }
   }
 }

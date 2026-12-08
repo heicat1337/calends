@@ -509,5 +509,28 @@
     "remove": "削除",
     "removed": "自動バックアップを削除しました",
     "done": "バックアップしました"
+  },
+  "toki": {
+    "title": "Toki リマインダー",
+    "foot": "3 日以内の更新と試用期間の終了を Toki の ToDo として 1 回ずつ送ります。ブラウザーで Toki に一度ログインして許可すれば、その後は Calends がサーバーで接続を保ちます。",
+    "connect": "Toki に接続",
+    "connected": "Toki に接続しました",
+    "connectFailed": "Toki に接続できませんでした。理由は下に表示しています",
+    "enable": "Toki に送る",
+    "syncNow": "今すぐ送る",
+    "synced": "{count} 件送りました",
+    "syncFailed": "{count} 件失敗しました。下を確認してください",
+    "reloadTools": "Toki のツールを読み直す",
+    "noTool": "接続済みですが、ToDo を作るツールが見つからないため送信しません。Toki のツール：{tools}",
+    "error": "{at} にエラー：{error}",
+    "ok": "接続済み。Toki の {tool} ツールで ToDo を作ります。3 日以内の更新と試用終了を 1 回ずつ送ります。",
+    "sent": "送信済み",
+    "failed": "失敗（{count} 回試行）",
+    "disconnect": "接続を解除",
+    "disconnectHint": "送信を止め、保存した Toki の許可を削除します。Toki にある ToDo は残ります",
+    "kind": {
+      "renew": "{name} {date} 更新",
+      "trial": "{name} {date} 試用終了"
+    }
   }
 }

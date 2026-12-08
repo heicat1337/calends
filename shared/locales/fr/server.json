@@ -137,5 +137,16 @@
       "previewHeadDays": "{count} dépenses :"
     },
     "badFixed": "Dépense fixe : saisissez un montant supérieur à 0 en {currency} et un jour de 1 à 31"
+  },
+  "toki": {
+    "noSite": "Adresse du site inconnue ; ouvrez Calends à son adresse publique et réessayez",
+    "badState": "La connexion Toki a expiré ou ne correspond pas ; reconnectez-vous",
+    "notConnected": "Toki n’est pas connecté",
+    "expired": "L’accès Toki a expiré ; déconnectez puis reconnectez",
+    "noTodoTool": "Aucun outil Toki de création de tâche reconnu",
+    "renewTitle": "{name} se renouvelle le {date} : {amount}",
+    "trialTitle": "{name} : fin d’essai le {date}, puis {amount}",
+    "notes": "Depuis Calends : {url}",
+    "someFailed": "{count} tâches n’ont pas pu être créées ; nouvel essai au prochain passage"
   }
 }

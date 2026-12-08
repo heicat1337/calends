@@ -528,5 +528,28 @@
     "remove": "Quitar",
     "removed": "Copia automática quitada",
     "done": "Copia hecha"
+  },
+  "toki": {
+    "title": "Recordatorios de Toki",
+    "foot": "Las renovaciones y fines de prueba de los próximos 3 días se envían una vez como tareas a Toki. Inicias sesión en Toki una vez en el navegador; Calends mantiene el acceso en el servidor.",
+    "connect": "Conectar Toki",
+    "connected": "Toki conectado",
+    "connectFailed": "No se pudo conectar Toki; el motivo está abajo",
+    "enable": "Enviar a Toki",
+    "syncNow": "Enviar ahora",
+    "synced": "{count} enviados",
+    "syncFailed": "{count} fallaron; mira abajo",
+    "reloadTools": "Volver a leer las herramientas de Toki",
+    "noTool": "Conectado, pero no se reconoció una herramienta para crear tareas, así que no se envía nada. Herramientas de Toki: {tools}",
+    "error": "Error el {at}: {error}",
+    "ok": "Conectado; las tareas se crean con la herramienta {tool} de Toki. Las renovaciones y fines de prueba de los próximos 3 días se envían una vez.",
+    "sent": "Enviado",
+    "failed": "Falló ({count} intentos)",
+    "disconnect": "Desconectar",
+    "disconnectHint": "Deja de enviar y borra el acceso guardado a Toki; las tareas ya en Toki se quedan",
+    "kind": {
+      "renew": "{name} se renueva el {date}",
+      "trial": "{name}: la prueba termina el {date}"
+    }
   }
 }

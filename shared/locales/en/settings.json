@@ -528,5 +528,28 @@
     "remove": "Remove",
     "removed": "Automatic backup removed",
     "done": "Backed up"
+  },
+  "toki": {
+    "title": "Toki reminders",
+    "foot": "Renewals and trial ends in the next 3 days become to-dos in Toki, each once. You sign in to Toki once in the browser; Calends keeps the access on the server.",
+    "connect": "Connect Toki",
+    "connected": "Toki connected",
+    "connectFailed": "Couldn’t connect Toki; see the reason below",
+    "enable": "Push to Toki",
+    "syncNow": "Push now",
+    "synced": "Pushed {count}",
+    "syncFailed": "{count} failed; see below",
+    "reloadTools": "Read Toki’s tools again",
+    "noTool": "Connected, but no tool for creating to-dos was recognized, so nothing is pushed. Toki’s tools: {tools}",
+    "error": "Problem at {at}: {error}",
+    "ok": "Connected; to-dos are created with Toki’s {tool} tool. Renewals and trial ends in the next 3 days are pushed once each.",
+    "sent": "Pushed",
+    "failed": "Failed ({count} tries)",
+    "disconnect": "Disconnect",
+    "disconnectHint": "Stops pushing and removes the saved Toki access; to-dos already in Toki stay",
+    "kind": {
+      "renew": "{name} renews {date}",
+      "trial": "{name} trial ends {date}"
+    }
   }
 }

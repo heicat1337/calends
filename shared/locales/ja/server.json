@@ -132,5 +132,16 @@
       "previewHeadDays": "{count} 件："
     },
     "badFixed": "固定支出：0 より大きい {currency} の金額と 1〜31 日を入力してください"
+  },
+  "toki": {
+    "noSite": "このサイトのアドレスが分かりません。公開アドレスで Calends を開いて再試行してください",
+    "badState": "Toki の許可が期限切れか一致しません。もう一度接続してください",
+    "notConnected": "Toki に接続していません",
+    "expired": "Toki の許可が失効しました。解除して接続し直してください",
+    "noTodoTool": "Toki に ToDo を作るツールが見つかりません",
+    "renewTitle": "{name} {date} 更新 {amount}",
+    "trialTitle": "{name} の試用が {date} に終了、その後 {amount}",
+    "notes": "Calends から：{url}",
+    "someFailed": "{count} 件の ToDo を作れませんでした。次回もう一度試します"
   }
 }

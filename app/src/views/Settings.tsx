@@ -20,6 +20,7 @@ import { backupFilesUrl, putBlobs, readBackupZip } from '../files.ts';
 import { copyText, run, toast } from '../toast.ts';
 import { MethodPicker } from '../components/MethodPicker.tsx';
 import { ChannelsGroup } from './Channels.tsx';
+import { TokiGroup } from './Toki.tsx';
 import { SecurityGroup } from './Security.tsx';
 import { CategoriesGroup } from './Categories.tsx';
 import { PublicSubsSheet, publicCandidates } from './PublicSubs.tsx';
@@ -478,6 +479,8 @@ export function Settings({ state, today }: { state: AppState; today: string }) {
         </Group>
 
         <ChannelsGroup state={state} />
+
+        {!state.readonly && <TokiGroup />}
 
         <Group title={t('settings.books.title')}>
           <Cell label={t('settings.books.defaultMethod')}>

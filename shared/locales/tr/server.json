@@ -137,5 +137,16 @@
       "previewHeadDays": "{count} harcama:"
     },
     "badFixed": "Sabit gider: {currency} cinsinden 0’dan büyük tutar ve 1–31 arası gün girin"
+  },
+  "toki": {
+    "noSite": "Bu sitenin adresi bilinmiyor; Calends’i genel adresinden açıp yeniden deneyin",
+    "badState": "Toki girişi süresi doldu ya da eşleşmedi; yeniden bağlanın",
+    "notConnected": "Toki bağlı değil",
+    "expired": "Toki erişiminin süresi doldu; bağlantıyı kesip yeniden bağlanın",
+    "noTodoTool": "Toki’de görev oluşturan araç tanınmadı",
+    "renewTitle": "{name} {date} yenileniyor: {amount}",
+    "trialTitle": "{name} denemesi {date} bitiyor, sonra {amount}",
+    "notes": "Calends’ten: {url}",
+    "someFailed": "{count} görev oluşturulamadı; bir sonraki çalışmada yeniden denenecek"
   }
 }
