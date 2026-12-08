@@ -8,6 +8,8 @@ on:
       - '.github/workflows/ios.yml'
   pull_request:
     paths: *ios
+  # macOS 机器排队失败时可在 Actions 页手动重跑
+  workflow_dispatch:
 
 concurrency:
   group: ios-${{ github.event.pull_request.number || github.sha }}
