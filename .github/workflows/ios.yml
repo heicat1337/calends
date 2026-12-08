@@ -1,0 +1,34 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths: &ios
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths: *ios
+
+concurrency:
+  group: ios-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: CalendsKit tests
+        run: swift test --package-path CalendsKit
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Build app (simulator, unsigned)
+        run: |
+          xcodebuild -project Calends.xcodeproj -scheme Calends -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -50
+          exit ${PIPESTATUS[0]}

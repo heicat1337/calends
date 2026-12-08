@@ -1,0 +1,46 @@
+# XcodeGen 项目描述：在 ios/ 下运行 `xcodegen` 生成 Calends.xcodeproj（生成物不入库）
+name: Calends
+options:
+  bundleIdPrefix: io.github.heicat1337
+  deploymentTarget:
+    iOS: '17.0'
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: '5.10'
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    # 填你自己的 Apple 开发者团队 ID，或在 Xcode 的 Signing & Capabilities 里选
+    DEVELOPMENT_TEAM: ''
+    CODE_SIGN_STYLE: Automatic
+packages:
+  CalendsKit:
+    path: CalendsKit
+targets:
+  Calends:
+    type: application
+    platform: iOS
+    sources:
+      - Calends/Sources
+      - Calends/Resources
+    dependencies:
+      - package: CalendsKit
+    info:
+      path: Calends/Info.plist
+      properties:
+        CFBundleDisplayName: Calends
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, zh-Hans]
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        'UISupportedInterfaceOrientations~ipad':
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # 只为局域网地址（如 http://192.168.x.x:8787）放行明文 HTTP；公网请用 HTTPS
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.heicat1337.calends
+        TARGETED_DEVICE_FAMILY: '1,2'
+        GENERATE_INFOPLIST_FILE: NO
