@@ -51,10 +51,20 @@ interface AuthMeta {
 }
 
 async function fetchJson(url: string, init?: RequestInit): Promise<Record<string, unknown>> {
-  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const u = new URL(url);
+  let res: Response;
+  try {
+    res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch {
+    // 连不上（被墙、DNS、超时）：说清楚是服务器连不到 Toki，而不是笼统的「服务器出错」
+    throw new HttpError(502, t('server.toki.unreachable', { host: u.host }));
+  }
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  // 不把令牌、授权码写进错误；只带状态码和服务端给的错误名
-  if (!res.ok) throw new Error(`Toki ${new URL(url).pathname}: ${res.status} ${typeof data.error === 'string' ? data.error : ''}`.trim());
+  // 不把令牌、授权码写进错误；只带状态码和 Toki 给的错误名、说明
+  if (!res.ok) {
+    const reason = [data.error, data.error_description].filter((x) => typeof x === 'string' && x).join(': ');
+    throw new HttpError(502, t('server.toki.rejected', { step: u.pathname, status: res.status, reason: String(reason || '—').slice(0, 200) }));
+  }
   return data;
 }
 
@@ -82,6 +92,10 @@ const b64url = (bytes: Uint8Array) =>
 export async function startConnect(env: Env): Promise<string> {
   if (!env.SITE_URL) throw new HttpError(400, t('server.toki.noSite'));
   const redirectUri = `${env.SITE_URL}/api/toki/callback`;
+  // OAuth 2.1 要求回调地址是 HTTPS（本机地址除外）：用 http:// 或内网 IP 打开时 Toki 会拒绝注册，先讲明白
+  const host = new URL(redirectUri).hostname;
+  if (new URL(redirectUri).protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(host))
+    throw new HttpError(400, t('server.toki.needHttps', { url: env.SITE_URL }));
   const meta = await discover();
   const st = await getState(env);
   let clientId = st.redirectUri === redirectUri ? st.clientId : undefined;
@@ -352,6 +366,16 @@ export async function disconnect(env: Env): Promise<void> {
 
 // ---- 接口（登录后）----
 
+/** 页面上要看到原因：Toki 这边的出错（MCP 报错、令牌失效）转成带说明的 502，不落成笼统的「server error」 */
+async function readable<T>(p: Promise<T>): Promise<T> {
+  try {
+    return await p;
+  } catch (e) {
+    if (e instanceof HttpError) throw e;
+    throw new HttpError(502, e instanceof Error ? e.message : String(e));
+  }
+}
+
 const json = (data: unknown, status = 200) => Response.json(data, { status });
 
 export async function tokiApi(req: Request, env: Env, path: string): Promise<Response | undefined> {
@@ -388,7 +412,7 @@ export async function tokiApi(req: Request, env: Env, path: string): Promise<Res
     return json({ ok: true });
   }
   if (path === '/api/toki' && method === 'DELETE') return (await disconnect(env), json({ ok: true }));
-  if (path === '/api/toki/connect' && method === 'POST') return json({ url: await startConnect(env) });
+  if (path === '/api/toki/connect' && method === 'POST') return json({ url: await readable(startConnect(env)) });
   if (path === '/api/toki/callback' && method === 'GET') {
     const u = new URL(req.url);
     const code = u.searchParams.get('code');
@@ -406,10 +430,10 @@ export async function tokiApi(req: Request, env: Env, path: string): Promise<Res
     return Response.redirect(`${env.SITE_URL ?? new URL(req.url).origin}/settings?toki=${result}`, 302);
   }
   if (path === '/api/toki/tools' && method === 'POST') {
-    const st = await refreshTools(env);
+    const st = await readable(refreshTools(env));
     return json({ mapping: st.mapping ?? null, tools: st.tools ?? [] });
   }
-  if (path === '/api/toki/sync' && method === 'POST') return json(await syncToki(env));
+  if (path === '/api/toki/sync' && method === 'POST') return json(await readable(syncToki(env)));
   return undefined;
 }
 

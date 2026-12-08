@@ -142,6 +142,9 @@
     "renewTitle": "{name} gia hạn {date}: {amount}",
     "trialTitle": "{name} hết dùng thử {date}, sau đó {amount}",
     "notes": "Từ Calends: {url}",
-    "someFailed": "Chưa tạo được {count} việc; sẽ thử lại ở lần chạy sau"
+    "someFailed": "Chưa tạo được {count} việc; sẽ thử lại ở lần chạy sau",
+    "unreachable": "Máy chủ Calends không kết nối được {host}. Hãy kiểm tra máy chủ (hoặc container) có ra được internet không.",
+    "rejected": "Toki từ chối yêu cầu ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki chỉ nhận địa chỉ quay lại HTTPS, nhưng Calends đang mở ở {url}. Hãy mở Calends bằng địa chỉ HTTPS (hoặc đặt SITE_URL là HTTPS) rồi kết nối lại."
   }
 }

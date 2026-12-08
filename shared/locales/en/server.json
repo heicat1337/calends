@@ -147,6 +147,9 @@
     "renewTitle": "{name} renews {date}: {amount}",
     "trialTitle": "{name} trial ends {date}, then {amount}",
     "notes": "From Calends: {url}",
-    "someFailed": "{count} to-dos couldn’t be created; they are retried at the next run"
+    "someFailed": "{count} to-dos couldn’t be created; they are retried at the next run",
+    "unreachable": "Your Calends server can’t reach {host}. Check that the server (or container) can access the internet and isn’t blocked from it.",
+    "rejected": "Toki refused the request ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki only accepts an HTTPS sign-in return address, but Calends is open at {url}. Open Calends at its HTTPS address (or set SITE_URL to it) and connect again."
   }
 }

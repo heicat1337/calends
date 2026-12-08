@@ -142,6 +142,9 @@
     "renewTitle": "{name} {date} 갱신 {amount}",
     "trialTitle": "{name} 체험이 {date} 종료, 이후 {amount}",
     "notes": "Calends에서: {url}",
-    "someFailed": "{count}건을 만들지 못해 다음 실행 때 다시 시도합니다"
+    "someFailed": "{count}건을 만들지 못해 다음 실행 때 다시 시도합니다",
+    "unreachable": "Calends 서버가 {host}에 연결할 수 없습니다. 서버(또는 컨테이너)가 인터넷에 접근할 수 있는지 확인하세요.",
+    "rejected": "Toki가 요청을 거부했습니다({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki는 HTTPS 콜백 주소만 받지만 Calends가 {url}에서 열려 있습니다. HTTPS 주소로 열거나 SITE_URL을 HTTPS로 설정한 뒤 다시 연결하세요."
   }
 }

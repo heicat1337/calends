@@ -142,6 +142,9 @@
     "renewTitle": "{name} {date} 更新 {amount}",
     "trialTitle": "{name} の試用が {date} に終了、その後 {amount}",
     "notes": "Calends から：{url}",
-    "someFailed": "{count} 件の ToDo を作れませんでした。次回もう一度試します"
+    "someFailed": "{count} 件の ToDo を作れませんでした。次回もう一度試します",
+    "unreachable": "Calends サーバーから {host} に接続できません。サーバー（またはコンテナー）がインターネットに出られるか確認してください。",
+    "rejected": "Toki がリクエストを拒否しました（{step}、HTTP {status}）：{reason}",
+    "needHttps": "Toki は HTTPS の戻り先アドレスしか受け付けませんが、Calends は {url} で開かれています。HTTPS のアドレスで開く（または SITE_URL を HTTPS に設定する）と接続できます。"
   }
 }

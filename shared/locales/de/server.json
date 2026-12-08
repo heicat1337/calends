@@ -147,6 +147,9 @@
     "renewTitle": "{name} verlängert am {date}: {amount}",
     "trialTitle": "{name}: Testende {date}, danach {amount}",
     "notes": "Von Calends: {url}",
-    "someFailed": "{count} Aufgaben konnten nicht angelegt werden; nächster Lauf versucht es erneut"
+    "someFailed": "{count} Aufgaben konnten nicht angelegt werden; nächster Lauf versucht es erneut",
+    "unreachable": "Dein Calends-Server erreicht {host} nicht. Prüfe, ob der Server (oder Container) ins Internet kommt.",
+    "rejected": "Toki hat die Anfrage abgelehnt ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki akzeptiert nur eine HTTPS-Rücksprungadresse, Calends ist aber unter {url} geöffnet. Öffne Calends per HTTPS (oder setze SITE_URL darauf) und verbinde erneut."
   }
 }

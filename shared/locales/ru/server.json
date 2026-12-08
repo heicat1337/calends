@@ -153,6 +153,9 @@
     "renewTitle": "{name}: продление {date}, {amount}",
     "trialTitle": "{name}: пробный период до {date}, далее {amount}",
     "notes": "Из Calends: {url}",
-    "someFailed": "Не удалось создать задач: {count}; повтор при следующем запуске"
+    "someFailed": "Не удалось создать задач: {count}; повтор при следующем запуске",
+    "unreachable": "Сервер Calends не может подключиться к {host}. Проверьте, есть ли у сервера (или контейнера) доступ в интернет.",
+    "rejected": "Toki отклонил запрос ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki принимает только адрес возврата HTTPS, а Calends открыт по {url}. Откройте Calends по HTTPS (или задайте SITE_URL с HTTPS) и подключитесь снова."
   }
 }

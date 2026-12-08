@@ -147,6 +147,9 @@
     "renewTitle": "{name} se renueva el {date}: {amount}",
     "trialTitle": "{name}: la prueba termina el {date}, luego {amount}",
     "notes": "Desde Calends: {url}",
-    "someFailed": "No se pudieron crear {count} tareas; se reintentará en la próxima ejecución"
+    "someFailed": "No se pudieron crear {count} tareas; se reintentará en la próxima ejecución",
+    "unreachable": "Tu servidor de Calends no puede conectar con {host}. Comprueba que el servidor (o contenedor) tenga acceso a internet.",
+    "rejected": "Toki rechazó la solicitud ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki solo acepta una dirección de retorno HTTPS, pero Calends está abierto en {url}. Ábrelo por HTTPS (o pon SITE_URL con HTTPS) y vuelve a conectar."
   }
 }

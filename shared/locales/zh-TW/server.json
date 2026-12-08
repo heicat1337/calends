@@ -138,6 +138,9 @@
     "renewTitle": "{name} {date} 續費 {amount}",
     "trialTitle": "{name} 試用 {date} 到期，之後 {amount}",
     "notes": "來自 Calends：{url}",
-    "someFailed": "{count} 件待辦沒建成，下一輪會再試"
+    "someFailed": "{count} 件待辦沒建成，下一輪會再試",
+    "unreachable": "Calends 伺服器連不上 {host}。請檢查伺服器（或容器）能否存取外網、有沒有被阻擋。",
+    "rejected": "Toki 拒絕了請求（{step}，HTTP {status}）：{reason}",
+    "needHttps": "Toki 只接受 HTTPS 的授權回呼網址，但 Calends 現在是從 {url} 開啟的。請用 HTTPS 網址開啟 Calends（或把 SITE_URL 設成 HTTPS 網址）後再連接。"
   }
 }
