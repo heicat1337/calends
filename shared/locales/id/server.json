@@ -142,6 +142,9 @@
     "renewTitle": "{name} diperpanjang {date}: {amount}",
     "trialTitle": "Uji coba {name} berakhir {date}, lalu {amount}",
     "notes": "Dari Calends: {url}",
-    "someFailed": "{count} tugas gagal dibuat; dicoba lagi di putaran berikutnya"
+    "someFailed": "{count} tugas gagal dibuat; dicoba lagi di putaran berikutnya",
+    "unreachable": "Server Calends tidak bisa menjangkau {host}. Periksa apakah server (atau kontainer) bisa mengakses internet.",
+    "rejected": "Toki menolak permintaan ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki hanya menerima alamat kembali HTTPS, tetapi Calends dibuka di {url}. Buka Calends lewat alamat HTTPS (atau atur SITE_URL ke HTTPS) lalu hubungkan lagi."
   }
 }

@@ -147,6 +147,9 @@
     "renewTitle": "{name} {date} yenileniyor: {amount}",
     "trialTitle": "{name} denemesi {date} bitiyor, sonra {amount}",
     "notes": "Calends’ten: {url}",
-    "someFailed": "{count} görev oluşturulamadı; bir sonraki çalışmada yeniden denenecek"
+    "someFailed": "{count} görev oluşturulamadı; bir sonraki çalışmada yeniden denenecek",
+    "unreachable": "Calends sunucunuz {host} adresine ulaşamıyor. Sunucunun (veya konteynerin) internete erişebildiğini kontrol edin.",
+    "rejected": "Toki isteği reddetti ({step}, HTTP {status}): {reason}",
+    "needHttps": "Toki yalnızca HTTPS dönüş adresi kabul ediyor, ama Calends {url} adresinden açık. Calends’i HTTPS adresiyle açın (ya da SITE_URL’i HTTPS yapın) ve yeniden bağlanın."
   }
 }

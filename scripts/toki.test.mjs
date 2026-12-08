@@ -36,6 +36,8 @@ const toki = {
   revoked: [],
   calls: [],
   failNextCall: false,
+  regError: false,
+  offline: false,
   tools: [
     { name: 'list_todos', inputSchema: { type: 'object', properties: {} } },
     {
@@ -64,6 +66,7 @@ async function fakeToki(url, init) {
       revocation_endpoint: `${TOKI}/oauth/revoke`,
     });
   if (u.pathname === '/oauth/register') {
+    if (toki.regError) return Response.json({ error: 'invalid_redirect_uri', error_description: 'redirect_uri must use https' }, { status: 400 });
     const reg = JSON.parse(body);
     assert.equal(reg.token_endpoint_auth_method, 'none');
     assert.deepEqual(reg.redirect_uris, [`${ORIGIN}/api/toki/callback`]);
@@ -124,7 +127,10 @@ before(async () => {
   await putKv(env, 'settings', { timezone: 'UTC', baseCurrency: 'USD', language: 'zh-CN', remindDays: 3 });
   globalThis.fetch = (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
-    if (url.startsWith(TOKI)) return fakeToki(url, init);
+    if (url.startsWith(TOKI)) {
+      if (toki.offline) return Promise.reject(new TypeError('fetch failed'));
+      return fakeToki(url, init);
+    }
     throw new Error(`unexpected fetch ${url}`);
   };
 });
@@ -278,4 +284,24 @@ test('关掉后不推；断开时作废刷新令牌并清掉本地保存', async
   const view = (await call('/api/toki')).body;
   assert.equal(view.connected, false);
   assert.deepEqual(await getKv(env, 'toki'), {});
+});
+
+test('连接失败时页面看得到原因：http 地址、连不上 Toki、Toki 拒绝注册', async () => {
+  const http = await call('/api/toki/connect', { method: 'POST' }, { ...env, SITE_URL: 'http://192.168.1.5:8787' });
+  assert.equal(http.status, 400);
+  assert.match(http.body.error, /HTTPS/);
+  assert.match(http.body.error, /192\.168\.1\.5/);
+
+  toki.offline = true;
+  const off = await call('/api/toki/connect', { method: 'POST' });
+  toki.offline = false;
+  assert.equal(off.status, 502);
+  assert.match(off.body.error, /连不上 mcp\.yestoki\.com/);
+
+  toki.regError = true;
+  const rej = await call('/api/toki/connect', { method: 'POST' });
+  toki.regError = false;
+  assert.equal(rej.status, 502);
+  assert.match(rej.body.error, /invalid_redirect_uri: redirect_uri must use https/);
+  assert.doesNotMatch(JSON.stringify(rej.body), /server error/);
 });

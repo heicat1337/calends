@@ -147,6 +147,9 @@
     "renewTitle": "{name} renova em {date}: {amount}",
     "trialTitle": "{name}: teste termina em {date}, depois {amount}",
     "notes": "Do Calends: {url}",
-    "someFailed": "{count} tarefas não foram criadas; serão tentadas de novo na próxima execução"
+    "someFailed": "{count} tarefas não foram criadas; serão tentadas de novo na próxima execução",
+    "unreachable": "Seu servidor Calends não alcança {host}. Verifique se o servidor (ou contêiner) acessa a internet.",
+    "rejected": "O Toki recusou a solicitação ({step}, HTTP {status}): {reason}",
+    "needHttps": "O Toki só aceita endereço de retorno HTTPS, mas o Calends está aberto em {url}. Abra pelo endereço HTTPS (ou defina SITE_URL com HTTPS) e conecte de novo."
   }
 }
