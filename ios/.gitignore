@@ -1,0 +1,5 @@
+Calends/Info.plist
+*.xcodeproj/
+.build/
+.swiftpm/
+DerivedData/

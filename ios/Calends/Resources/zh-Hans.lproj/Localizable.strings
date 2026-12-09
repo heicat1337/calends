@@ -1,0 +1,61 @@
+/* Calends iOS：简体中文。键是英文原文；带 %@ 的来自 SwiftUI 插值 */
+
+/* 登录 */
+"Server" = "服务器";
+"The address you open Calends at in the browser, including any base path." = "浏览器里打开 Calends 的地址，如部署在子路径下请一并填写。";
+"Password" = "密码";
+"Sign in" = "登录";
+"Passkey sign-in is not supported in the app yet. Signing in adds this iPhone to Settings → Signed-in devices." = "App 暂不支持通行密钥登录。登录后这台 iPhone 会出现在「设置 → 登录设备」里。";
+"Enter a valid server address." = "请输入有效的服务器地址。";
+"This server has no password yet. Finish setup in the browser first." = "这个服务器还没设置密码，请先在浏览器里完成首次设置。";
+
+/* 首页 */
+"Budget" = "记账";
+"Categories" = "预算类别";
+"Spending" = "花费";
+"Moved out" = "转出";
+"Nothing recorded this month." = "这个月还没有记账。";
+"No budget categories" = "还没有预算类别";
+"Create categories such as food or rent on the Budget page in the browser, then pull to refresh." = "先在浏览器的「记账」页建好类别（如餐饮、房租），再下拉刷新。";
+"Open in browser" = "在浏览器中打开";
+"Could not load" = "读取失败";
+"Retry" = "重试";
+"Could not delete" = "删除失败";
+"OK" = "好";
+"Sign out of this server?" = "退出这个服务器的登录？";
+"Sign out" = "退出登录";
+"Move out savings" = "转出结余";
+"Previous month" = "上个月";
+"Next month" = "下个月";
+"This month" = "本月";
+"Add expense" = "记一笔";
+"Balance" = "累计结余";
+"Left this month" = "本月剩余";
+"Spent" = "已花";
+"Spent %@ of %@" = "已花 %1$@ / 额度 %2$@";
+"Delete" = "删除";
+
+/* 记一笔 */
+"Edit expense" = "修改花费";
+"Category" = "类别";
+"Refund" = "退款";
+"Date" = "日期";
+"Note" = "备注";
+"Delete expense" = "删除这笔花费";
+"Delete this expense?" = "删除这笔花费？";
+"Cancel" = "取消";
+"Save" = "保存";
+
+/* 转出 */
+"Edit move-out" = "修改转出";
+"Move back in" = "转回";
+"Balance at the end of %@: %@" = "%1$@底结余：%2$@";
+"Destination (e.g. savings, fund)" = "去向（如小荷包、基金）";
+"Delete record" = "删除这条记录";
+"Delete this record?" = "删除这条记录？";
+
+/* 接口错误（CalendsKit） */
+"Session expired. Please sign in again." = "登录已失效，请重新登录。";
+"Unexpected response (HTTP %d). Check the server address." = "服务器返回了意外的结果（HTTP %d），请检查服务器地址。";
+"The server's reply could not be read. Is it running a version of Calends with the iOS API?" = "无法读取服务器的返回内容。服务器上的 Calends 版本是否支持 iOS App？";
+"Signed in, but the server sent no session cookie." = "登录成功，但服务器没有返回登录会话。";
