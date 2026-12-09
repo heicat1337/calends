@@ -37,7 +37,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Giá vốn bình quân"
+    "avg": "Giá vốn bình quân",
+    "label": "Phương pháp giá vốn",
+    "hint": "Ảnh hưởng đến giá vốn nắm giữ và lãi/lỗ đã và chưa thực hiện; tổng giá vốn nhận và giá vốn pha loãng không đổi. Chỉ lưu trên thiết bị này."
   },
   "missingPrice": "{count} khoản nhận chưa có giá; mở ra để nhập",
   "s": {
@@ -51,14 +53,14 @@
     "realized": "Lãi/lỗ đã thực hiện",
     "holding": "Đang giữ",
     "diluted": "Giá hòa vốn",
-    "dilutedSub": "Bán hết phần còn lại ở giá này thì tổng lãi/lỗ bằng 0",
     "recovered": "Đã hòa vốn",
     "current": "Giá hiện tại",
     "value": "Giá trị {value}",
     "noPrice": "Không có",
     "unrealized": "Lãi/lỗ chưa thực hiện",
     "sentOut": "Đã chuyển on-chain",
-    "sentOutSub": "Để đối chiếu, không tính là bán"
+    "sentOutSub": "Để đối chiếu, không tính là bán",
+    "dilutedShort": "Giá hòa vốn"
   },
   "short": "Lệnh bán vượt số dư khả dụng {amount}",
   "sales": "{count} lệnh bán",
@@ -73,13 +75,11 @@
   "note": "Ghi chú",
   "notePh": "Không bắt buộc",
   "txs": "{count} giao dịch",
-  "showAll": "Hiện giao dịch chuyển",
   "txsFoot": "Giá là giá mở cửa USD của phút giao dịch được xác nhận.",
   "noTxs": "Không có giao dịch",
   "more": "Hiện thêm {count}",
   "noPriceShort": "Chưa có giá",
   "kind": {
-    "in": "Nhận",
     "out": "Chuyển đi",
     "internalIn": "Từ địa chỉ của bạn",
     "internalOut": "Đến địa chỉ của bạn"
@@ -138,5 +138,21 @@
     "i360": "Mỗi 6 giờ",
     "i720": "Mỗi 12 giờ",
     "i1440": "Mỗi ngày"
-  }
+  },
+  "tab": {
+    "hold": "Nắm giữ",
+    "txs": "Giao dịch",
+    "sales": "Bán",
+    "addr": "Địa chỉ"
+  },
+  "filter": {
+    "in": "Nhận",
+    "all": "Tất cả",
+    "missing": "Thiếu giá"
+  },
+  "allChains": "Tất cả coin",
+  "missingNote": "{count} thiếu giá",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "status": "Trạng thái đồng bộ"
 }

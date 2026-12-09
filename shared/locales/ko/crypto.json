@@ -37,7 +37,9 @@
   },
   "method": {
     "fifo": "선입선출",
-    "avg": "평균 원가"
+    "avg": "평균 원가",
+    "label": "원가 방식",
+    "hint": "보유 원가와 실현 및 미실현 손익에 영향을 줍니다. 누적 수령 원가와 희석 원가는 바뀌지 않습니다. 이 기기에만 저장됩니다."
   },
   "missingPrice": "수령 {count}건에 가격이 없습니다. 열어서 입력하세요",
   "s": {
@@ -51,14 +53,14 @@
     "realized": "실현 손익",
     "holding": "보유량",
     "diluted": "손익분기 가격",
-    "dilutedSub": "남은 보유량을 이 가격에 팔면 총손익이 0이 됩니다",
     "recovered": "이미 회수함",
     "current": "현재가",
     "value": "평가액 {value}",
     "noPrice": "조회 불가",
     "unrealized": "미실현 손익",
     "sentOut": "온체인 송금",
-    "sentOutSub": "대조용이며 매도로 계산하지 않습니다"
+    "sentOutSub": "대조용이며 매도로 계산하지 않습니다",
+    "dilutedShort": "손익분기 가격"
   },
   "short": "매도가 보유량을 {amount} 초과합니다",
   "sales": "매도 {count}건",
@@ -73,13 +75,11 @@
   "note": "메모",
   "notePh": "선택 사항",
   "txs": "거래 {count}건",
-  "showAll": "송금 표시",
   "txsFoot": "단가는 거래가 확인된 분의 USD 시가입니다.",
   "noTxs": "거래가 없습니다",
   "more": "{count}건 더 보기",
   "noPriceShort": "가격 없음",
   "kind": {
-    "in": "수령",
     "out": "송금",
     "internalIn": "내 주소에서",
     "internalOut": "내 주소로"
@@ -138,5 +138,21 @@
     "i360": "6시간마다",
     "i720": "12시간마다",
     "i1440": "매일"
-  }
+  },
+  "tab": {
+    "hold": "보유",
+    "txs": "거래",
+    "sales": "매도",
+    "addr": "주소"
+  },
+  "filter": {
+    "in": "수령",
+    "all": "전체",
+    "missing": "가격 없음"
+  },
+  "allChains": "전체 코인",
+  "missingNote": "가격 없음 {count}건",
+  "copy": "복사",
+  "copied": "복사됨",
+  "status": "동기화 상태"
 }

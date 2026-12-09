@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Coste medio"
+    "avg": "Coste medio",
+    "label": "Método de coste",
+    "hint": "Afecta al coste de la tenencia y a las ganancias realizadas y no realizadas; el coste acumulado de cobros y el coste diluido no cambian. Solo se guarda en este dispositivo."
   },
   "missingPrice": {
     "one": "{count} cobro sin precio; ábrelo e introdúcelo",
@@ -60,14 +62,14 @@
     "realized": "G/P realizada",
     "holding": "En cartera",
     "diluted": "Precio de equilibrio",
-    "dilutedSub": "Si vendes la posición restante a este precio, la ganancia total es cero",
     "recovered": "Ya recuperado",
     "current": "Precio actual",
     "value": "Valor {value}",
     "noPrice": "No disponible",
     "unrealized": "G/P no realizada",
     "sentOut": "Enviado en cadena",
-    "sentOutSub": "Para conciliar, no cuenta como venta"
+    "sentOutSub": "Para conciliar, no cuenta como venta",
+    "dilutedShort": "Precio de equilibrio"
   },
   "short": "La venta supera lo disponible en {amount}",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} transacción",
     "other": "{count} transacciones"
   },
-  "showAll": "Mostrar transferencias",
   "txsFoot": "El precio es la apertura en USD del minuto en que se confirmó la transacción.",
   "noTxs": "Sin transacciones",
   "more": "Mostrar {count} más",
   "noPriceShort": "Sin precio",
   "kind": {
-    "in": "Recibido",
     "out": "Enviado",
     "internalIn": "Desde dirección propia",
     "internalOut": "A dirección propia"
@@ -153,5 +153,21 @@
     "i360": "Cada 6 horas",
     "i720": "Cada 12 horas",
     "i1440": "Cada día"
-  }
+  },
+  "tab": {
+    "hold": "Tenencias",
+    "txs": "Transacciones",
+    "sales": "Ventas",
+    "addr": "Direcciones"
+  },
+  "filter": {
+    "in": "Cobros",
+    "all": "Todo",
+    "missing": "Sin precio"
+  },
+  "allChains": "Todas las monedas",
+  "missingNote": "{count} sin precio",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "status": "Estado de sincronización"
 }

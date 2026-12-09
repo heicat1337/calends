@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Ortalama maliyet"
+    "avg": "Ortalama maliyet",
+    "label": "Maliyet yöntemi",
+    "hint": "Varlık maliyetini ve gerçekleşen ile gerçekleşmemiş K/Z’yi etkiler; toplam alım maliyeti ve seyreltilmiş maliyet değişmez. Yalnızca bu cihazda saklanır."
   },
   "missingPrice": {
     "one": "{count} tahsilatın fiyatı yok; açıp girin",
@@ -60,14 +62,14 @@
     "realized": "Gerçekleşen K/Z",
     "holding": "Eldeki",
     "diluted": "Başabaş fiyatı",
-    "dilutedSub": "Kalan pozisyon bu fiyattan satılırsa toplam kâr/zarar sıfır olur",
     "recovered": "Maliyet çıkarıldı",
     "current": "Güncel fiyat",
     "value": "Değer {value}",
     "noPrice": "Yok",
     "unrealized": "Gerçekleşmemiş K/Z",
     "sentOut": "Zincirde gönderilen",
-    "sentOutSub": "Mutabakat için, satış sayılmaz"
+    "sentOutSub": "Mutabakat için, satış sayılmaz",
+    "dilutedShort": "Başabaş fiyatı"
   },
   "short": "Satış eldeki miktarı {amount} aşıyor",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} işlem",
     "other": "{count} işlem"
   },
-  "showAll": "Transferleri göster",
   "txsFoot": "Fiyat, işlemin onaylandığı dakikanın USD açılış fiyatıdır.",
   "noTxs": "İşlem yok",
   "more": "{count} tane daha göster",
   "noPriceShort": "Fiyat yok",
   "kind": {
-    "in": "Alındı",
     "out": "Gönderildi",
     "internalIn": "Kendi adresinden",
     "internalOut": "Kendi adresine"
@@ -153,5 +153,21 @@
     "i360": "6 saatte bir",
     "i720": "12 saatte bir",
     "i1440": "Günde bir"
-  }
+  },
+  "tab": {
+    "hold": "Varlıklar",
+    "txs": "İşlemler",
+    "sales": "Satışlar",
+    "addr": "Adresler"
+  },
+  "filter": {
+    "in": "Alımlar",
+    "all": "Tümü",
+    "missing": "Fiyatsız"
+  },
+  "allChains": "Tüm coinler",
+  "missingNote": "{count} fiyatsız",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "status": "Eşitleme durumu"
 }

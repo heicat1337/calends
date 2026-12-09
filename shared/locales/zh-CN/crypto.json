@@ -37,7 +37,9 @@
   },
   "method": {
     "fifo": "先进先出",
-    "avg": "平均成本"
+    "avg": "平均成本",
+    "label": "成本方法",
+    "hint": "影响持仓成本、已实现和未实现盈亏；累计收款成本和摊薄成本不受影响。只保存在这台设备上。"
   },
   "missingPrice": "{count} 笔收款缺价格，点开手动填写",
   "s": {
@@ -51,14 +53,14 @@
     "realized": "已实现盈亏",
     "holding": "剩余持仓",
     "diluted": "摊薄成本",
-    "dilutedSub": "回本价：剩余持仓都按这个价卖出时，总盈亏为 0",
     "recovered": "已回本",
     "current": "现价",
     "value": "市值 {value}",
     "noPrice": "暂无",
     "unrealized": "未实现盈亏",
     "sentOut": "链上转出",
-    "sentOutSub": "对账参考，不算作卖出"
+    "sentOutSub": "对账参考，不算作卖出",
+    "dilutedShort": "即回本价"
   },
   "short": "卖出超出可用数量 {amount}",
   "sales": "{count} 笔卖出",
@@ -73,13 +75,11 @@
   "note": "备注",
   "notePh": "可选",
   "txs": "{count} 笔交易",
-  "showAll": "显示转出和互转",
   "txsFoot": "单价取交易确认那一分钟的美元开盘价。",
   "noTxs": "没有交易",
   "more": "再显示 {count} 笔",
   "noPriceShort": "缺价格",
   "kind": {
-    "in": "收款",
     "out": "转出",
     "internalIn": "自有地址转入",
     "internalOut": "转到自有地址"
@@ -138,5 +138,21 @@
     "i360": "每 6 小时",
     "i720": "每 12 小时",
     "i1440": "每天"
-  }
+  },
+  "tab": {
+    "hold": "持仓",
+    "txs": "交易",
+    "sales": "卖出",
+    "addr": "地址"
+  },
+  "filter": {
+    "in": "收款",
+    "all": "全部",
+    "missing": "缺价格"
+  },
+  "allChains": "全部币种",
+  "missingNote": "{count} 笔缺价格",
+  "copy": "复制",
+  "copied": "已复制",
+  "status": "同步状态"
 }

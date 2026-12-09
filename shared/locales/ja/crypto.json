@@ -37,7 +37,9 @@
   },
   "method": {
     "fifo": "先入先出",
-    "avg": "平均原価"
+    "avg": "平均原価",
+    "label": "原価計算方法",
+    "hint": "保有原価と実現・含み損益に影響します。累計受取原価と希薄化原価は変わりません。この端末にのみ保存されます。"
   },
   "missingPrice": "{count}件の受取に価格がありません。開いて入力してください",
   "s": {
@@ -51,14 +53,14 @@
     "realized": "実現損益",
     "holding": "保有量",
     "diluted": "損益分岐価格",
-    "dilutedSub": "残りをこの価格で売ると、損益合計がゼロになります",
     "recovered": "回収済み",
     "current": "現在価格",
     "value": "評価額 {value}",
     "noPrice": "取得できません",
     "unrealized": "含み損益",
     "sentOut": "オンチェーン送金",
-    "sentOutSub": "照合用。売却には含めません"
+    "sentOutSub": "照合用。売却には含めません",
+    "dilutedShort": "損益分岐価格"
   },
   "short": "売却が保有量を {amount} 超えています",
   "sales": "{count}件の売却",
@@ -73,13 +75,11 @@
   "note": "メモ",
   "notePh": "任意",
   "txs": "{count}件の取引",
-  "showAll": "送金も表示",
   "txsFoot": "単価は取引が承認された分の USD 始値です。",
   "noTxs": "取引はありません",
   "more": "さらに {count} 件表示",
   "noPriceShort": "価格なし",
   "kind": {
-    "in": "受取",
     "out": "送金",
     "internalIn": "自分のアドレスから",
     "internalOut": "自分のアドレスへ"
@@ -138,5 +138,21 @@
     "i360": "6 時間ごと",
     "i720": "12 時間ごと",
     "i1440": "毎日"
-  }
+  },
+  "tab": {
+    "hold": "保有",
+    "txs": "取引",
+    "sales": "売却",
+    "addr": "アドレス"
+  },
+  "filter": {
+    "in": "受取",
+    "all": "すべて",
+    "missing": "価格なし"
+  },
+  "allChains": "すべての通貨",
+  "missingNote": "価格なし {count} 件",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "status": "同期状態"
 }

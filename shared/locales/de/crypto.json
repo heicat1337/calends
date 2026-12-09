@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Durchschnittskosten"
+    "avg": "Durchschnittskosten",
+    "label": "Kostenmethode",
+    "hint": "Wirkt auf Bestandskosten sowie realisierten und unrealisierten G/V; kumulierte Eingangskosten und verwässerte Kosten bleiben gleich. Nur auf diesem Gerät gespeichert."
   },
   "missingPrice": {
     "one": "{count} Eingang ohne Kurs; öffnen und eintragen",
@@ -60,14 +62,14 @@
     "realized": "Realisierter G/V",
     "holding": "Bestand",
     "diluted": "Break-even-Preis",
-    "dilutedSub": "Wird der Restbestand zu diesem Preis verkauft, ist der Gesamt-G/V null",
     "recovered": "Bereits zurückgewonnen",
     "current": "Aktueller Kurs",
     "value": "Wert {value}",
     "noPrice": "Nicht verfügbar",
     "unrealized": "Unrealisierter G/V",
     "sentOut": "On-Chain gesendet",
-    "sentOutSub": "Zum Abgleich, zählt nicht als Verkauf"
+    "sentOutSub": "Zum Abgleich, zählt nicht als Verkauf",
+    "dilutedShort": "Break-even-Preis"
   },
   "short": "Verkauf übersteigt den verfügbaren Bestand um {amount}",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} Transaktion",
     "other": "{count} Transaktionen"
   },
-  "showAll": "Überweisungen anzeigen",
   "txsFoot": "Der Kurs ist der USD-Eröffnungskurs der Minute, in der die Transaktion bestätigt wurde.",
   "noTxs": "Keine Transaktionen",
   "more": "{count} weitere anzeigen",
   "noPriceShort": "Kein Kurs",
   "kind": {
-    "in": "Erhalten",
     "out": "Gesendet",
     "internalIn": "Von eigener Adresse",
     "internalOut": "An eigene Adresse"
@@ -153,5 +153,21 @@
     "i360": "Alle 6 Stunden",
     "i720": "Alle 12 Stunden",
     "i1440": "Täglich"
-  }
+  },
+  "tab": {
+    "hold": "Bestand",
+    "txs": "Transaktionen",
+    "sales": "Verkäufe",
+    "addr": "Adressen"
+  },
+  "filter": {
+    "in": "Eingänge",
+    "all": "Alle",
+    "missing": "Ohne Preis"
+  },
+  "allChains": "Alle Coins",
+  "missingNote": "{count} ohne Preis",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "status": "Sync-Status"
 }

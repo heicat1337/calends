@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Coût moyen"
+    "avg": "Coût moyen",
+    "label": "Méthode de coût",
+    "hint": "Influe sur le coût des avoirs et les gains réalisés et latents ; le coût cumulé des réceptions et le coût dilué ne changent pas. Enregistré sur cet appareil uniquement."
   },
   "missingPrice": {
     "one": "{count} encaissement sans cours ; ouvrez-le pour le saisir",
@@ -60,14 +62,14 @@
     "realized": "P/V réalisée",
     "holding": "Détenu",
     "diluted": "Prix d'équilibre",
-    "dilutedSub": "En vendant le reste de la position à ce prix, le résultat total est nul",
     "recovered": "Déjà récupéré",
     "current": "Cours actuel",
     "value": "Valeur {value}",
     "noPrice": "Indisponible",
     "unrealized": "P/V latente",
     "sentOut": "Envoyé on-chain",
-    "sentOutSub": "Pour rapprochement, pas compté comme vente"
+    "sentOutSub": "Pour rapprochement, pas compté comme vente",
+    "dilutedShort": "Seuil de rentabilité"
   },
   "short": "La vente dépasse le disponible de {amount}",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} transaction",
     "other": "{count} transactions"
   },
-  "showAll": "Afficher les transferts",
   "txsFoot": "Le cours est l’ouverture en USD de la minute où la transaction a été confirmée.",
   "noTxs": "Aucune transaction",
   "more": "Afficher {count} de plus",
   "noPriceShort": "Sans cours",
   "kind": {
-    "in": "Reçu",
     "out": "Envoyé",
     "internalIn": "Depuis une adresse à vous",
     "internalOut": "Vers une adresse à vous"
@@ -153,5 +153,21 @@
     "i360": "Toutes les 6 heures",
     "i720": "Toutes les 12 heures",
     "i1440": "Tous les jours"
-  }
+  },
+  "tab": {
+    "hold": "Avoirs",
+    "txs": "Transactions",
+    "sales": "Ventes",
+    "addr": "Adresses"
+  },
+  "filter": {
+    "in": "Réceptions",
+    "all": "Tout",
+    "missing": "Sans prix"
+  },
+  "allChains": "Toutes les cryptos",
+  "missingNote": "{count} sans prix",
+  "copy": "Copier",
+  "copied": "Copié",
+  "status": "État de la synchro"
 }

@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Average cost"
+    "avg": "Average cost",
+    "label": "Cost method",
+    "hint": "Affects holding cost and realized and unrealized P/L; cumulative receipt cost and diluted cost stay the same. Saved on this device only."
   },
   "missingPrice": {
     "one": "{count} receipt has no price; open it and enter one",
@@ -60,14 +62,14 @@
     "realized": "Realized P/L",
     "holding": "Holding",
     "diluted": "Break-even price",
-    "dilutedSub": "Selling the remaining holding at this price brings total P/L to zero",
     "recovered": "Already recovered",
     "current": "Current price",
     "value": "Value {value}",
     "noPrice": "Unavailable",
     "unrealized": "Unrealized P/L",
     "sentOut": "Sent out on-chain",
-    "sentOutSub": "For reconciliation, not counted as sales"
+    "sentOutSub": "For reconciliation, not counted as sales",
+    "dilutedShort": "Break-even price"
   },
   "short": "Sale exceeds available coins by {amount}",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} transaction",
     "other": "{count} transactions"
   },
-  "showAll": "Show transfers",
   "txsFoot": "Price is the USD open of the minute the transaction was confirmed.",
   "noTxs": "No transactions",
   "more": "Show {count} more",
   "noPriceShort": "No price",
   "kind": {
-    "in": "Received",
     "out": "Sent",
     "internalIn": "From own address",
     "internalOut": "To own address"
@@ -153,5 +153,21 @@
     "i360": "Every 6 hours",
     "i720": "Every 12 hours",
     "i1440": "Daily"
-  }
+  },
+  "tab": {
+    "hold": "Holdings",
+    "txs": "Transactions",
+    "sales": "Sales",
+    "addr": "Addresses"
+  },
+  "filter": {
+    "in": "Receipts",
+    "all": "All",
+    "missing": "Missing price"
+  },
+  "allChains": "All coins",
+  "missingNote": "{count} missing a price",
+  "copy": "Copy",
+  "copied": "Copied",
+  "status": "Sync status"
 }

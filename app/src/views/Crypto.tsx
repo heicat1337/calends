@@ -20,10 +20,10 @@ import { money } from '../../../shared/format.ts';
 import { intlLocale, t } from '../../../shared/i18n.ts';
 import { ConfirmButton } from '../components/ConfirmButton.tsx';
 import { Icon } from '../components/icons.tsx';
-import { Seg, Toggle } from '../components/inputs.tsx';
+import { Seg } from '../components/inputs.tsx';
 import { LoadFailed, Sheet } from '../components/overlays.tsx';
 import { Cell, Group, Metric, MetricCards, Toolbar } from '../components/ui.tsx';
-import { api, run, toast } from '../store.ts';
+import { api, copyText, run, toast } from '../store.ts';
 import { DatePicker } from '../components/DatePicker.tsx';
 
 interface CryptoData {
@@ -115,21 +115,32 @@ function useLocalMethod(): [CostMethod, (v: CostMethod) => void] {
   ];
 }
 
-/** 链上收款：BTC/LTC/ETH/SOL 地址收款按上链时价记成本，记录卖出后算盈亏（美元计价） */
+type Tab = 'hold' | 'txs' | 'sales' | 'addr';
+type TxFilter = 'in' | 'all' | 'missing';
+const txKey = (x: CryptoTx) => `${x.chain}:${x.address}:${x.txid}`;
+const PAGE = 50;
+
+/**
+ * 链上收款：BTC/LTC/ETH/SOL 地址收款按上链时价记成本，记录卖出后算盈亏（美元计价）。
+ * 持仓、交易、卖出、地址分成四页，各链只把持仓、市值和盈亏放在最前面，缺价格的收款可以一键筛出来补
+ */
 export function Crypto() {
   const [data, setData] = useState<CryptoData>();
   const [failed, setFailed] = useState(false);
   const [method, setMethod] = useLocalMethod();
   const [core, setCore] = useLocalCore();
+  const [tab, setTab] = useState<Tab>('hold');
+  const [txFilter, setTxFilter] = useState<TxFilter>('in');
+  const [txChain, setTxChain] = useState<CryptoChain | 'all'>('all');
+  const [limit, setLimit] = useState(PAGE);
   const [coreOpen, setCoreOpen] = useState<CryptoChain>();
   const [autoOpen, setAutoOpen] = useState(false);
   const [syncing, setSyncing] = useState<string>();
   const [addOpen, setAddOpen] = useState(false);
+  const [addressOpen, setAddressOpen] = useState<CryptoAddress>();
   const [lookup, setLookup] = useState<CryptoAddress>();
   const [sale, setSale] = useState<CryptoSale | 'new'>();
   const [tx, setTx] = useState<CryptoTx>();
-  const [showAll, setShowAll] = useState(false);
-  const [limit, setLimit] = useState(100);
   const stop = useRef(false);
 
   const load = useCallback(async () => {
@@ -203,170 +214,206 @@ export function Crypto() {
 
   const total = (f: (s: ChainSummary) => number | null) => summaries.reduce<number | null>((n, s) => (n == null || f(s) == null ? null : n + f(s)!), 0);
   const own = useMemo(() => new Set((data?.addresses ?? []).map((a) => `${a.chain}:${a.address.toLowerCase()}`)), [data]);
-  const lotKeys = useMemo(() => new Set(summaries.flatMap((s) => s.lots.map((l) => `${l.tx.chain}:${l.tx.address}:${l.tx.txid}`))), [summaries]);
-  const rows = (data?.txs ?? []).filter((x) => showAll || (x.dir === 'in' && lotKeys.has(`${x.chain}:${x.address}:${x.txid}`)));
+  const lots = useMemo(() => summaries.flatMap((s) => s.lots), [summaries]);
+  const lotKeys = useMemo(() => new Set(lots.map((l) => txKey(l.tx))), [lots]);
+  const missingKeys = useMemo(() => new Set(lots.filter((l) => l.price == null).map((l) => txKey(l.tx))), [lots]);
+  const missing = missingKeys.size;
+  const txChains = CRYPTO_CHAINS.filter((c) => data?.txs.some((x) => x.chain === c));
+  const rows = (data?.txs ?? []).filter(
+    (x) =>
+      (txChain === 'all' || x.chain === txChain) &&
+      (txFilter === 'all' || (txFilter === 'missing' ? missingKeys.has(txKey(x)) : x.dir === 'in' && lotKeys.has(txKey(x)))),
+  );
+
+  /** 从持仓页的汇总跳到对应的明细：交易页按链或缺价格筛好 */
+  const showTxs = (filter: TxFilter, chain: CryptoChain | 'all' = 'all') => {
+    setTxFilter(filter);
+    setTxChain(chain);
+    setLimit(PAGE);
+    setTab('txs');
+  };
+  const add = tab === 'sales' ? () => setSale('new') : () => setAddOpen(true);
+  const addLabel = tab === 'sales' ? t('crypto.addSale') : t('crypto.addAddress');
+  const missingNote = (s: ChainSummary) => <span style={{ color: 'var(--orange)' }}>{t('crypto.missingNote', { count: s.missingPrice })}</span>;
 
   if (failed && !data) return <LoadFailed onRetry={() => void load()} />;
   return (
     <>
-      <Toolbar title={t('crypto.title')} sub={t('crypto.sub')} onAdd={() => setAddOpen(true)} addLabel={t('crypto.addAddress')}>
-        <button className="btn d-only" disabled={!!syncing || !data?.addresses.length} onClick={() => void syncAll()}>
+      <Toolbar title={t('crypto.title')} sub={t('crypto.sub')} onAdd={add} addLabel={addLabel}>
+        {data && (
+          <Seg
+            small
+            value={tab}
+            onChange={setTab}
+            options={[
+              ['hold', t('crypto.tab.hold')],
+              ['txs', t('crypto.tab.txs')],
+              ['sales', `${t('crypto.tab.sales')} ${data.sales.length}`],
+              ['addr', `${t('crypto.tab.addr')} ${data.addresses.length}`],
+            ]}
+          />
+        )}
+        <button className="btn" disabled={!!syncing || !data?.addresses.length} onClick={() => void syncAll()}>
           <Icon name="download" /> {syncing ? t('crypto.syncing') : t('crypto.syncAll')}
         </button>
-        <button className="btn primary d-only" onClick={() => setAddOpen(true)}>
-          <Icon name="plus" /> {t('crypto.addAddress')}
+        <button className="btn primary d-only" onClick={add}>
+          <Icon name="plus" /> {addLabel}
         </button>
       </Toolbar>
       <div className="page fade-in stack">
-        {!data ? null : (
+        {!data ? null : tab === 'hold' ? (
           <>
             <MetricCards>
-              <Metric label={t('crypto.m.cost')} value={usd(total((s) => s.cost) ?? NaN)} />
-              <Metric label={t('crypto.m.realized')} value={signed(total((s) => s.realized))} valueStyle={tone(total((s) => s.realized))} />
               <Metric label={t('crypto.m.value')} value={usd(total((s) => (s.current == null ? null : s.holding * s.current)) ?? NaN)} />
               <Metric label={t('crypto.m.unrealized')} value={signed(total((s) => s.unrealized))} valueStyle={tone(total((s) => s.unrealized))} />
+              <Metric label={t('crypto.m.realized')} value={signed(total((s) => s.realized))} valueStyle={tone(total((s) => s.realized))} />
+              <Metric label={t('crypto.m.cost')} value={usd(total((s) => s.cost) ?? NaN)} />
             </MetricCards>
 
-            <Seg
-              value={method}
-              onChange={setMethod}
-              options={[
-                ['fifo', t('crypto.method.fifo')],
-                ['avg', t('crypto.method.avg')],
-              ]}
-            />
+            {missing > 0 && (
+              <Group>
+                <Cell
+                  label={<span style={{ color: 'var(--orange)' }}>{t('crypto.missingPrice', { count: missing })}</span>}
+                  onClick={() => showTxs('missing')}
+                />
+              </Group>
+            )}
+
+            {summaries.length === 0 && (
+              <Group foot={t('crypto.addressHint')}>
+                <Cell label={t('crypto.noAddresses')} onClick={() => setAddOpen(true)}>
+                  {t('crypto.addAddress')}
+                </Cell>
+              </Group>
+            )}
 
             {summaries.map((s) => (
-              <Group key={s.chain} title={s.chain} foot={s.missingPrice ? t('crypto.missingPrice', { count: s.missingPrice }) : undefined}>
+              <Group key={s.chain} title={s.chain}>
+                <div className="crypto-chain-head">
+                  <MetricCards inline>
+                    <Metric
+                      label={t('crypto.s.holding')}
+                      value={coin(s.holding, s.chain)}
+                      note={s.current == null ? undefined : t('crypto.s.value', { value: usd(s.holding * s.current) })}
+                    />
+                    <Metric
+                      label={t('crypto.s.unrealized')}
+                      value={signed(s.unrealized)}
+                      valueStyle={tone(s.unrealized)}
+                      note={`${t('crypto.s.current')} ${s.current == null ? t('crypto.s.noPrice') : usd(s.current)}`}
+                    />
+                    <Metric
+                      label={t('crypto.s.cost')}
+                      value={usd(s.holdingCost)}
+                      note={s.holdingAvg == null ? undefined : t('crypto.s.avg', { price: usd(s.holdingAvg) })}
+                    />
+                    {/* 回本价：剩余持仓都按这个价卖出时总盈亏为 0，与成本方法无关 */}
+                    <Metric
+                      label={t('crypto.s.diluted')}
+                      value={s.diluted == null ? '—' : s.diluted <= 0 ? t('crypto.s.recovered') : usd(s.diluted)}
+                      note={s.diluted == null ? undefined : t('crypto.s.dilutedShort')}
+                    />
+                  </MetricCards>
+                </div>
+                {/* 累计收款成本不随卖出变化，持仓成本在上面按所选方法扣减 */}
                 <Cell
                   label={t('crypto.s.received')}
-                  sub={`${t('crypto.s.receivedSub', { count: s.lots.length })} / ${t('crypto.s.receivedCost', { cost: usd(s.cost), price: usd(s.received > 0 ? s.cost / s.received : NaN) })}`}
+                  sub={
+                    s.missingPrice > 0
+                      ? missingNote(s)
+                      : `${t('crypto.s.receivedSub', { count: s.lots.length })} / ${t('crypto.s.receivedCost', { cost: usd(s.cost), price: usd(s.received > 0 ? s.cost / s.received : NaN) })}`
+                  }
+                  onClick={() => showTxs(s.missingPrice > 0 ? 'missing' : 'in', s.chain)}
                 >
                   {coin(s.received, s.chain)}
                 </Cell>
-                <Cell label={t('crypto.s.sold')} sub={s.sales.length ? t('crypto.s.soldSub', { amount: usd(s.proceeds) }) : undefined}>
-                  {coin(s.sold, s.chain)}
-                </Cell>
-                <Cell label={t('crypto.s.realized')}>
+                <Cell
+                  label={t('crypto.s.realized')}
+                  sub={s.sales.length ? `${t('crypto.s.sold')} ${coin(s.sold, s.chain)} / ${t('crypto.s.soldSub', { amount: usd(s.proceeds) })}` : undefined}
+                  onClick={() => setTab('sales')}
+                >
                   <b style={tone(s.realized)}>{signed(s.realized)}</b>
                 </Cell>
-                <Cell label={t('crypto.s.holding')}>{coin(s.holding, s.chain)}</Cell>
                 <CoreCell chain={s.chain} holding={s.holding} target={core[s.chain]} onClick={() => setCoreOpen(s.chain)} />
-                {/* 持仓成本随卖出变化（按所选的先进先出或平均成本扣除）；累计收款成本在上面「累计收款」里 */}
-                <Cell label={t('crypto.s.cost')} sub={s.holdingAvg == null ? undefined : t('crypto.s.avg', { price: usd(s.holdingAvg) })}>
-                  {usd(s.holdingCost)}
-                </Cell>
-                {s.diluted != null && (
-                  <Cell label={t('crypto.s.diluted')} sub={t('crypto.s.dilutedSub')}>
-                    {s.diluted <= 0 ? t('crypto.s.recovered') : usd(s.diluted)}
+                {s.sentOut > 0 && (
+                  <Cell label={t('crypto.s.sentOut')} sub={t('crypto.s.sentOutSub')} onClick={() => showTxs('all', s.chain)}>
+                    {coin(s.sentOut, s.chain)}
                   </Cell>
                 )}
-                <Cell label={t('crypto.s.current')} sub={s.current == null ? undefined : t('crypto.s.value', { value: usd(s.holding * s.current) })}>
-                  {s.current == null ? t('crypto.s.noPrice') : usd(s.current)}
-                </Cell>
-                <Cell label={t('crypto.s.unrealized')}>
-                  <b style={tone(s.unrealized)}>{signed(s.unrealized)}</b>
-                </Cell>
-                <Cell label={t('crypto.s.sentOut')} sub={t('crypto.s.sentOutSub')}>
-                  {coin(s.sentOut, s.chain)}
-                </Cell>
                 {s.sales
                   .filter((r) => r.short > 0)
                   .map((r) => (
-                    <Cell key={r.sale.id} label={<span style={{ color: 'var(--orange)' }}>{t('crypto.short', { amount: coin(r.short, s.chain) })}</span>}>
+                    <Cell
+                      key={r.sale.id}
+                      label={<span style={{ color: 'var(--orange)' }}>{t('crypto.short', { amount: coin(r.short, s.chain) })}</span>}
+                      onClick={() => setSale(r.sale)}
+                    >
                       {when(r.sale.ts)}
                     </Cell>
                   ))}
               </Group>
             ))}
 
-            <Group
-              title={t('crypto.addresses', { count: data.addresses.length })}
-              action={
-                <button className="btn sm" onClick={() => setAddOpen(true)}>
-                  <Icon name="plus" /> {t('crypto.addAddress')}
-                </button>
-              }
-              foot={t('crypto.addressesFoot')}
-            >
-              {data.addresses.length === 0 && <Cell label={t('crypto.noAddresses')} />}
-              {data.addresses.map((a) => {
-                const key = `${a.chain}:${a.address}`;
-                return (
-                  <AddressRow
-                    key={key}
-                    a={a}
-                    busy={syncing === key}
-                    disabled={!!syncing}
-                    onSync={() => void syncOne(a)}
-                    onLookup={() => setLookup(a)}
-                    onDelete={() =>
-                      void run(async () => {
-                        await api('/api/crypto/addresses', { method: 'DELETE', body: JSON.stringify({ chain: a.chain, address: a.address }) });
-                        await load();
-                      }, t('crypto.deleted'))
-                    }
+            {summaries.length > 0 && (
+              <Group foot={t('crypto.method.hint')}>
+                <Cell label={t('crypto.method.label')}>
+                  <Seg
+                    small
+                    value={method}
+                    onChange={setMethod}
+                    options={[
+                      ['fifo', t('crypto.method.fifo')],
+                      ['avg', t('crypto.method.avg')],
+                    ]}
                   />
-                );
-              })}
-              {data.addresses.length > 0 && (
-                <Cell
-                  label={t('crypto.auto.label')}
-                  sub={data.autoSync.lastRun ? t('crypto.auto.last', { time: when(Math.floor(data.autoSync.lastRun / 1000)) }) : t('crypto.auto.never')}
-                  onClick={() => setAutoOpen(true)}
-                >
-                  {t(`crypto.auto.i${data.autoSync.interval}`)}
                 </Cell>
+              </Group>
+            )}
+          </>
+        ) : tab === 'txs' ? (
+          <>
+            <div className="crypto-filters">
+              <Seg
+                small
+                value={txFilter}
+                onChange={(v) => {
+                  setTxFilter(v);
+                  setLimit(PAGE);
+                }}
+                options={[
+                  ['in', t('crypto.filter.in')],
+                  ['all', t('crypto.filter.all')],
+                  ['missing', missing ? `${t('crypto.filter.missing')} ${missing}` : t('crypto.filter.missing')],
+                ]}
+              />
+              {txChains.length > 1 && (
+                <Seg
+                  small
+                  value={txChain}
+                  onChange={(v) => {
+                    setTxChain(v);
+                    setLimit(PAGE);
+                  }}
+                  options={[['all', t('crypto.allChains')] as [CryptoChain | 'all', string], ...txChains.map((c) => [c, c] as [CryptoChain, string])]}
+                />
               )}
-            </Group>
-
-            <Group
-              title={t('crypto.sales', { count: data.sales.length })}
-              action={
-                <button className="btn sm" onClick={() => setSale('new')}>
-                  <Icon name="plus" /> {t('crypto.addSale')}
-                </button>
-              }
-              foot={t('crypto.salesFoot')}
-            >
-              {data.sales.length === 0 && <Cell label={t('crypto.noSales')} />}
-              {data.sales.map((x) => {
-                const r = summaries.find((s) => s.chain === x.chain)?.sales.find((y) => y.sale.id === x.id);
-                return (
-                  <Cell
-                    key={x.id}
-                    label={`${coin(x.amount, x.chain)} @ ${usd(Number(x.price))}`}
-                    sub={[when(x.ts), r ? t('crypto.s.soldSub', { amount: usd(r.proceeds) }) : '', x.note].filter(Boolean).join(' / ')}
-                    onClick={() => setSale(x)}
-                  >
-                    <b style={tone(r?.pnl ?? null)}>{signed(r?.pnl ?? null)}</b>
-                  </Cell>
-                );
-              })}
-            </Group>
-
-            <Group
-              title={t('crypto.txs', { count: rows.length })}
-              action={<Toggle checked={showAll} onChange={setShowAll} label={t('crypto.showAll')} />}
-              foot={t('crypto.txsFoot')}
-            >
+            </div>
+            <Group title={t('crypto.txs', { count: rows.length })} foot={txFilter === 'missing' ? t('crypto.priceHint') : t('crypto.txsFoot')}>
               {rows.length === 0 && <Cell label={t('crypto.noTxs')} />}
               {rows.slice(0, limit).map((x) => {
                 const internal = x.counterparties.length > 0 && x.counterparties.every((c) => own.has(`${x.chain}:${c.toLowerCase()}`));
                 const price = x.price == null ? null : Number(x.price);
-                const kind =
-                  x.dir === 'in'
-                    ? internal
-                      ? t('crypto.kind.internalIn')
-                      : t('crypto.kind.in')
-                    : internal
-                      ? t('crypto.kind.internalOut')
-                      : t('crypto.kind.out');
+                // 普通收款不再重复标「收款」，只给转出和自有地址互转标出类型
+                const kind = x.dir === 'in' ? (internal ? t('crypto.kind.internalIn') : '') : internal ? t('crypto.kind.internalOut') : t('crypto.kind.out');
                 return (
                   <Cell
                     key={`${x.address}:${x.txid}:${x.dir}`}
-                    label={`${x.dir === 'in' ? '+' : '−'}${coin(x.amount, x.chain)}`}
-                    sub={[when(x.ts), kind, short(x.txid), x.note].filter(Boolean).join(' / ')}
+                    label={
+                      <span
+                        style={x.dir === 'in' && !internal ? { color: 'var(--green)' } : undefined}
+                      >{`${x.dir === 'in' ? '+' : '−'}${coin(x.amount, x.chain)}`}</span>
+                    }
+                    sub={[when(x.ts), kind, x.note].filter(Boolean).join(' / ')}
                     onClick={() => setTx(x)}
                   >
                     {price == null ? (
@@ -383,9 +430,86 @@ export function Crypto() {
               {rows.length > limit && <Cell label={t('crypto.more', { count: rows.length - limit })} onClick={() => setLimit(limit + 200)} />}
             </Group>
           </>
+        ) : tab === 'sales' ? (
+          <Group
+            title={t('crypto.sales', { count: data.sales.length })}
+            action={
+              <button className="btn sm" onClick={() => setSale('new')}>
+                <Icon name="plus" /> {t('crypto.addSale')}
+              </button>
+            }
+            foot={t('crypto.salesFoot')}
+          >
+            {data.sales.length === 0 && <Cell label={t('crypto.noSales')} />}
+            {data.sales.map((x) => {
+              const r = summaries.find((s) => s.chain === x.chain)?.sales.find((y) => y.sale.id === x.id);
+              return (
+                <Cell
+                  key={x.id}
+                  label={`${coin(x.amount, x.chain)} @ ${usd(Number(x.price))}`}
+                  sub={[when(x.ts), r ? t('crypto.s.soldSub', { amount: usd(r.proceeds) }) : '', x.note].filter(Boolean).join(' / ')}
+                  onClick={() => setSale(x)}
+                >
+                  <b style={tone(r?.pnl ?? null)}>{signed(r?.pnl ?? null)}</b>
+                </Cell>
+              );
+            })}
+          </Group>
+        ) : (
+          <Group
+            title={t('crypto.addresses', { count: data.addresses.length })}
+            action={
+              <button className="btn sm" onClick={() => setAddOpen(true)}>
+                <Icon name="plus" /> {t('crypto.addAddress')}
+              </button>
+            }
+            foot={t('crypto.addressesFoot')}
+          >
+            {data.addresses.length === 0 && <Cell label={t('crypto.noAddresses')} />}
+            {data.addresses.map((a) => {
+              const key = `${a.chain}:${a.address}`;
+              return (
+                <Cell
+                  key={key}
+                  label={`${a.chain} / ${a.label || short(a.address)}`}
+                  sub={`${a.label ? `${short(a.address)} / ` : ''}${addressStatus(a, syncing === key)}`}
+                  onClick={() => setAddressOpen(a)}
+                />
+              );
+            })}
+            {data.addresses.length > 0 && (
+              <Cell
+                label={t('crypto.auto.label')}
+                sub={data.autoSync.lastRun ? t('crypto.auto.last', { time: when(Math.floor(data.autoSync.lastRun / 1000)) }) : t('crypto.auto.never')}
+                onClick={() => setAutoOpen(true)}
+              >
+                {t(`crypto.auto.i${data.autoSync.interval}`)}
+              </Cell>
+            )}
+          </Group>
         )}
       </div>
       {addOpen && <AddAddressSheet onClose={() => setAddOpen(false)} onSaved={load} />}
+      {addressOpen && (
+        <AddressSheet
+          a={addressOpen}
+          busy={syncing === `${addressOpen.chain}:${addressOpen.address}`}
+          disabled={!!syncing}
+          onClose={() => setAddressOpen(undefined)}
+          onSync={() => void syncOne(addressOpen)}
+          onLookup={() => {
+            setLookup(addressOpen);
+            setAddressOpen(undefined);
+          }}
+          onDelete={() =>
+            void run(async () => {
+              await api('/api/crypto/addresses', { method: 'DELETE', body: JSON.stringify({ chain: addressOpen.chain, address: addressOpen.address }) });
+              setAddressOpen(undefined);
+              await load();
+            }, t('crypto.deleted'))
+          }
+        />
+      )}
       {autoOpen && data && (
         <AutoSyncSheet
           value={data.autoSync.interval}
@@ -414,10 +538,15 @@ export function Crypto() {
   );
 }
 
-function AddressRow({
+const addressStatus = (a: CryptoAddress, busy: boolean) =>
+  busy ? t('crypto.syncing') : a.syncedAt ? `${a.complete ? t('crypto.complete') : t('crypto.partial')} / ${when(a.syncedAt)}` : t('crypto.neverSynced');
+
+/** 一个地址的详情：完整地址可复制，同步、按交易添加和删除都收在这里，列表行只显示名字和同步状态 */
+function AddressSheet({
   a,
   busy,
   disabled,
+  onClose,
   onSync,
   onLookup,
   onDelete,
@@ -425,38 +554,40 @@ function AddressRow({
   a: CryptoAddress;
   busy: boolean;
   disabled: boolean;
+  onClose: () => void;
   onSync: () => void;
-  /** 按交易 ID 添加 */
-  onLookup?: () => void;
+  onLookup: () => void;
   onDelete: () => void;
 }) {
-  const status = busy
-    ? t('crypto.syncing')
-    : a.syncedAt
-      ? `${a.complete ? t('crypto.complete') : t('crypto.partial')} / ${when(a.syncedAt)}`
-      : t('crypto.neverSynced');
   return (
-    <div className="cell crypto-address">
-      <span className="cell-l">
-        {a.chain} / {a.label || short(a.address)}
-        <small style={{ wordBreak: 'break-all' }}>
-          {a.address} / {status}
-        </small>
-      </span>
-      <span className="cell-r" style={{ gap: 8, display: 'flex' }}>
-        {onLookup && (
-          <button className="btn sm" disabled={disabled} onClick={onLookup}>
+    <Sheet
+      narrow
+      title={`${a.chain} / ${a.label || short(a.address)}`}
+      onClose={onClose}
+      foot={
+        <>
+          <ConfirmButton onConfirm={onDelete} disabled={disabled} hint={t('crypto.deleteHint')}>
+            {t('crypto.delete')}
+          </ConfirmButton>
+          <span className="grow" />
+          <button className="btn" disabled={disabled} onClick={onLookup}>
             <Icon name="plus" /> {t('crypto.addTx')}
           </button>
-        )}
-        <button className="btn sm" disabled={disabled} onClick={onSync}>
-          <Icon name="download" /> {t('crypto.sync')}
-        </button>
-        <ConfirmButton onConfirm={onDelete} disabled={disabled} hint={t('crypto.deleteHint')}>
-          {t('crypto.delete')}
-        </ConfirmButton>
-      </span>
-    </div>
+          <button className="btn primary" disabled={disabled} onClick={onSync}>
+            <Icon name="download" /> {busy ? t('crypto.syncing') : t('crypto.sync')}
+          </button>
+        </>
+      }
+    >
+      <Group>
+        <Cell label={t('crypto.address')} sub={<span style={{ wordBreak: 'break-all' }}>{a.address}</span>}>
+          <button className="btn sm" onClick={() => void copyText(a.address, t('crypto.copied'))}>
+            <Icon name="copy" /> {t('crypto.copy')}
+          </button>
+        </Cell>
+        <Cell label={t('crypto.status')}>{addressStatus(a, busy)}</Cell>
+      </Group>
+    </Sheet>
   );
 }
 
