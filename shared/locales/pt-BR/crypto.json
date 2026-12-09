@@ -40,7 +40,9 @@
   },
   "method": {
     "fifo": "PEPS",
-    "avg": "Custo médio"
+    "avg": "Custo médio",
+    "label": "Método de custo",
+    "hint": "Afeta o custo da posição e o lucro realizado e não realizado; o custo acumulado dos recebimentos e o custo diluído não mudam. Salvo apenas neste dispositivo."
   },
   "missingPrice": {
     "one": "{count} recebimento sem cotação; abra e preencha",
@@ -60,14 +62,14 @@
     "realized": "L/P realizado",
     "holding": "Em carteira",
     "diluted": "Preço de equilíbrio",
-    "dilutedSub": "Vendendo a posição restante a este preço, o resultado total é zero",
     "recovered": "Já recuperado",
     "current": "Cotação atual",
     "value": "Valor {value}",
     "noPrice": "Indisponível",
     "unrealized": "L/P não realizado",
     "sentOut": "Enviado on-chain",
-    "sentOutSub": "Para conciliação, não conta como venda"
+    "sentOutSub": "Para conciliação, não conta como venda",
+    "dilutedShort": "Preço de equilíbrio"
   },
   "short": "A venda excede o disponível em {amount}",
   "sales": {
@@ -88,13 +90,11 @@
     "one": "{count} transação",
     "other": "{count} transações"
   },
-  "showAll": "Mostrar transferências",
   "txsFoot": "A cotação é a abertura em USD do minuto em que a transação foi confirmada.",
   "noTxs": "Nenhuma transação",
   "more": "Mostrar mais {count}",
   "noPriceShort": "Sem cotação",
   "kind": {
-    "in": "Recebido",
     "out": "Enviado",
     "internalIn": "De endereço próprio",
     "internalOut": "Para endereço próprio"
@@ -153,5 +153,21 @@
     "i360": "A cada 6 horas",
     "i720": "A cada 12 horas",
     "i1440": "Diariamente"
-  }
+  },
+  "tab": {
+    "hold": "Posição",
+    "txs": "Transações",
+    "sales": "Vendas",
+    "addr": "Endereços"
+  },
+  "filter": {
+    "in": "Recebimentos",
+    "all": "Tudo",
+    "missing": "Sem preço"
+  },
+  "allChains": "Todas as moedas",
+  "missingNote": "{count} sem preço",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "status": "Status da sincronização"
 }

@@ -37,7 +37,9 @@
   },
   "method": {
     "fifo": "FIFO",
-    "avg": "Biaya rata-rata"
+    "avg": "Biaya rata-rata",
+    "label": "Metode biaya",
+    "hint": "Memengaruhi biaya kepemilikan serta laba/rugi terealisasi dan belum terealisasi; biaya kumulatif penerimaan dan biaya terdilusi tidak berubah. Hanya disimpan di perangkat ini."
   },
   "missingPrice": "{count} penerimaan tanpa harga; buka dan isi",
   "s": {
@@ -51,14 +53,14 @@
     "realized": "Laba/rugi terealisasi",
     "holding": "Dimiliki",
     "diluted": "Harga impas",
-    "dilutedSub": "Jika sisa kepemilikan dijual di harga ini, total laba/rugi menjadi nol",
     "recovered": "Sudah balik modal",
     "current": "Harga saat ini",
     "value": "Nilai {value}",
     "noPrice": "Tidak tersedia",
     "unrealized": "Laba/rugi belum terealisasi",
     "sentOut": "Dikirim on-chain",
-    "sentOutSub": "Untuk rekonsiliasi, tidak dihitung sebagai penjualan"
+    "sentOutSub": "Untuk rekonsiliasi, tidak dihitung sebagai penjualan",
+    "dilutedShort": "Harga impas"
   },
   "short": "Penjualan melebihi jumlah tersedia sebesar {amount}",
   "sales": "{count} penjualan",
@@ -73,13 +75,11 @@
   "note": "Catatan",
   "notePh": "Opsional",
   "txs": "{count} transaksi",
-  "showAll": "Tampilkan transfer",
   "txsFoot": "Harga adalah harga pembukaan USD pada menit transaksi dikonfirmasi.",
   "noTxs": "Tidak ada transaksi",
   "more": "Tampilkan {count} lagi",
   "noPriceShort": "Tanpa harga",
   "kind": {
-    "in": "Diterima",
     "out": "Dikirim",
     "internalIn": "Dari alamat sendiri",
     "internalOut": "Ke alamat sendiri"
@@ -138,5 +138,21 @@
     "i360": "Setiap 6 jam",
     "i720": "Setiap 12 jam",
     "i1440": "Setiap hari"
-  }
+  },
+  "tab": {
+    "hold": "Kepemilikan",
+    "txs": "Transaksi",
+    "sales": "Penjualan",
+    "addr": "Alamat"
+  },
+  "filter": {
+    "in": "Penerimaan",
+    "all": "Semua",
+    "missing": "Tanpa harga"
+  },
+  "allChains": "Semua koin",
+  "missingNote": "{count} tanpa harga",
+  "copy": "Salin",
+  "copied": "Tersalin",
+  "status": "Status sinkron"
 }
