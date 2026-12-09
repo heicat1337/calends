@@ -154,5 +154,6 @@
   "missingNote": "価格なし {count} 件",
   "copy": "コピー",
   "copied": "コピーしました",
-  "status": "同期状態"
+  "status": "同期状態",
+  "monthIn": "受取 {amount}"
 }

@@ -169,5 +169,6 @@
   "missingNote": "{count} sin precio",
   "copy": "Copiar",
   "copied": "Copiado",
-  "status": "Estado de sincronización"
+  "status": "Estado de sincronización",
+  "monthIn": "Cobrado {amount}"
 }

@@ -154,5 +154,6 @@
   "missingNote": "가격 없음 {count}건",
   "copy": "복사",
   "copied": "복사됨",
-  "status": "동기화 상태"
+  "status": "동기화 상태",
+  "monthIn": "수령 {amount}"
 }

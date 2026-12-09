@@ -154,5 +154,6 @@
   "missingNote": "{count} 筆缺價格",
   "copy": "複製",
   "copied": "已複製",
-  "status": "同步狀態"
+  "status": "同步狀態",
+  "monthIn": "收款 {amount}"
 }
