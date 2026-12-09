@@ -52,6 +52,20 @@ const tone = (n: number | null) => (n == null || !Number.isFinite(n) || n === 0 
 const coin = (n: number | string, chain: CryptoChain) =>
   `${Number(n).toLocaleString(intlLocale(), { maximumFractionDigits: chain === 'ETH' ? 6 : chain === 'SOL' ? 9 : 8 })} ${chain}`;
 const when = (ts: number) => new Date(ts * 1000).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' });
+/** 交易按月分组时，行里只写几号几点，月份在分组标题里 */
+const dayTime = (ts: number) => new Date(ts * 1000).toLocaleString(intlLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const monthOf = (ts: number) => toLocalParts(ts)[0].slice(0, 7);
+const monthLabel = (month: string) => new Date(`${month}-01T00:00:00`).toLocaleDateString(intlLocale(), { year: 'numeric', month: 'long' });
+/** 交易已按时间倒序，相邻同月的归到一组 */
+function months(list: CryptoTx[]): Array<[string, CryptoTx[]]> {
+  const out: Array<[string, CryptoTx[]]> = [];
+  for (const x of list) {
+    const m = monthOf(x.ts);
+    if (out.at(-1)?.[0] === m) out.at(-1)![1].push(x);
+    else out.push([m, [x]]);
+  }
+  return out;
+}
 const short = (s: string) => (s.length > 18 ? `${s.slice(0, 8)}…${s.slice(-6)}` : s);
 /** Unix 秒 ↔ 本地日期「YYYY-MM-DD」与时刻「HH:MM」（按浏览器时区） */
 const toLocalParts = (ts: number): [string, string] => {
@@ -92,22 +106,25 @@ function useLocalCore(): [CoreTargets, (chain: CryptoChain, v: string | null) =>
     },
   ];
 }
-const METHOD_KEY = 'calends:crypto-method';
-/** 成本方法只存在本机：不进同步偏好，免得改动 MCP 的偏好清单 */
-function useLocalMethod(): [CostMethod, (v: CostMethod) => void] {
-  const [m, setM] = useState<CostMethod>(() => {
+/**
+ * 只存在本机的选择（成本方法、当前页签、交易筛选）：不进同步偏好，免得改动 MCP 的偏好清单。
+ * 读到不认识的值（旧版本或手改）就用默认值
+ */
+function useLocalChoice<T extends string>(key: string, allowed: readonly T[], fallback: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => {
     try {
-      return localStorage.getItem(METHOD_KEY) === 'avg' ? 'avg' : 'fifo';
+      const raw = localStorage.getItem(key);
+      return allowed.includes(raw as T) ? (raw as T) : fallback;
     } catch {
-      return 'fifo';
+      return fallback;
     }
   });
   return [
-    m,
-    (v) => {
-      setM(v);
+    v,
+    (next) => {
+      setV(next);
       try {
-        localStorage.setItem(METHOD_KEY, v);
+        localStorage.setItem(key, next);
       } catch {
         /* 隐私模式 */
       }
@@ -115,8 +132,11 @@ function useLocalMethod(): [CostMethod, (v: CostMethod) => void] {
   ];
 }
 
-type Tab = 'hold' | 'txs' | 'sales' | 'addr';
-type TxFilter = 'in' | 'all' | 'missing';
+const TABS = ['hold', 'txs', 'sales', 'addr'] as const;
+type Tab = (typeof TABS)[number];
+const TX_FILTERS = ['in', 'all', 'missing'] as const;
+type TxFilter = (typeof TX_FILTERS)[number];
+const TX_CHAINS = ['all', ...CRYPTO_CHAINS] as const;
 const txKey = (x: CryptoTx) => `${x.chain}:${x.address}:${x.txid}`;
 const PAGE = 50;
 
@@ -127,15 +147,17 @@ const PAGE = 50;
 export function Crypto() {
   const [data, setData] = useState<CryptoData>();
   const [failed, setFailed] = useState(false);
-  const [method, setMethod] = useLocalMethod();
+  const [method, setMethod] = useLocalChoice<CostMethod>('calends:crypto-method', ['fifo', 'avg'], 'fifo');
   const [core, setCore] = useLocalCore();
-  const [tab, setTab] = useState<Tab>('hold');
-  const [txFilter, setTxFilter] = useState<TxFilter>('in');
-  const [txChain, setTxChain] = useState<CryptoChain | 'all'>('all');
+  // 当前页签和交易筛选记在本机，刷新后回到上次看的地方
+  const [tab, setTab] = useLocalChoice<Tab>('calends:crypto-tab', TABS, 'hold');
+  const [txFilter, setTxFilter] = useLocalChoice<TxFilter>('calends:crypto-tx-filter', TX_FILTERS, 'in');
+  const [savedChain, setTxChain] = useLocalChoice<CryptoChain | 'all'>('calends:crypto-tx-chain', TX_CHAINS, 'all');
   const [limit, setLimit] = useState(PAGE);
   const [coreOpen, setCoreOpen] = useState<CryptoChain>();
   const [autoOpen, setAutoOpen] = useState(false);
   const [syncing, setSyncing] = useState<string>();
+  const [progress, setProgress] = useState<[number, number]>();
   const [addOpen, setAddOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState<CryptoAddress>();
   const [lookup, setLookup] = useState<CryptoAddress>();
@@ -195,7 +217,16 @@ export function Crypto() {
     }
   };
   const syncAll = async () => {
-    for (const a of data?.addresses ?? []) if (!stop.current) await syncOne(a);
+    const list = data?.addresses ?? [];
+    try {
+      for (const [i, a] of list.entries()) {
+        if (stop.current) break;
+        setProgress([i + 1, list.length]);
+        await syncOne(a);
+      }
+    } finally {
+      setProgress(undefined);
+    }
   };
 
   const summaries = useMemo(() => {
@@ -214,11 +245,14 @@ export function Crypto() {
 
   const total = (f: (s: ChainSummary) => number | null) => summaries.reduce<number | null>((n, s) => (n == null || f(s) == null ? null : n + f(s)!), 0);
   const own = useMemo(() => new Set((data?.addresses ?? []).map((a) => `${a.chain}:${a.address.toLowerCase()}`)), [data]);
+  const isOwn = (x: CryptoTx) => x.counterparties.length > 0 && x.counterparties.every((c) => own.has(`${x.chain}:${c.toLowerCase()}`));
   const lots = useMemo(() => summaries.flatMap((s) => s.lots), [summaries]);
   const lotKeys = useMemo(() => new Set(lots.map((l) => txKey(l.tx))), [lots]);
   const missingKeys = useMemo(() => new Set(lots.filter((l) => l.price == null).map((l) => txKey(l.tx))), [lots]);
   const missing = missingKeys.size;
   const txChains = CRYPTO_CHAINS.filter((c) => data?.txs.some((x) => x.chain === c));
+  // 记住的币种已经没有交易（删了地址）或只剩一种币时，按全部显示，免得列表空着又看不到筛选
+  const txChain = savedChain !== 'all' && txChains.length > 1 && txChains.includes(savedChain) ? savedChain : 'all';
   const rows = (data?.txs ?? []).filter(
     (x) =>
       (txChain === 'all' || x.chain === txChain) &&
@@ -254,7 +288,8 @@ export function Crypto() {
           />
         )}
         <button className="btn" disabled={!!syncing || !data?.addresses.length} onClick={() => void syncAll()}>
-          <Icon name="download" /> {syncing ? t('crypto.syncing') : t('crypto.syncAll')}
+          <Icon name="download" />{' '}
+          {syncing ? (progress && progress[1] > 1 ? `${t('crypto.syncing')} ${progress[0]}/${progress[1]}` : t('crypto.syncing')) : t('crypto.syncAll')}
         </button>
         <button className="btn primary d-only" onClick={add}>
           <Icon name="plus" /> {addLabel}
@@ -397,38 +432,67 @@ export function Crypto() {
                   options={[['all', t('crypto.allChains')] as [CryptoChain | 'all', string], ...txChains.map((c) => [c, c] as [CryptoChain, string])]}
                 />
               )}
+              <span className="crypto-count">{t('crypto.txs', { count: rows.length })}</span>
             </div>
-            <Group title={t('crypto.txs', { count: rows.length })} foot={txFilter === 'missing' ? t('crypto.priceHint') : t('crypto.txsFoot')}>
-              {rows.length === 0 && <Cell label={t('crypto.noTxs')} />}
-              {rows.slice(0, limit).map((x) => {
-                const internal = x.counterparties.length > 0 && x.counterparties.every((c) => own.has(`${x.chain}:${c.toLowerCase()}`));
-                const price = x.price == null ? null : Number(x.price);
-                // 普通收款不再重复标「收款」，只给转出和自有地址互转标出类型
-                const kind = x.dir === 'in' ? (internal ? t('crypto.kind.internalIn') : '') : internal ? t('crypto.kind.internalOut') : t('crypto.kind.out');
-                return (
-                  <Cell
-                    key={`${x.address}:${x.txid}:${x.dir}`}
-                    label={
-                      <span
-                        style={x.dir === 'in' && !internal ? { color: 'var(--green)' } : undefined}
-                      >{`${x.dir === 'in' ? '+' : '−'}${coin(x.amount, x.chain)}`}</span>
-                    }
-                    sub={[when(x.ts), kind, x.note].filter(Boolean).join(' / ')}
-                    onClick={() => setTx(x)}
-                  >
-                    {price == null ? (
-                      <span style={{ color: 'var(--orange)' }}>{t('crypto.noPriceShort')}</span>
+            {rows.length === 0 && (
+              <Group>
+                <Cell label={t('crypto.noTxs')} />
+              </Group>
+            )}
+            {/* 按月分组：月份右侧是这个月外部收款的美元合计，有缺价格的收款时不给不完整的合计，改为提示几笔缺价格 */}
+            {months(rows.slice(0, limit)).map(([month, list], i, all) => {
+              const income = rows.filter((x) => monthOf(x.ts) === month && x.dir === 'in' && !isOwn(x));
+              const unpriced = income.filter((x) => x.price == null).length;
+              const sum = income.reduce((n, x) => n + Number(x.amount) * Number(x.price), 0);
+              return (
+                <Group
+                  key={month}
+                  title={monthLabel(month)}
+                  action={
+                    income.length === 0 ? undefined : unpriced ? (
+                      <small style={{ color: 'var(--orange)' }}>{t('crypto.missingNote', { count: unpriced })}</small>
                     ) : (
-                      <span>
-                        {usd(Number(x.amount) * price)}
-                        <small style={{ display: 'block', opacity: 0.6 }}>@ {usd(price)}</small>
-                      </span>
-                    )}
-                  </Cell>
-                );
-              })}
-              {rows.length > limit && <Cell label={t('crypto.more', { count: rows.length - limit })} onClick={() => setLimit(limit + 200)} />}
-            </Group>
+                      <small>{t('crypto.monthIn', { amount: usd(sum) })}</small>
+                    )
+                  }
+                  foot={i === all.length - 1 && rows.length <= limit ? (txFilter === 'missing' ? t('crypto.priceHint') : t('crypto.txsFoot')) : undefined}
+                >
+                  {list.map((x) => {
+                    const internal = isOwn(x);
+                    const price = x.price == null ? null : Number(x.price);
+                    // 普通收款不再重复标「收款」，只给转出和自有地址互转标出类型
+                    const kind =
+                      x.dir === 'in' ? (internal ? t('crypto.kind.internalIn') : '') : internal ? t('crypto.kind.internalOut') : t('crypto.kind.out');
+                    return (
+                      <Cell
+                        key={`${x.address}:${x.txid}:${x.dir}`}
+                        label={
+                          <span
+                            style={x.dir === 'in' && !internal ? { color: 'var(--green)' } : undefined}
+                          >{`${x.dir === 'in' ? '+' : '−'}${coin(x.amount, x.chain)}`}</span>
+                        }
+                        sub={[dayTime(x.ts), kind, x.note].filter(Boolean).join(' / ')}
+                        onClick={() => setTx(x)}
+                      >
+                        {price == null ? (
+                          <span style={{ color: 'var(--orange)' }}>{t('crypto.noPriceShort')}</span>
+                        ) : (
+                          <span>
+                            {usd(Number(x.amount) * price)}
+                            <small style={{ display: 'block', opacity: 0.6 }}>@ {usd(price)}</small>
+                          </span>
+                        )}
+                      </Cell>
+                    );
+                  })}
+                </Group>
+              );
+            })}
+            {rows.length > limit && (
+              <Group>
+                <Cell label={t('crypto.more', { count: rows.length - limit })} onClick={() => setLimit(limit + 200)} />
+              </Group>
+            )}
           </>
         ) : tab === 'sales' ? (
           <Group
@@ -878,17 +942,32 @@ function TxSheet({ tx, onClose, onSaved }: { tx: CryptoTx; onClose: () => void; 
           <Cell label={t('crypto.address')}>
             <span style={{ wordBreak: 'break-all' }}>{tx.address}</span>
           </Cell>
-          <Cell label={t('crypto.tx')}>
-            <a href={explorer} target="_blank" rel="noreferrer" style={{ wordBreak: 'break-all' }}>
-              {short(tx.txid)}
-            </a>
+          <Cell
+            label={t('crypto.tx')}
+            sub={
+              <a href={explorer} target="_blank" rel="noreferrer" style={{ wordBreak: 'break-all' }}>
+                {short(tx.txid)}
+              </a>
+            }
+          >
+            <button className="btn sm" onClick={() => void copyText(tx.txid.split('#')[0], t('crypto.copied'))}>
+              <Icon name="copy" /> {t('crypto.copy')}
+            </button>
           </Cell>
           {Number(tx.fee) > 0 && <Cell label={t('crypto.networkFee')}>{coin(tx.fee, tx.chain)}</Cell>}
           <Cell label={t('crypto.priceSource')}>{tx.priceSrc ? t(`crypto.src.${tx.priceSrc}`) : '—'}</Cell>
         </Group>
         <Group foot={t('crypto.priceHint')}>
           <Cell label={t('crypto.unitPrice')}>
-            <input className="num" inputMode="decimal" value={price} placeholder={t('crypto.priceAuto')} onChange={(e) => setPrice(e.target.value)} />
+            <input
+              className="num"
+              inputMode="decimal"
+              // 缺价格时点开就是来补价格的，直接把光标放进单价
+              autoFocus={tx.price == null}
+              value={price}
+              placeholder={t('crypto.priceAuto')}
+              onChange={(e) => setPrice(e.target.value)}
+            />
           </Cell>
           <Cell label={t('crypto.value')}>{price.trim() && valid ? usd(Number(tx.amount) * Number(price)) : '—'}</Cell>
           <Cell label={t('crypto.note')}>

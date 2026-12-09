@@ -154,5 +154,6 @@
   "missingNote": "{count} tanpa harga",
   "copy": "Salin",
   "copied": "Tersalin",
-  "status": "Status sinkron"
+  "status": "Status sinkron",
+  "monthIn": "Diterima {amount}"
 }
