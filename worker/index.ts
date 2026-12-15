@@ -88,7 +88,7 @@ import {
 } from './autobackup.ts';
 import { countServer, countUsage, reportTelemetry, saveTelemetry, viewTelemetry } from './telemetry.ts';
 import { cleanCounts } from '../shared/telemetry.ts';
-import { apply, chat, clearChats, listChats, saveChat, saveConfig, testConfig, viewConfig } from './ai/assistant.ts';
+import { apply, applyErrorStatus, chat, clearChats, listChats, saveChat, saveConfig, testConfig, viewConfig } from './ai/assistant.ts';
 import { PRIMARY_SKILL_URI, renderStandaloneSkillMd } from './ai/mcp-skills.ts';
 import { requestLocale, settingsLocale, applyLocale, withLocaleScope } from './i18n.ts';
 import { t } from '../shared/i18n.ts';
@@ -649,7 +649,7 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
       // A missing revision after commit must not turn a saved change into a retryable error.
       return json(result, 200, await getRev(env).catch(() => undefined));
     } catch (e) {
-      return bad(e instanceof Error ? e.message : String(e));
+      return bad(e instanceof Error ? e.message : String(e), applyErrorStatus(e));
     }
   }
   if (path === '/api/appstore/search' && method === 'GET') {

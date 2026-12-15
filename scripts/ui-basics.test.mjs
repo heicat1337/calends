@@ -1063,7 +1063,16 @@ test('subscription headings omit normal status badges and retain exceptional sta
   });
   assert.equal(result.fatal, false);
   for (const st of ['active', 'lifetime', 'trial', 'paused', 'ending', 'ended', 'terminated', 'upcoming']) {
-    const Header = new Function('React', 'sub', 'st', 'TONE', 't', `${result.code}; return Header;`)(React, { name: 'Orbit Notes' }, st, {}, (key) => key);
+    const Header = new Function('React', 'sub', 'st', 'TONE', 't', 'renewUrgent', 'md', 'state', `${result.code}; return Header;`)(
+      React,
+      { name: 'Orbit Notes' },
+      st,
+      {},
+      (key) => key,
+      false,
+      undefined,
+      { readonly: false },
+    );
     const html = renderToStaticMarkup(React.createElement(Header));
     assert.match(html, /Orbit Notes/);
     if (['active', 'lifetime'].includes(st)) assert.doesNotMatch(html, /dt-badge/);
@@ -2355,4 +2364,19 @@ test('hover tips warm-start across siblings, Hint respects tooltip delay, and ov
   const pubCss = readFileSync(new URL('public/index.css', root), 'utf8');
   assert.match(pubCss, /-webkit-tap-highlight-color:\s*transparent;/);
   assert.match(pubCss, /text-autospace:\s*normal;/);
+});
+
+test('dark share cards keep translucent dark metric tiles, dark-theme surfaces, and startedToday duration copy', () => {
+  const uiCss = readFileSync(new URL('components/ui.css', root), 'utf8');
+  assert.match(uiCss, /\.sc \.metric-cards\s*\{[^}]*margin-top:\s*18px;/);
+  assert.match(uiCss, /\.review \.metric-cards\s*\{[^}]*margin-top:\s*8px;/);
+  assert.match(
+    uiCss,
+    /:is\(\.sc, \.review\) \.metric-cards \.metric-grid > div\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--white-a12\) 8%, transparent\);[^}]*box-shadow:\s*none;/,
+  );
+  const stylesCss = readFileSync(new URL('styles.css', root), 'utf8');
+  assert.match(stylesCss, /:root\[data-theme='dark'\] :is\(\.sc, \.review, \.sp, \.ps\)\s*\{[^}]*background:\s*var\(--gray-2\);/);
+  assert.match(stylesCss, /\.rv-track i\s*\{[^}]*background:\s*var\(--white-a12\);/);
+  const [, , subShareSrc] = sources.find(([f]) => f === 'views/SubShare.tsx');
+  assert.match(subShareSrc, /m\.status === 'upcoming'\s*\?\s*'—'\s*:\s*m\.active < 1\s*\?\s*t\('detail\.kpi\.startedToday'\)/);
 });

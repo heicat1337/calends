@@ -11,8 +11,10 @@ import {
   cycleLabel,
   diffDays,
   effectiveStatus,
+  isManual,
   isSeparate,
   lastCharge,
+  manualDue,
   collectionAnchor,
   type MemberDue,
   memberCollection,
@@ -233,6 +235,7 @@ export function row(st: AppState, s: Subscription, today: string, out?: string) 
           perks: s.perks.map((p) => ({
             id: p.id,
             name: p.name,
+            ...(p.icon ? { icon: p.icon } : {}),
             status: perkStatus(view, p, today),
             used: !!p.used,
             until: p.until ?? null,
@@ -252,6 +255,11 @@ export function row(st: AppState, s: Subscription, today: string, out?: string) 
     next_charge: next ?? null,
     service_expires: serviceExpiresOf(view, today),
     cancel_by: renewalDates(view, today).cancelBy ?? null,
+    ...(isManual(cur) ? { renewal: 'manual' as const } : {}),
+    ...(() => {
+      const md = manualDue(view, today);
+      return md ? { manual_due: { date: md.date, state: md.state, overdue_days: md.overdueDays } } : {};
+    })(),
     ...contractView(view, today),
     last_charge: lastCharge(view, today) ?? null,
     method: st.methods.find((m) => m.id === cur.methodId)?.name ?? null,
@@ -281,6 +289,7 @@ export function row(st: AppState, s: Subscription, today: string, out?: string) 
             return {
               id: c.id,
               name: c.name,
+              ...(c.icon ? { icon: c.icon } : {}),
               status: effectiveStatus(cv, today),
               price: money(st, cc.price, cc.currency, undefined, out),
               cycle: cycleLabel(displayCycle(cc, cycleDay)),
@@ -367,6 +376,11 @@ export function computedOf(st: AppState, s: Subscription, today: string) {
     net_cost: netCostOut(st, s, today),
     spent_total: { amount: fin(spent), currency: st.settings.baseCurrency, charges: all.length, ...gaps.out(), ...partialOut(chargesTotal(st, all)) },
     stop: stopSummary(currentPhase(s, today), today) ?? null,
+    ...(isManual(currentPhase(s, today)) ? { renewal: 'manual' as const } : {}),
+    ...(() => {
+      const md = manualDue(s, today);
+      return md ? { manual_due: { date: md.date, state: md.state, overdue_days: md.overdueDays } } : {};
+    })(),
     ...(up ? { upcoming_phase: up } : {}),
     // 账单与缴费分开记：账单日已过还没缴清的各期
     ...(phaseSubs(s).some(isSeparate) ? { unpaid_bills: unpaidOf(st, s, today) } : {}),

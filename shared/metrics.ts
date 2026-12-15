@@ -15,14 +15,19 @@ import {
   phaseSubs,
   diffDays,
   effectiveStatus,
+  historyStart,
   isGap,
+  isManual,
   isSeparate,
+  manualDueOf,
   myShareFactor,
   monthlyGross,
   nextCharge,
   nthCharge,
+  paidServedDays,
   priceAt,
   runwayFor,
+  servedTime,
   type Charge,
   DAYS_PER_MONTH,
   pausedFromOf,
@@ -291,20 +296,22 @@ export function events(state: AppState, today: string): LedgerEvent[] {
 function coverage(c: Charge): [string, string] {
   const s = c.sub;
   if (s.cycle.unit === 'lifetime') return [c.date, addDays(c.date, 1)];
-  if (s.chargeLeadDays || s.renewalHistory?.length) {
+  if (!isManual(s) && (s.chargeLeadDays || s.renewalHistory?.length)) {
     const period = chargeServicePeriod(s, c.date, c.serviceDate);
     return [period.from, s.end && s.end < period.until ? addDays(s.end, 1) : period.until];
   }
-  const horizon = addDays(c.date, Math.round(cycleDays(s.cycle) * 3) + 31);
-  const next = chargesBetween(
+  const start = c.serviceDate ?? c.date;
+  const horizon = addDays(start, Math.round(cycleDays(s.cycle) * 3) + 31);
+  const nextChargeObj = chargesBetween(
     { ...s, stop: undefined, end: undefined, bundleAvail: undefined, status: s.status === 'paused' || s.status === 'terminated' ? 'active' : s.status },
     addDays(c.date, 1),
     horizon,
     '9999-12-31',
-  ).find((charge) => !charge.kind)?.date;
-  let end = next ?? nthCharge(c.date, s.cycle, 1);
+  ).find((charge) => !charge.kind && (charge.serviceDate ?? charge.date) > start);
+  const next = nextChargeObj ? (nextChargeObj.serviceDate ?? nextChargeObj.date) : undefined;
+  let end = next ?? (isManual(s) ? (manualDueOf(s) ?? nthCharge(start, s.cycle, 1)) : nthCharge(start, s.cycle, 1));
   if (s.end && addDays(s.end, 1) < end) end = addDays(s.end, 1);
-  return [c.date, end];
+  return [start, end > start ? end : addDays(start, 1)];
 }
 
 export interface CashAccrual {
@@ -971,4 +978,49 @@ export function yearCost(state: AppState, s: Subscription, today: string, y = to
   return chargesBetween(s, `${y}-01-01`, `${y}-12-31`, today)
     .filter((c) => c.kind !== 'failed')
     .reduce((a, c) => a + chargeBaseOrNaN(state, c), 0);
+}
+
+/** 单个订阅分享图用的累计指标：当天起订且已扣款时按已覆盖期（至少 1 个月 / 1 天）均摊，不因 active=0 归零或吞掉缺汇率 NaN */
+export function subShareMetrics(state: AppState, sub: Subscription, today: string) {
+  sub = bundleView(sub, state.subscriptions);
+  const base = state.settings.baseCurrency;
+  const charges = chargesBetween(sub, historyStart(sub), today, today).filter((c) => c.kind !== 'failed' && !c.unpaid);
+  // 图形（柱高）用缺汇率按 0 的值；显示的合计与年度金额缺汇率时为 NaN，显示「—」
+  const values = charges.map((c) => chargeValue(state, c));
+  const total = charges.reduce((a, c) => a + chargeBaseOrNaN(state, c), 0);
+  const vs = phaseSubs(sub);
+  // 并行的阶段不重复计天数；断档只算前面各段都已结束的空档
+  const { days: active, gaps } = servedTime(sub, today);
+  // 均摊分母：预付费算到已付那期结束
+  const paid = paidServedDays(sub, charges, today);
+  const spread = Math.max(active, paid);
+  const years = new Map<string, number>();
+  charges.forEach((c, i) => years.set(c.date.slice(0, 4), (years.get(c.date.slice(0, 4)) ?? 0) + values[i]));
+  const yearMissing = new Set(charges.filter((c) => !Number.isFinite(chargeBaseOrNaN(state, c))).map((c) => c.date.slice(0, 4)));
+  const first = vs[0];
+  const cur = currentPhase(sub, today);
+  const p0 = priceAt(first, first.start);
+  const p1 = priceAt(cur, today < cur.start ? cur.start : today);
+  const same = first.currency === cur.currency && first.cycle.unit === cur.cycle.unit && first.cycle.every === cur.cycle.every && p0 > 0;
+  return {
+    base,
+    charges,
+    /** 扣了几次：退款、补差不算一次扣款 */
+    times: charges.filter((c) => !c.kind).length,
+    values,
+    total,
+    vs,
+    cur,
+    active,
+    paid,
+    gaps,
+    years: [...years].sort((a, b) => a[0].localeCompare(b[0])),
+    yearMissing,
+    perMonth: total / Math.max(1, spread / DAYS_PER_MONTH),
+    perDay: total / Math.max(1, spread),
+    change: same ? p1 / p0 - 1 : undefined,
+    p0,
+    p1,
+    status: effectiveStatus(sub, today),
+  };
 }
