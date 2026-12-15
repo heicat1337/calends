@@ -169,5 +169,6 @@
   "missingNote": "{count} missing a price",
   "copy": "Copy",
   "copied": "Copied",
-  "status": "Sync status"
+  "status": "Sync status",
+  "monthIn": "Received {amount}"
 }

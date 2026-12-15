@@ -7089,7 +7089,13 @@ button.ld-row:hover:not(:disabled):not(.ld-th) {
 .crypto-filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+.crypto-count {
+  margin-left: auto;
+  font-size: var(--fs-1);
+  color: var(--label-2);
 }
 
 /* 预算类别行：本月额度用掉多少的细进度条，超支时由行内样式改成红色 */

@@ -154,5 +154,6 @@
   "missingNote": "{count} thiếu giá",
   "copy": "Sao chép",
   "copied": "Đã sao chép",
-  "status": "Trạng thái đồng bộ"
+  "status": "Trạng thái đồng bộ",
+  "monthIn": "Đã nhận {amount}"
 }

@@ -169,5 +169,6 @@
   "missingNote": "{count} sans prix",
   "copy": "Copier",
   "copied": "Copié",
-  "status": "État de la synchro"
+  "status": "État de la synchro",
+  "monthIn": "Reçu {amount}"
 }

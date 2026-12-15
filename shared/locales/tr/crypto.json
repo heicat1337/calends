@@ -169,5 +169,6 @@
   "missingNote": "{count} fiyatsız",
   "copy": "Kopyala",
   "copied": "Kopyalandı",
-  "status": "Eşitleme durumu"
+  "status": "Eşitleme durumu",
+  "monthIn": "Alınan {amount}"
 }
