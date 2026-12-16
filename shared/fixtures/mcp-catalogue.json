@@ -351,6 +351,14 @@
       null,
       "Move saved money out of a budget category’s balance (e.g. into a savings pot, a fund or crypto), edit one (pass its id), or delete one (delete=<transfer id>). amount in the category currency; negative = moved back in. to: where the money went. date defaults to today. Preview with dry_run first.",
       "{\"type\":\"object\",\"properties\":{\"category\":{\"type\":\"string\",\"description\":\"Budget category id or name.\"},\"amount\":{\"type\":\"number\",\"description\":\"Amount moved out, in the category currency.\"},\"to\":{\"type\":\"string\",\"description\":\"Destination, e.g. \\\"savings pot\\\".\"},\"date\":{\"type\":\"string\",\"format\":\"date\"},\"note\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"pattern\":\"^[\\\\w-]{1,40}$\",\"description\":\"Existing transfer id to edit; omit to add a new one.\"},\"delete\":{\"type\":\"string\",\"pattern\":\"^[\\\\w-]{1,40}$\",\"description\":\"Transfer id to delete; other fields are ignored.\"},\"dry_run\":{\"type\":\"boolean\",\"description\":\"Preview before/after and references without saving.\"}},\"required\":[],\"additionalProperties\":false}"
+    ],
+    [
+      "get_crypto",
+      null,
+      null,
+      true,
+      "Crypto receipts tracked from on-chain addresses (BTC, LTC, ETH, SOL), separate from subscriptions and the daily budget. Each external receipt is a cost lot priced in USD at its confirmation minute; recorded sales consume lots by FIFO (default) or average cost. Returns per-chain holding, current price, market value, holding cost and average, unrealized and realized P/L, break-even price, totals, and when from/to are given, receipts in that period (count, coin amount, USD value) plus the matching transactions and sales. All money is USD. A value that depends on a receipt without a price, or on an unavailable current price, is null with incomplete=true; never treat it as 0. Read only: addresses, sync and sales are managed on the Crypto page.",
+      "{\"type\":\"object\",\"properties\":{\"chain\":{\"type\":\"string\",\"enum\":[\"BTC\",\"LTC\",\"ETH\",\"SOL\"],\"description\":\"Only this chain; default all.\"},\"from\":{\"type\":\"string\",\"pattern\":\"^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\\\d|3[01])$\",\"description\":\"YYYY-MM-DD, inclusive, in the ledger time zone. Filters period receipts, transactions and sales.\"},\"to\":{\"type\":\"string\",\"pattern\":\"^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\\\d|3[01])$\",\"description\":\"YYYY-MM-DD, inclusive; default today.\"},\"method\":{\"type\":\"string\",\"enum\":[\"fifo\",\"avg\"],\"description\":\"Cost method for holding cost and P/L; default fifo.\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":200,\"description\":\"Max transactions returned, newest first; default 20.\"}},\"required\":[],\"additionalProperties\":false}"
     ]
   ],
   "list": [
@@ -4896,6 +4904,50 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_crypto",
+      "title": "Read crypto receipts",
+      "description": "Crypto receipts tracked from on-chain addresses (BTC, LTC, ETH, SOL), separate from subscriptions and the daily budget. Each external receipt is a cost lot priced in USD at its confirmation minute; recorded sales consume lots by FIFO (default) or average cost. Returns per-chain holding, current price, market value, holding cost and average, unrealized and realized P/L, break-even price, totals, and when from/to are given, receipts in that period (count, coin amount, USD value) plus the matching transactions and sales. All money is USD. A value that depends on a receipt without a price, or on an unavailable current price, is null with incomplete=true; never treat it as 0. Read only: addresses, sync and sales are managed on the Crypto page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": ["BTC", "LTC", "ETH", "SOL"],
+            "description": "Only this chain; default all."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD, inclusive, in the ledger time zone. Filters period receipts, transactions and sales."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD, inclusive; default today."
+          },
+          "method": {
+            "type": "string",
+            "enum": ["fifo", "avg"],
+            "description": "Cost method for holding cost and P/L; default fifo."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Max transactions returned, newest first; default 20."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false
       }
     }

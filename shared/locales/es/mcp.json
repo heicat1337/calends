@@ -139,7 +139,8 @@
     "record_resale": "Registrar ingresos por reventa",
     "get_budget": "Ver presupuesto",
     "record_expense": "Registrar gasto",
-    "record_budget_transfer": "Retirar ahorro del presupuesto"
+    "record_budget_transfer": "Retirar ahorro del presupuesto",
+    "get_crypto": "Ver cobros en cripto"
   },
   "budget": {
     "noCategories": "Aún no hay categorías. Crea una en la página Presupuesto."

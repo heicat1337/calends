@@ -139,7 +139,8 @@
     "record_resale": "Enregistrer une revente",
     "get_budget": "Lire le budget",
     "record_expense": "Enregistrer une dépense",
-    "record_budget_transfer": "Sortir l’épargne du budget"
+    "record_budget_transfer": "Sortir l’épargne du budget",
+    "get_crypto": "Lire les réceptions crypto"
   },
   "budget": {
     "noCategories": "Aucune catégorie de budget. Créez-en une dans la page Budget."
