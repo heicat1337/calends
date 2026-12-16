@@ -7092,6 +7092,14 @@ button.ld-row:hover:not(:disabled):not(.ld-th) {
   align-items: center;
   gap: 8px;
 }
+.crypto-fill {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
 .crypto-count {
   margin-left: auto;
   font-size: var(--fs-1);

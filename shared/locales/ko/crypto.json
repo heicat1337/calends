@@ -155,5 +155,9 @@
   "copy": "복사",
   "copied": "복사됨",
   "status": "동기화 상태",
-  "monthIn": "수령 {amount}"
+  "monthIn": "수령 {amount}",
+  "saleHolding": "보유 {amount}",
+  "salePnl": "예상 손익 {pnl}",
+  "useCurrent": "현재가 {price} 입력",
+  "salePnlMissing": "연결된 수령에 가격이 없어 손익을 계산할 수 없습니다"
 }

@@ -170,5 +170,9 @@
   "copy": "Copiar",
   "copied": "Copiado",
   "status": "Estado de sincronización",
-  "monthIn": "Cobrado {amount}"
+  "monthIn": "Cobrado {amount}",
+  "saleHolding": "Tenencia {amount}",
+  "salePnl": "Resultado est. {pnl}",
+  "useCurrent": "Usar precio actual {price}",
+  "salePnlMissing": "Faltan precios en los cobros asociados para calcular el resultado"
 }

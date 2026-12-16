@@ -170,5 +170,9 @@
   "copy": "Copier",
   "copied": "Copié",
   "status": "État de la synchro",
-  "monthIn": "Reçu {amount}"
+  "monthIn": "Reçu {amount}",
+  "saleHolding": "Avoir {amount}",
+  "salePnl": "Résultat estimé {pnl}",
+  "useCurrent": "Utiliser le prix actuel {price}",
+  "salePnlMissing": "Il manque le prix de réceptions associées pour calculer le résultat"
 }

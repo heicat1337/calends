@@ -10,6 +10,7 @@ import {
   parseSolana,
   summarize,
   validAddress,
+  detectChain,
   validTxid,
   type CryptoSale,
   type CryptoTx,
@@ -266,4 +267,18 @@ test('自动同步：按设置的间隔触发，留 1 分钟余量', () => {
   assert.equal(autoSyncDue({ interval: 15, lastRun: 0 }, 15 * 60_000), true);
   assert.equal(autoSyncDue({ interval: 1440, lastRun: 0 }, 23 * h), false);
   assert.equal(autoSyncDue({ interval: 60, lastRun: 10 * h }, h), true, '记录的时间在未来（时钟被调过）时照常跑');
+});
+
+test('粘贴地址自动识别链：格式唯一时直接切换，同时符合几条链时保留当前选择', () => {
+  assert.equal(detectChain('bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq', 'LTC'), 'BTC');
+  assert.equal(detectChain('ltc1q2xu2xp2ezf0a5np73d2t8t0cq0wrnsnrhxz4mm', 'BTC'), 'LTC');
+  assert.equal(detectChain('0xF801341c4C9eb2286Be84f1FEDc8915FC933F7aa', 'SOL'), 'ETH');
+  assert.equal(detectChain('  0xF801341c4C9eb2286Be84f1FEDc8915FC933F7aa  '), 'ETH');
+  // Solana 地址长度 44，超出比特币系 base58 的长度范围
+  assert.equal(detectChain('9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM', 'LTC'), 'SOL');
+  // 3 开头的 P2SH 地址 BTC 和 LTC 都可能：当前选 LTC 就留在 LTC，没有选择时按 BTC
+  assert.equal(detectChain('3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy', 'LTC'), 'LTC');
+  assert.equal(detectChain('3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy'), 'BTC');
+  assert.equal(detectChain('not an address', 'LTC'), null);
+  assert.equal(detectChain('', 'LTC'), null);
 });
