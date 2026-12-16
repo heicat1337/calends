@@ -170,5 +170,9 @@
   "copy": "Kopyala",
   "copied": "Kopyalandı",
   "status": "Eşitleme durumu",
-  "monthIn": "Alınan {amount}"
+  "monthIn": "Alınan {amount}",
+  "saleHolding": "Varlık {amount}",
+  "salePnl": "Tahmini K/Z {pnl}",
+  "useCurrent": "Güncel fiyatı kullan {price}",
+  "salePnlMissing": "Eşleşen alımlarda fiyat eksik, K/Z hesaplanamıyor"
 }

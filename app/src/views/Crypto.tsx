@@ -7,9 +7,11 @@ import {
   CRYPTO_CHAINS,
   isChain,
   summarize,
+  detectChain,
   validAddress,
   validTxid,
   type ChainSummary,
+  type SaleResult,
   type CostMethod,
   type CryptoAddress,
   type CryptoChain,
@@ -596,7 +598,24 @@ export function Crypto() {
         />
       )}
       {lookup && <TxidSheet a={lookup} onClose={() => setLookup(undefined)} onSaved={load} />}
-      {sale && <SaleSheet sale={sale === 'new' ? undefined : sale} chains={summaries.map((s) => s.chain)} onClose={() => setSale(undefined)} onSaved={load} />}
+      {sale && data && (
+        <SaleSheet
+          sale={sale === 'new' ? undefined : sale}
+          chains={summaries.map((s) => s.chain)}
+          // 新记一笔卖出时默认选当前还有持仓的第一条链
+          defaultChain={summaries.find((s) => s.holding > 0)?.chain}
+          preview={(draft) => {
+            const others = data.sales.filter((x) => x.id !== draft.id);
+            const addrs = data.addresses.filter((a) => a.chain === draft.chain).map((a) => a.address);
+            const current = data.prices[draft.chain] ?? null;
+            const before = summarize(draft.chain, data.txs, others, addrs, method, current);
+            const after = summarize(draft.chain, data.txs, [...others, draft], addrs, method, current);
+            return { holding: before.holding, current, result: after.sales.find((r) => r.sale.id === draft.id) };
+          }}
+          onClose={() => setSale(undefined)}
+          onSaved={load}
+        />
+      )}
       {tx && <TxSheet tx={tx} onClose={() => setTx(undefined)} onSaved={load} />}
     </>
   );
@@ -814,7 +833,17 @@ function AddAddressSheet({ onClose, onSaved }: { onClose: () => void; onSaved: (
         <Seg value={chain} onChange={setChain} options={CRYPTO_CHAINS.map((c) => [c, c])} />
         <Group foot={address && !ok ? t('crypto.badAddress', { chain }) : t('crypto.addressHint')}>
           <Cell label={t('crypto.address')}>
-            <input autoFocus value={address} spellCheck={false} onChange={(e) => setAddress(e.target.value)} />
+            <input
+              autoFocus
+              value={address}
+              spellCheck={false}
+              onChange={(e) => {
+                setAddress(e.target.value);
+                // 粘贴的地址能认出是哪条链就直接切过去，不用先选链再粘贴
+                const detected = detectChain(e.target.value, chain);
+                if (detected) setChain(detected);
+              }}
+            />
           </Cell>
           <Cell label={t('crypto.label')}>
             <input value={label} placeholder={t('crypto.labelPh')} onChange={(e) => setLabel(e.target.value)} />
@@ -825,8 +854,35 @@ function AddAddressSheet({ onClose, onSaved }: { onClose: () => void; onSaved: (
   );
 }
 
-function SaleSheet({ sale, chains, onClose, onSaved }: { sale?: CryptoSale; chains: CryptoChain[]; onClose: () => void; onSaved: () => Promise<void> }) {
-  const [chain, setChain] = useState<CryptoChain>(sale?.chain ?? chains[0] ?? 'LTC');
+interface SalePreview {
+  /** 不含这笔卖出时的当前持仓 */
+  holding: number;
+  current: number | null;
+  /** 加上这笔卖出后按所选成本方法算出的结果 */
+  result?: SaleResult;
+}
+
+/**
+ * 记录或编辑一笔卖出。只列出有地址或卖出记录的链；填数量和单价时就按所选成本方法预览盈亏，
+ * 卖出数量超过当时可用的持仓会立刻提示，不用等保存后回持仓页才看到
+ */
+function SaleSheet({
+  sale,
+  chains,
+  defaultChain,
+  preview,
+  onClose,
+  onSaved,
+}: {
+  sale?: CryptoSale;
+  chains: CryptoChain[];
+  defaultChain?: CryptoChain;
+  preview: (draft: CryptoSale) => SalePreview;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+}) {
+  const [chain, setChain] = useState<CryptoChain>(sale?.chain ?? defaultChain ?? chains[0] ?? 'LTC');
+  const options = chains.includes(chain) ? chains : [...chains, chain];
   const [[date0, time0]] = useState(() => toLocalParts(sale?.ts ?? Math.floor(Date.now() / 1000)));
   const [date, setDate] = useState(date0);
   const [time, setTime] = useState(time0);
@@ -837,6 +893,35 @@ function SaleSheet({ sale, chains, onClose, onSaved }: { sale?: CryptoSale; chai
   const n = (v: string) => /^\d+(\.\d+)?$/.test(v.trim());
   const ok = n(amount) && Number(amount) > 0 && n(price) && (fee.trim() === '' || n(fee)) && !!date && HHMM.test(time);
   const body = () => JSON.stringify({ chain, ts: fromLocalParts(date, time), amount: amount.trim(), price: price.trim(), fee: fee.trim() || '0', note });
+  const draft: CryptoSale = {
+    id: sale?.id ?? '__draft__',
+    chain,
+    ts: date && HHMM.test(time) ? fromLocalParts(date, time) : fromLocalParts(date0, time0),
+    amount: n(amount) ? amount.trim() : '0',
+    price: n(price) ? price.trim() : '0',
+    fee: n(fee) ? fee.trim() : '0',
+    note,
+  };
+  const p = preview(draft);
+  const pnl = ok ? (p.result?.pnl ?? null) : null;
+  const foot = !ok ? (
+    t('crypto.saleHint')
+  ) : (
+    <>
+      {t('crypto.saleTotal', { total: usd(Number(amount) * Number(price) - Number(fee || 0)) })}
+      {pnl != null && (
+        <>
+          {' / '}
+          {/* 匹配到缺价格的收款时成本是 NaN：说明原因，不显示成 0 也不悄悄省略 */}
+          {Number.isFinite(pnl) ? (
+            <span style={tone(pnl)}>{t('crypto.salePnl', { pnl: signed(pnl) })}</span>
+          ) : (
+            <span style={{ color: 'var(--orange)' }}>{t('crypto.salePnlMissing')}</span>
+          )}
+        </>
+      )}
+    </>
+  );
   const save = () =>
     run(
       async () => {
@@ -875,18 +960,37 @@ function SaleSheet({ sale, chains, onClose, onSaved }: { sale?: CryptoSale; chai
       }
     >
       <div className="stack">
-        <Seg value={chain} onChange={setChain} options={CRYPTO_CHAINS.map((c) => [c, c])} />
-        <Group foot={ok ? t('crypto.saleTotal', { total: usd(Number(amount) * Number(price) - Number(fee || 0)) }) : t('crypto.saleHint')}>
+        {options.length > 1 && <Seg value={chain} onChange={setChain} options={options.map((c) => [c, c])} />}
+        <Group foot={foot}>
           <Cell label={t('crypto.saleDate')}>
             <DatePicker value={date} onChange={(v) => v && setDate(v)} />
           </Cell>
           <Cell label={t('crypto.saleTime')}>
             <input className="num" inputMode="numeric" value={time} placeholder="14:30" onChange={(e) => setTime(e.target.value)} />
           </Cell>
-          <Cell label={t('crypto.saleAmount', { chain })}>
+          <Cell
+            label={t('crypto.saleAmount', { chain })}
+            sub={
+              // 卖出早于收款或多于当时持仓时，这笔卖出会有一部分匹配不到收款，填的时候就提示
+              ok && p.result && p.result.short > 0 ? (
+                <span style={{ color: 'var(--orange)' }}>{t('crypto.short', { amount: coin(p.result.short, chain) })}</span>
+              ) : (
+                t('crypto.saleHolding', { amount: coin(p.holding, chain) })
+              )
+            }
+          >
             <input className="num" inputMode="decimal" autoFocus value={amount} placeholder="0" onChange={(e) => setAmount(e.target.value)} />
           </Cell>
-          <Cell label={t('crypto.salePrice')}>
+          <Cell
+            label={t('crypto.salePrice')}
+            sub={
+              p.current == null ? undefined : (
+                <button type="button" className="crypto-fill" onClick={() => setPrice(String(Math.round(p.current! * 100) / 100))}>
+                  {t('crypto.useCurrent', { price: usd(p.current) })}
+                </button>
+              )
+            }
+          >
             <input className="num" inputMode="decimal" value={price} placeholder="0.00" onChange={(e) => setPrice(e.target.value)} />
           </Cell>
           <Cell label={t('crypto.saleFee')}>

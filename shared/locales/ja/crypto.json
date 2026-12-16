@@ -155,5 +155,9 @@
   "copy": "コピー",
   "copied": "コピーしました",
   "status": "同期状態",
-  "monthIn": "受取 {amount}"
+  "monthIn": "受取 {amount}",
+  "saleHolding": "保有 {amount}",
+  "salePnl": "損益見込み {pnl}",
+  "useCurrent": "現在価格 {price} を入力",
+  "salePnlMissing": "対応する受取に価格がないため損益を計算できません"
 }

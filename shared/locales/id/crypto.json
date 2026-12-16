@@ -155,5 +155,9 @@
   "copy": "Salin",
   "copied": "Tersalin",
   "status": "Status sinkron",
-  "monthIn": "Diterima {amount}"
+  "monthIn": "Diterima {amount}",
+  "saleHolding": "Kepemilikan {amount}",
+  "salePnl": "Perkiraan laba/rugi {pnl}",
+  "useCurrent": "Pakai harga saat ini {price}",
+  "salePnlMissing": "Penerimaan yang dipakai belum punya harga, laba/rugi belum bisa dihitung"
 }

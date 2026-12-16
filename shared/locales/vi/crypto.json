@@ -155,5 +155,9 @@
   "copy": "Sao chép",
   "copied": "Đã sao chép",
   "status": "Trạng thái đồng bộ",
-  "monthIn": "Đã nhận {amount}"
+  "monthIn": "Đã nhận {amount}",
+  "saleHolding": "Đang nắm giữ {amount}",
+  "salePnl": "Lãi/lỗ dự kiến {pnl}",
+  "useCurrent": "Dùng giá hiện tại {price}",
+  "salePnlMissing": "Khoản nhận được khớp còn thiếu giá nên chưa tính được lãi/lỗ"
 }

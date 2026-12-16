@@ -170,5 +170,9 @@
   "copy": "Copiar",
   "copied": "Copiado",
   "status": "Status da sincronização",
-  "monthIn": "Recebido {amount}"
+  "monthIn": "Recebido {amount}",
+  "saleHolding": "Posição {amount}",
+  "salePnl": "Resultado estimado {pnl}",
+  "useCurrent": "Usar preço atual {price}",
+  "salePnlMissing": "Faltam preços nos recebimentos associados para calcular o resultado"
 }

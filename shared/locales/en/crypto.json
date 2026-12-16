@@ -170,5 +170,9 @@
   "copy": "Copy",
   "copied": "Copied",
   "status": "Sync status",
-  "monthIn": "Received {amount}"
+  "monthIn": "Received {amount}",
+  "saleHolding": "Holding {amount}",
+  "salePnl": "Est. P/L {pnl}",
+  "useCurrent": "Use current price {price}",
+  "salePnlMissing": "P/L needs prices for the matched receipts"
 }

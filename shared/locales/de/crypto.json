@@ -170,5 +170,9 @@
   "copy": "Kopieren",
   "copied": "Kopiert",
   "status": "Sync-Status",
-  "monthIn": "Eingang {amount}"
+  "monthIn": "Eingang {amount}",
+  "saleHolding": "Bestand {amount}",
+  "salePnl": "Erw. G/V {pnl}",
+  "useCurrent": "Aktuellen Preis {price} übernehmen",
+  "salePnlMissing": "G/V braucht Preise für die zugeordneten Eingänge"
 }

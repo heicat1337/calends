@@ -41,6 +41,16 @@ export function validAddress(chain: CryptoChain, address: string): boolean {
   return /^(ltc1[02-9ac-hj-np-z]{11,87}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
 }
 
+/**
+ * 按地址格式猜是哪条链，用于粘贴地址时自动切换。格式能同时对上几条链时（如 3 开头的 BTC/LTC 地址，
+ * 或长度落在 Solana 范围里的 base58），优先保留当前选择，否则按 ETH、BTC、LTC、SOL 的顺序取第一条；都对不上返回 null
+ */
+export function detectChain(address: string, current?: CryptoChain): CryptoChain | null {
+  const fits = (['ETH', 'BTC', 'LTC', 'SOL'] as const).filter((c) => validAddress(c, address));
+  if (current && fits.includes(current)) return current;
+  return fits[0] ?? null;
+}
+
 /** 按交易添加时的交易 ID 格式粗检：SOL 是 64 字节签名的 base58（约 87–88 个字符），比特币系是 64 位十六进制，ETH 是 0x 加 64 位十六进制 */
 export function validTxid(chain: CryptoChain, txid: string): boolean {
   const s = txid.trim();

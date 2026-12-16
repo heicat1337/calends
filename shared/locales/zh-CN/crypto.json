@@ -155,5 +155,9 @@
   "copy": "复制",
   "copied": "已复制",
   "status": "同步状态",
-  "monthIn": "收款 {amount}"
+  "monthIn": "收款 {amount}",
+  "saleHolding": "当前持仓 {amount}",
+  "salePnl": "预计盈亏 {pnl}",
+  "useCurrent": "填入现价 {price}",
+  "salePnlMissing": "用到的收款缺价格，补上后才能算盈亏"
 }
