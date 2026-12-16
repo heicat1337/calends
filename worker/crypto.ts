@@ -533,6 +533,143 @@ function saleFrom(b: Record<string, unknown>, id: string): CryptoSale {
   };
 }
 
+// ---------------------------------------------------------------- 备份
+/**
+ * 完整备份里的链上收款部分（备份 v6 起）。卖出记录、手填的价格和备注只存在这里，链上流水虽然能重新同步，
+ * 也一并带上：恢复后不用重新拉历史、重新查价，历史价格也和原来一致。地址带上同步游标和状态，恢复后接着增量同步。
+ * 自动同步频率是运行配置，和其他运行配置一样不进备份；K 线价格缓存可以重建，也不带。
+ */
+export interface CryptoBackup {
+  addresses: Array<{
+    chain: CryptoChain;
+    address: string;
+    label: string;
+    cursor: string | null;
+    complete: boolean;
+    syncedAt: number | null;
+    createdAt: string;
+  }>;
+  txs: CryptoTx[];
+  sales: CryptoSale[];
+}
+
+export async function exportCrypto(env: Env): Promise<CryptoBackup> {
+  const [a, tx, s] = await env.DB.batch([
+    env.DB.prepare('SELECT chain, address, label, cursor, complete, synced_at, created_at FROM crypto_addresses ORDER BY chain, created_at, address'),
+    env.DB.prepare('SELECT * FROM crypto_txs ORDER BY chain, address, ts, txid, dir'),
+    env.DB.prepare('SELECT id, chain, ts, amount, price, fee, note FROM crypto_sales ORDER BY ts, id'),
+  ]);
+  return {
+    addresses: (a.results as Array<Record<string, unknown>>).map((r) => ({
+      chain: r.chain as CryptoChain,
+      address: r.address as string,
+      label: (r.label as string) ?? '',
+      cursor: (r.cursor as string | null) ?? null,
+      complete: !!r.complete,
+      syncedAt: (r.synced_at as number | null) ?? null,
+      createdAt: r.created_at as string,
+    })),
+    txs: (tx.results as Array<Record<string, unknown>>).map(rowToTx),
+    sales: s.results as unknown as CryptoSale[],
+  };
+}
+
+/**
+ * 读取备份里的链上收款部分。任何一条不合法就整份拒绝，而不是悄悄丢掉几笔：
+ * 恢复是整体替换，少一笔收款或卖出，成本和盈亏就会算错。地址格式不按当前规则复查，免得规则收紧后旧备份恢复不了
+ */
+export function parseCryptoBackup(raw: unknown): CryptoBackup {
+  const b = raw as Partial<CryptoBackup>;
+  const fail = () => new Error(t('server.crypto.badBackup'));
+  if (!b || typeof b !== 'object' || !Array.isArray(b.addresses) || !Array.isArray(b.txs) || !Array.isArray(b.sales)) throw fail();
+  const str = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
+  const dec = (v: unknown): v is string => typeof v === 'string' && /^\d+(\.\d+)?$/.test(v) && Number.isFinite(Number(v));
+  const ts = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) > 0;
+  const note = (v: unknown) => (typeof v === 'string' ? v.slice(0, 200) : '');
+  const owned = new Set<string>();
+  const addresses = b.addresses.map((a) => {
+    if (!a || !isChain(a.chain) || !str(a.address) || owned.has(`${a.chain}:${a.address}`)) throw fail();
+    if (a.cursor != null && typeof a.cursor !== 'string') throw fail();
+    if (a.syncedAt != null && !ts(a.syncedAt)) throw fail();
+    owned.add(`${a.chain}:${a.address}`);
+    return {
+      chain: a.chain,
+      address: a.address,
+      label: typeof a.label === 'string' ? a.label.slice(0, 60) : '',
+      cursor: a.cursor ?? null,
+      complete: !!a.complete,
+      syncedAt: a.syncedAt ?? null,
+      createdAt: typeof a.createdAt === 'string' && a.createdAt ? a.createdAt : new Date().toISOString().slice(0, 19).replace('T', ' '),
+    };
+  });
+  const seen = new Set<string>();
+  const txs = b.txs.map((x) => {
+    const key = x && `${x.chain}:${x.address}:${x.txid}:${x.dir}`;
+    if (
+      !x ||
+      !isChain(x.chain) ||
+      !owned.has(`${x.chain}:${x.address}`) ||
+      !str(x.txid, 200) ||
+      (x.dir !== 'in' && x.dir !== 'out') ||
+      seen.has(key) ||
+      !ts(x.ts) ||
+      !dec(x.amount) ||
+      !dec(x.fee) ||
+      !Array.isArray(x.counterparties) ||
+      !x.counterparties.every((c) => typeof c === 'string') ||
+      (x.price != null && !dec(x.price)) ||
+      (x.priceSrc != null && typeof x.priceSrc !== 'string')
+    )
+      throw fail();
+    seen.add(key);
+    return { ...x, counterparties: x.counterparties.slice(0, 50), price: x.price ?? null, priceSrc: x.priceSrc ?? null, note: note(x.note) };
+  });
+  const ids = new Set<string>();
+  const sales = b.sales.map((x) => {
+    if (!x || !str(x.id, 64) || ids.has(x.id) || !isChain(x.chain) || !ts(x.ts) || !dec(x.amount) || Number(x.amount) <= 0 || !dec(x.price) || !dec(x.fee))
+      throw fail();
+    ids.add(x.id);
+    return { id: x.id, chain: x.chain, ts: x.ts, amount: x.amount, price: x.price, fee: x.fee, note: note(x.note) };
+  });
+  return { addresses, txs, sales };
+}
+
+/** 恢复语句：整体替换三张表，和账本在同一个事务里执行，失败时原数据不变 */
+export function restoreCryptoStmts(env: Env, b: CryptoBackup): D1PreparedStatement[] {
+  return [
+    env.DB.prepare('DELETE FROM crypto_txs'),
+    env.DB.prepare('DELETE FROM crypto_sales'),
+    env.DB.prepare('DELETE FROM crypto_addresses'),
+    ...b.addresses.map((a) =>
+      env.DB.prepare('INSERT INTO crypto_addresses (chain, address, label, cursor, complete, synced_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(
+        a.chain,
+        a.address,
+        a.label,
+        a.cursor,
+        a.complete ? 1 : 0,
+        a.syncedAt,
+        a.createdAt,
+      ),
+    ),
+    ...b.txs.map((x) =>
+      env.DB.prepare(
+        'INSERT INTO crypto_txs (chain, address, txid, dir, ts, amount, fee, counterparties, price, price_src, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      ).bind(x.chain, x.address, x.txid, x.dir, x.ts, x.amount, x.fee, JSON.stringify(x.counterparties), x.price, x.priceSrc, x.note),
+    ),
+    ...b.sales.map((x) =>
+      env.DB.prepare('INSERT INTO crypto_sales (id, chain, ts, amount, price, fee, note) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(
+        x.id,
+        x.chain,
+        x.ts,
+        x.amount,
+        x.price,
+        x.fee,
+        x.note,
+      ),
+    ),
+  ];
+}
+
 /**
  * 按交易签名补一笔：只查这一笔，不翻地址历史，适合公共 RPC 限流严重的 SOL。
  * 入库方式与同步相同（同一笔不会重复），之后顺带补价格。

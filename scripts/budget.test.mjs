@@ -148,7 +148,7 @@ test('月度提醒：每月 1 日发上月结余；关掉后不发', async () =>
 
 test('备份：导出带预算，恢复整体替换；没有预算的旧备份不动现有预算；坏数据整份拒绝', async () => {
   const backup = JSON.parse(JSON.stringify(await exportAll(env)));
-  assert.equal(backup.version, 5);
+  assert.equal(backup.version, 6);
   assert.equal(backup.budget.categories.length, 1);
   const entries = backup.budget.entries.length;
   assert.ok(entries >= 2);

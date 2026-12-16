@@ -92,7 +92,8 @@
     "txUnrelated": "Diese Transaktion ändert den Saldo dieser Adresse nicht",
     "limited": "{host} drosselt Anfragen, bitte später erneut versuchen",
     "rpcBlocked": "{host} hat die Anfrage abgelehnt ({status}). Der offizielle öffentliche Endpunkt akzeptiert keine Anfragen von Cloudflare Workers; trage eine eigene Solana-RPC-URL in SOLANA_RPC_URL ein",
-    "badInterval": "Nicht unterstützte Häufigkeit"
+    "badInterval": "Nicht unterstützte Häufigkeit",
+    "badBackup": "Die Krypto-Eingänge in diesem Backup sind unvollständig oder fehlerhaft; es wurde nichts wiederhergestellt"
   },
   "budget": {
     "needCategory": "Wähle eine Budgetkategorie",

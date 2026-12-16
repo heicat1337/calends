@@ -87,7 +87,8 @@
     "txUnrelated": "Giao dịch này không làm thay đổi số dư của địa chỉ này",
     "limited": "{host} đang giới hạn yêu cầu, hãy thử lại sau",
     "rpcBlocked": "{host} đã từ chối yêu cầu ({status}). Endpoint công khai chính thức không nhận yêu cầu từ Cloudflare Workers; hãy đặt URL RPC Solana của riêng bạn trong SOLANA_RPC_URL",
-    "badInterval": "Tần suất đồng bộ không được hỗ trợ"
+    "badInterval": "Tần suất đồng bộ không được hỗ trợ",
+    "badBackup": "Dữ liệu nhận tiền mã hóa trong bản sao lưu không đầy đủ hoặc sai định dạng; chưa khôi phục gì"
   },
   "budget": {
     "needCategory": "Hãy chọn danh mục ngân sách",
