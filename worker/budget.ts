@@ -145,17 +145,22 @@ export interface BudgetView {
   entries: BudgetEntry[];
   transfers: BudgetTransfer[];
   settings: BudgetSettings;
+  /** 账本时区的今天（YYYY-MM-DD） */
+  today: string;
+  /** 该月各类别与各币种合计，由 shared/budget.ts 计算；原生客户端直接显示，不必自己重算结余 */
+  summary: ReturnType<typeof summarizeBudget>;
 }
 
 export async function loadBudget(env: Env, month: string): Promise<BudgetView> {
-  const [categories, flows, entries, transfers, settings] = await Promise.all([
+  const [categories, flows, entries, transfers, settings, today] = await Promise.all([
     loadCategories(env),
     loadFlows(env),
     loadEntries(env, month),
     loadTransfers(env),
     getBudgetSettings(env),
+    todayOf(env),
   ]);
-  return { month, categories, flows, entries, transfers, settings };
+  return { month, categories, flows, entries, transfers, settings, today, summary: summarizeBudget(categories, flows, month) };
 }
 
 // ---- 校验 ----
