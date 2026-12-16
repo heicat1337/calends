@@ -136,7 +136,8 @@
     "record_resale": "Catat hasil jual ulang",
     "get_budget": "Lihat anggaran",
     "record_expense": "Catat pengeluaran",
-    "record_budget_transfer": "Pindahkan sisa anggaran"
+    "record_budget_transfer": "Pindahkan sisa anggaran",
+    "get_crypto": "Lihat penerimaan kripto"
   },
   "budget": {
     "noCategories": "Belum ada kategori anggaran. Buat dulu di halaman Anggaran."

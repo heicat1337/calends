@@ -136,7 +136,8 @@
     "record_resale": "Yeniden satış geliri kaydet",
     "get_budget": "Bütçeyi oku",
     "record_expense": "Harcama kaydet",
-    "record_budget_transfer": "Bütçe birikimini aktar"
+    "record_budget_transfer": "Bütçe birikimini aktar",
+    "get_crypto": "Kripto alımlarını gör"
   },
   "budget": {
     "noCategories": "Henüz bütçe kategorisi yok. Önce Bütçe sayfasında oluştur."

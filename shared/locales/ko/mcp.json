@@ -136,7 +136,8 @@
     "record_resale": "재판매 수익 기록",
     "get_budget": "예산 보기",
     "record_expense": "지출 기록",
-    "record_budget_transfer": "예산 잔액 옮기기"
+    "record_budget_transfer": "예산 잔액 옮기기",
+    "get_crypto": "암호화폐 수령 보기"
   },
   "budget": {
     "noCategories": "예산 카테고리가 없습니다. 먼저 예산 페이지에서 만드세요."

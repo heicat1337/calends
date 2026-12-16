@@ -487,7 +487,8 @@ async function currentPrices(): Promise<Partial<Record<CryptoChain, number>>> {
   return out;
 }
 
-async function load(env: Env) {
+/** 地址、全部流水、卖出和现价；网页接口和 AI 工具共用 */
+export async function loadCrypto(env: Env) {
   const [a, tx, s] = await env.DB.batch([
     env.DB.prepare('SELECT chain, address, label, complete, synced_at FROM crypto_addresses ORDER BY chain, created_at'),
     env.DB.prepare('SELECT * FROM crypto_txs ORDER BY ts DESC'),
@@ -740,7 +741,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 /** /api/crypto/*：只在登录后由 worker/index.ts 调用；不匹配时返回 undefined */
 export async function cryptoApi(req: Request, env: Env, path: string): Promise<Response | undefined> {
   const method = req.method;
-  if (path === '/api/crypto' && method === 'GET') return json({ ...(await load(env)), autoSync: await getAutoSync(env) });
+  if (path === '/api/crypto' && method === 'GET') return json({ ...(await loadCrypto(env)), autoSync: await getAutoSync(env) });
 
   if (path === '/api/crypto/auto-sync' && method === 'PUT') {
     const b = await readJson<Record<string, unknown>>(req);

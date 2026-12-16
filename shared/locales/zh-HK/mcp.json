@@ -136,7 +136,8 @@
     "record_resale": "記錄轉賣收入",
     "get_budget": "查看預算",
     "record_expense": "記一筆支出",
-    "record_budget_transfer": "轉出預算結餘"
+    "record_budget_transfer": "轉出預算結餘",
+    "get_crypto": "查看鏈上收款"
   },
   "budget": {
     "noCategories": "未有預算類別，請先喺「記帳」頁面建立。"

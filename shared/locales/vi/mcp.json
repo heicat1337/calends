@@ -136,7 +136,8 @@
     "record_resale": "Ghi nhận thu nhập bán lại",
     "get_budget": "Xem ngân sách",
     "record_expense": "Ghi khoản chi",
-    "record_budget_transfer": "Chuyển phần dư ngân sách"
+    "record_budget_transfer": "Chuyển phần dư ngân sách",
+    "get_crypto": "Xem khoản nhận tiền mã hóa"
   },
   "budget": {
     "noCategories": "Chưa có danh mục ngân sách. Hãy tạo trên trang Ngân sách trước."

@@ -139,7 +139,8 @@
     "record_resale": "Weiterverkaufserlös erfassen",
     "get_budget": "Budget lesen",
     "record_expense": "Ausgabe erfassen",
-    "record_budget_transfer": "Budget-Ersparnis entnehmen"
+    "record_budget_transfer": "Budget-Ersparnis entnehmen",
+    "get_crypto": "Krypto-Eingänge lesen"
   },
   "budget": {
     "noCategories": "Noch keine Budgetkategorien. Lege zuerst eine auf der Budgetseite an."

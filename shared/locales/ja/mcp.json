@@ -136,7 +136,8 @@
     "record_resale": "転売収入を記録",
     "get_budget": "予算を見る",
     "record_expense": "支出を記録",
-    "record_budget_transfer": "予算残高を移す"
+    "record_budget_transfer": "予算残高を移す",
+    "get_crypto": "暗号資産の受取を確認"
   },
   "budget": {
     "noCategories": "予算カテゴリがありません。先に予算ページで作成してください。"

@@ -136,7 +136,8 @@
     "record_resale": "记录转卖收入",
     "get_budget": "查看预算",
     "record_expense": "记一笔花费",
-    "record_budget_transfer": "转出预算结余"
+    "record_budget_transfer": "转出预算结余",
+    "get_crypto": "查看链上收款"
   },
   "budget": {
     "noCategories": "还没有预算类别，请先在「记账」页面建一个。"
