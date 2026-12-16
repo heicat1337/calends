@@ -87,7 +87,8 @@
     "txUnrelated": "Transaksi ini tidak mengubah saldo alamat ini",
     "limited": "{host} membatasi permintaan, coba lagi nanti",
     "rpcBlocked": "{host} menolak permintaan ({status}). Endpoint publik resmi tidak menerima permintaan dari Cloudflare Workers; atur URL RPC Solana Anda sendiri di SOLANA_RPC_URL",
-    "badInterval": "Frekuensi sinkron tidak didukung"
+    "badInterval": "Frekuensi sinkron tidak didukung",
+    "badBackup": "Data penerimaan kripto di cadangan ini tidak lengkap atau rusak; tidak ada yang dipulihkan"
   },
   "budget": {
     "needCategory": "Pilih kategori anggaran",

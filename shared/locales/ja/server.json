@@ -87,7 +87,8 @@
     "txUnrelated": "このトランザクションはこのアドレスの残高を変えていません",
     "limited": "{host} がレート制限中です。しばらくしてから再試行してください",
     "rpcBlocked": "{host} がリクエストを拒否しました（{status}）。公式の公開エンドポイントは Cloudflare Workers からのリクエストを受け付けません。SOLANA_RPC_URL に独自の Solana RPC URL を設定してください",
-    "badInterval": "対応していない同期頻度です"
+    "badInterval": "対応していない同期頻度です",
+    "badBackup": "このバックアップの暗号資産受取データが不完全か形式が正しくないため、何も復元していません"
   },
   "budget": {
     "needCategory": "予算カテゴリを選んでください",

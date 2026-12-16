@@ -3,9 +3,11 @@ import {
   SYNC_INTERVALS,
   type AutoSync,
   type SyncInterval,
+  addressKey,
   CHAIN_DECIMALS,
   CRYPTO_CHAINS,
   isChain,
+  isInternal,
   summarize,
   detectChain,
   validAddress,
@@ -246,8 +248,13 @@ export function Crypto() {
   }, [data, method]);
 
   const total = (f: (s: ChainSummary) => number | null) => summaries.reduce<number | null>((n, s) => (n == null || f(s) == null ? null : n + f(s)!), 0);
-  const own = useMemo(() => new Set((data?.addresses ?? []).map((a) => `${a.chain}:${a.address.toLowerCase()}`)), [data]);
-  const isOwn = (x: CryptoTx) => x.counterparties.length > 0 && x.counterparties.every((c) => own.has(`${x.chain}:${c.toLowerCase()}`));
+  // 自有地址互转的判断和成本计算用同一套规则（shared/crypto.ts 的 addressKey、isInternal），列表和盈亏不会对不上
+  const own = useMemo(() => {
+    const m = new Map<CryptoChain, Set<string>>();
+    for (const a of data?.addresses ?? []) m.set(a.chain, (m.get(a.chain) ?? new Set()).add(addressKey(a.chain, a.address)));
+    return m;
+  }, [data]);
+  const isOwn = (x: CryptoTx) => isInternal(x, own.get(x.chain) ?? new Set());
   const lots = useMemo(() => summaries.flatMap((s) => s.lots), [summaries]);
   const lotKeys = useMemo(() => new Set(lots.map((l) => txKey(l.tx))), [lots]);
   const missingKeys = useMemo(() => new Set(lots.filter((l) => l.price == null).map((l) => txKey(l.tx))), [lots]);

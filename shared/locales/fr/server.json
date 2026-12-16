@@ -92,7 +92,8 @@
     "txUnrelated": "Cette transaction ne modifie pas le solde de cette adresse",
     "limited": "{host} limite les requêtes, réessayez plus tard",
     "rpcBlocked": "{host} a refusé la requête ({status}). Le point d'accès public officiel n'accepte pas les requêtes des Cloudflare Workers ; définissez votre propre URL RPC Solana dans SOLANA_RPC_URL",
-    "badInterval": "Fréquence de synchronisation non prise en charge"
+    "badInterval": "Fréquence de synchronisation non prise en charge",
+    "badBackup": "Les réceptions crypto de cette sauvegarde sont incomplètes ou mal formées ; rien n’a été restauré"
   },
   "budget": {
     "needCategory": "Choisissez une catégorie",

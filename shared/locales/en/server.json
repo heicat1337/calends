@@ -92,7 +92,8 @@
     "txUnrelated": "This transaction doesn't change this address's balance",
     "limited": "{host} is rate limiting, try again later",
     "rpcBlocked": "{host} refused the request ({status}). The official public endpoint does not accept requests from Cloudflare Workers; set your own Solana RPC URL in SOLANA_RPC_URL",
-    "badInterval": "Unsupported sync frequency"
+    "badInterval": "Unsupported sync frequency",
+    "badBackup": "The crypto receipts in this backup are incomplete or malformed; nothing was restored"
   },
   "budget": {
     "needCategory": "Choose a budget category",
